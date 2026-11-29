@@ -111,24 +111,40 @@ export function renderMenuPage(container: HTMLElement): void {
     segnaposto.replaceWith(miniatura);
   }
 
-  // Su telefono le righe scorrono di lato e la scelta salvata (l'Elettrica, il Porto, il nero) può stare
-  // oltre il bordo: la riga si centra su di lei. Il ResizeObserver scatta alla prima disposizione e a ogni
-  // rotazione; se la scelta è già tutta in vista non si tocca niente, così non si annulla lo scorrimento
-  // fatto dal giocatore.
-  const centraScelta = new ResizeObserver((voci) => {
-    for (const { target: riga } of voci) {
-      // Il menu ha lasciato il posto a un'altra pagina.
-      if (!riga.isConnected) {
-        centraScelta.disconnect();
-        return;
-      }
-      const scelta = riga.querySelector<HTMLElement>('.scelta[aria-pressed="true"]');
-      if (!scelta) continue;
-      const inVista = scelta.offsetLeft >= riga.scrollLeft && scelta.offsetLeft + scelta.offsetWidth <= riga.scrollLeft + riga.clientWidth;
-      if (!inVista) riga.scrollLeft = scelta.offsetLeft + scelta.offsetWidth / 2 - riga.clientWidth / 2;
+  // Locomotive, colori e scenari stanno sempre su una riga: dove all'ingrandimento dell'interfaccia non ci
+  // starebbero (telefoni, finestre strette), le figure si rimpiccioliscono. Il nuovo ingrandimento è intero in
+  // pixel del dispositivo (×4 su un iPhone a densità 3 è 4/3 di px CSS), così ogni pixel del disegno resta un
+  // quadrato netto. Il ResizeObserver scatta alla prima disposizione e a ogni rotazione o ridimensionamento.
+  const menu = container.querySelector<HTMLElement>(".menu")!;
+  const scelte = container.querySelector<HTMLElement>(".menu__scelte")!;
+  const titolo = container.querySelector<HTMLElement>(".titolo-logo")!;
+  const avvio = container.querySelector<HTMLElement>(".menu__avvio")!;
+  let pixelScelte = 0;
+  const adattaScelte = new ResizeObserver(() => {
+    // Il menu ha lasciato il posto a un'altra pagina.
+    if (!menu.isConnected) {
+      adattaScelte.disconnect();
+      return;
     }
+    const scala = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--scala"));
+    if (pixelScelte === 0) pixelScelte = scala;
+    // Ogni misura delle righe è un multiplo di --pixel: la riga più larga, dal bordo del primo pannello a
+    // quello dell'ultimo, divisa per il --pixel con cui è disegnata, dà la sua larghezza in pixel del disegno.
+    // Le didascalie non contano (styles.css). Non scrollWidth: in una riga centrata la parte che esce a
+    // sinistra non vi rientra.
+    const larghezzaRiga = (riga: Element) => riga.lastElementChild!.getBoundingClientRect().right - riga.firstElementChild!.getBoundingClientRect().left;
+    const larghezzaDisegno = Math.max(...[...scelte.querySelectorAll(".riga")].map(larghezzaRiga)) / pixelScelte;
+    const stile = getComputedStyle(menu);
+    let disponibile = menu.clientWidth - parseFloat(stile.paddingLeft) - parseFloat(stile.paddingRight);
+    // Due colonne (orizzontale): titolo, anteprima e ▶ occupano la seconda.
+    if (stile.gridTemplateColumns.split(" ").length > 1) {
+      disponibile -= parseFloat(stile.columnGap) + Math.max(titolo.offsetWidth, avvio.offsetWidth);
+    }
+    const passi = Math.max(1, Math.floor((disponibile * devicePixelRatio) / larghezzaDisegno));
+    pixelScelte = Math.min(scala, passi / devicePixelRatio);
+    scelte.style.setProperty("--pixel", `${pixelScelte}px`);
   });
-  for (const riga of container.querySelectorAll(".riga")) centraScelta.observe(riga);
+  adattaScelte.observe(menu);
 
   const anteprima = container.querySelector<HTMLCanvasElement>("#anteprima")!;
 

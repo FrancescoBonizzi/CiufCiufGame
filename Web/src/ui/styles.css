@@ -65,10 +65,10 @@ button {
   image-rendering: pixelated;
 }
 
-/* Telefono in orizzontale, finestre basse o strette: tutto a ×2, ancora a pixel interi. Sotto i 1043 px di
+/* Telefono in orizzontale, finestre basse o strette: tutto a ×2, ancora a pixel interi. Sotto i 1040 px di
    larghezza le tre figure di una riga del menu a ×3 non starebbero accanto al titolo: 2×16 di margine,
-   312 di titolo, 36 di spazio, 3×216 di pannelli, 2×6 fra i pannelli e 3 per l'ombra fanno 1043. */
-@media (max-height: 680px), (max-width: 1043px) {
+   312 di titolo, 36 di spazio, 3×216 di pannelli e 2×6 fra i pannelli fanno 1040. */
+@media (max-height: 680px), (max-width: 1040px) {
   :root {
     --scala: 2;
   }
@@ -157,7 +157,8 @@ button {
 
 /* Menu: prima le scelte, poi il ▶, nell'ordine in cui si usano. In orizzontale le tre righe di figure stanno
    a sinistra e titolo, anteprima e ▶ a destra, dove la lettura finisce; in verticale si impilano titolo,
-   righe e ▶, che resta in fondo alla stessa schermata. */
+   righe e ▶, che resta in fondo alla stessa schermata. Le righe non vanno mai a capo: dove non ci stanno, menu.ts
+   rimpicciolisce le figure impostando --pixel su .menu__scelte. */
 /* Misure fisse a pixel interi: in una finestra troppo bassa il menu scorre invece di uscire dallo schermo
    ("safe" tiene visibile l'inizio quando il contenuto è più alto della finestra). */
 /* Il paesaggio si scurisce dietro il menu e resta luminoso ai bordi: bottoni, pannelli e titolo ne emergono. */
@@ -171,7 +172,6 @@ button {
   height: 100svh;
   overflow-y: auto;
   display: grid;
-  /* La colonna delle scelte può stringersi: le sue righe scorrono di lato invece di andare a capo. */
   grid-template-columns: minmax(0, max-content) max-content;
   grid-template-areas:
     "scelte titolo"
@@ -246,63 +246,18 @@ button {
   aspect-ratio: 64 / 40;
 }
 
-/* Ogni riga resta su una linea e, dove non ci sta, scorre di lato a scatti di un pannello: andando a capo
-   il menu non starebbe in una schermata di telefono, in verticale (a ×2 tre pannelli, 3×144 più gli spazi,
-   superano i 390 px) né in orizzontale sui telefoni stretti (667 px). Il pannello tagliato sul bordo dice
-   che la riga continua. */
 .riga {
   display: flex;
+  justify-content: center;
   gap: calc(2 * var(--pixel));
-  /* Il riferimento di offsetLeft, con cui menu.ts porta in vista la scelta salvata. */
-  position: relative;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  /* L'ombra dei pannelli sporge di un pixel d'interfaccia: senza, lo scorrimento la taglierebbe. */
-  padding: 0 var(--pixel) var(--pixel) 0;
-}
-
-.riga::-webkit-scrollbar {
-  display: none;
 }
 
 .riga > .scelta {
   flex: none;
-  scroll-snap-align: center;
 }
 
-/* Centrate quando c'è spazio, dall'inizio quando scorrono: "justify-content: center" taglierebbe la prima
-   figura fuori dalla zona raggiungibile. */
-.riga > :first-child {
-  margin-left: auto;
-}
-
-.riga > :last-child {
-  margin-right: auto;
-}
-
-/* Lo scorrimento taglia ciò che sporge dalla riga, e l'anello di focus starebbe fuori dal pannello: si
-   disegna dentro la cornice. */
-.riga > .scelta:focus-visible {
-  outline: var(--pixel) solid var(--ink);
-  outline-offset: calc(-2 * var(--pixel));
-}
-
-/* Col mouse una riga senza barra di scorrimento non si scorre: nelle finestre strette le figure tornano ad
-   andare a capo. */
-@media (hover: hover) and (pointer: fine) {
-  .riga {
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .riga > :first-child,
-  .riga > :last-child {
-    margin-inline: 0;
-  }
-}
-
-/* Schermo verticale: titolo, righe e ▶ uno sotto l'altro. */
+/* Schermo verticale: titolo, righe e ▶ uno sotto l'altro. L'anteprima animata ripeterebbe la locomotiva già
+   evidenziata nella sua riga: si toglie, così tutto sta in una schermata. */
 @media (orientation: portrait) {
   .menu {
     grid-template-columns: minmax(0, 1fr);
@@ -311,22 +266,12 @@ button {
       "scelte"
       "avvio";
     row-gap: calc(8 * var(--pixel));
-    /* Le righe arrivano ai bordi dello schermo; il margine laterale lo tengono loro, dentro lo scorrimento. */
-    padding-inline: 0;
   }
 
   .titolo-logo {
     align-self: auto;
   }
 
-  .riga {
-    padding-inline: 16px;
-  }
-}
-
-/* Telefono in verticale: l'anteprima animata ripeterebbe la locomotiva già evidenziata nella sua riga, e
-   toglierla fa stare tutto in una schermata. Su tablet lo spazio c'è e resta. */
-@media (orientation: portrait) and (max-width: 640px) {
   .anteprima {
     display: none;
   }
@@ -378,6 +323,11 @@ button {
 .didascalia {
   font-size: 0.8rem;
   line-height: 1.2;
+  /* Larga quanto la figura, senza allargare il pannello: la riga misura solo i disegni (menu.ts), e una
+     didascalia lunga in un pannello rimpicciolito va su due righe. */
+  width: 0;
+  min-width: 100%;
+  text-align: center;
 }
 
 .esito__figura {
