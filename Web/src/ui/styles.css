@@ -22,7 +22,7 @@
 
 * {
   -webkit-tap-highlight-color: transparent;
-  /* Niente zoom col doppio tocco: iOS ignora user-scalable=no del viewport. Lo scorrimento del menu resta. */
+  /* Niente zoom col doppio tocco: iOS ignora user-scalable=no del viewport; il pinch lo blocca main.ts. Lo scorrimento del menu resta. */
   touch-action: manipulation;
 }
 
@@ -337,7 +337,13 @@ button {
 
 canvas {
   display: block;
-  /* Larghezza e altezza le decide resize() in gamebootstrap.ts. Niente pan né zoom col doppio tocco. */
+  /* Larghezza e altezza le decide resize() in gamebootstrap.ts. */
+}
+
+/* Nella partita nessun gesto del browser, bande del letterbox comprese: ogni tocco è del gioco. Solo qui e
+   non su ogni canvas, perché uno swipe partito da un canvas del menu deve farlo scorrere. */
+#game-wrapper,
+#game-wrapper * {
   touch-action: none;
 }
 
