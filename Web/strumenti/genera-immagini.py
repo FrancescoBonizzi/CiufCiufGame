@@ -196,7 +196,10 @@ ASSET = {
     # --- Fine partita: pezzi di treno che cadono quando perdi, stelle filanti quando vinci ---
     "rottame-ruota": (ROTTAME + "a train wheel seen from the side: a round dark grey wheel with a light steel rim, "
                       "four thick spokes and a small red hub.", "1024x1024"),
-    "rottame-bullone": (ROTTAME + "a big hexagonal steel bolt with its nut, shiny light grey steel.", "1024x1024"),
+    # Il bullone di lato sembrava un manubrio da palestra: il dado si legge di fronte.
+    "rottame-bullone": (ROTTAME + "a big steel hexagonal nut seen straight from the front: a bold hexagon with a "
+                        "big round hole in the middle, shiny light grey steel with a white highlight.",
+                        "1024x1024"),
     "rottame-fumaiolo": (ROTTAME + "a short black steam locomotive smokestack, wider at the top like a funnel, "
                          "with one thin grey band.", "1024x1024"),
     "rottame-campanella": (ROTTAME + "a small shiny golden bell like the one on top of a steam locomotive.",

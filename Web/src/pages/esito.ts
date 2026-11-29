@@ -7,8 +7,11 @@ import router from "./router.ts";
 
 type Esito = "vittoria" | "sconfitta";
 
-/** Quanti oggetti cadono insieme: la vittoria è una festa fitta, la sconfitta una manciata di pezzi del treno. */
+/** Quanti oggetti cadono insieme su un telefono in orizzontale: la vittoria è una festa fitta, la sconfitta una
+ * manciata di pezzi del treno. Su schermi più larghi crescono in proporzione, fino a 2,2 volte: con lo stesso
+ * numero, su desktop la pioggia sembrava rada. */
 const QUANTE: Record<Esito, number> = { vittoria: 36, sconfitta: 16 };
+const LARGHEZZA_TELEFONO = 844;
 /** Coriandoli nei colori della carrozzeria, tranne il nero, che sul paesaggio scurito non si vedrebbe. */
 const COLORI_CORIANDOLI = Object.entries(COLORI)
   .filter(([nome]) => nome !== "nero")
@@ -17,7 +20,7 @@ const COLORI_CORIANDOLI = Object.entries(COLORI)
 const aCaso = <T,>(elenco: readonly T[]): T => elenco[Math.floor(Math.random() * elenco.length)]!;
 
 // Una cosa che cade: un'immagine pixel art (stella filante, pezzo di treno) o un coriandolo, che è solo un
-// rettangolino di 3×2 pixel. Scende in verticale e intanto gira a scatti di 90°, così i pixel restano dritti;
+// rettangolino di 4×3 pixel. Scende in verticale e intanto gira a scatti di 90°, così i pixel restano dritti;
 // le stelle filanti invece sventolano, specchiate a scatti: girate di lato sembrerebbero una «W».
 const caduta = (esito: Esito): HTMLElement => {
   const contenitore = document.createElement("div");
@@ -66,7 +69,8 @@ export function renderEsitoPage(container: HTMLElement, esito: Esito): void {
   `;
 
   const pioggia = container.querySelector(".esito__pioggia")!;
-  for (let i = 0; i < QUANTE[esito]; i++) pioggia.appendChild(caduta(esito));
+  const quante = Math.round(QUANTE[esito] * Numbers.clamp(innerWidth / LARGHEZZA_TELEFONO, 1, 2.2));
+  for (let i = 0; i < quante; i++) pioggia.appendChild(caduta(esito));
 
   container.querySelector("#btn-ancora")?.addEventListener("click", () => router.navigate("/game"));
   container.querySelector("#btn-menu")?.addEventListener("click", () => router.navigate("/"));

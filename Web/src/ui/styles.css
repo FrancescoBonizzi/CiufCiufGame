@@ -390,8 +390,8 @@ button {
 }
 
 .coriandolo {
-  width: calc(3 * var(--pixel));
-  height: calc(2 * var(--pixel));
+  width: calc(4 * var(--pixel));
+  height: calc(3 * var(--pixel));
   background: var(--colore);
 }
 
