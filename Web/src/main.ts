@@ -10,6 +10,10 @@ import { TESTI } from "./testi.ts";
 
 // In sviluppo un ostacolo impossibile blocca l'avvio: chi cambia livelli.ts lo vede subito. In produzione
 // la stessa verifica gira nel test sulla configurazione rilasciata.
+// Niente zoom col pinch: Safari su iOS ignora user-scalable=no del viewport e touch-action: manipulation lascia
+// passare il pinch. gesturestart esiste solo in Safari; altrove il viewport basta.
+for (const evento of ["gesturestart", "gesturechange"]) document.addEventListener(evento, (e) => e.preventDefault());
+
 const errori = import.meta.env.DEV ? validaConfigurazione(LIVELLI) : [];
 
 if (errori.length > 0) {
