@@ -69,7 +69,7 @@ export function renderMenuPage(container: HTMLElement): void {
     </button>`;
 
   // Il ▶ viene dopo le scelte, nel markup come sullo schermo: chi sceglie finisce sul tasto per partire, e
-  // anche il Tab ci arriva per ultimo. La griglia di styles.css dispone i tre blocchi secondo l'orientamento.
+  // anche il Tab ci arriva dopo le tre righe. La griglia di styles.css dispone i blocchi secondo l'orientamento.
   container.innerHTML = `
     <main class="menu">
       <h1 class="titolo-logo" aria-label="${TESTI.titolo}">${ICONE.titolo}</h1>
@@ -111,13 +111,21 @@ export function renderMenuPage(container: HTMLElement): void {
     segnaposto.replaceWith(miniatura);
   }
 
-  // Su telefono in verticale le righe scorrono di lato e la scelta salvata (l'Elettrica, il Porto, il nero)
-  // può stare oltre il bordo: la riga parte centrata su di lei. Il ResizeObserver scatta alla prima
-  // disposizione e a ogni rotazione; dove la riga non scorre, scrollLeft resta 0 e non cambia niente.
+  // Su telefono le righe scorrono di lato e la scelta salvata (l'Elettrica, il Porto, il nero) può stare
+  // oltre il bordo: la riga si centra su di lei. Il ResizeObserver scatta alla prima disposizione e a ogni
+  // rotazione; se la scelta è già tutta in vista non si tocca niente, così non si annulla lo scorrimento
+  // fatto dal giocatore.
   const centraScelta = new ResizeObserver((voci) => {
     for (const { target: riga } of voci) {
+      // Il menu ha lasciato il posto a un'altra pagina.
+      if (!riga.isConnected) {
+        centraScelta.disconnect();
+        return;
+      }
       const scelta = riga.querySelector<HTMLElement>('.scelta[aria-pressed="true"]');
-      if (scelta) riga.scrollLeft = scelta.offsetLeft + scelta.offsetWidth / 2 - riga.clientWidth / 2;
+      if (!scelta) continue;
+      const inVista = scelta.offsetLeft >= riga.scrollLeft && scelta.offsetLeft + scelta.offsetWidth <= riga.scrollLeft + riga.clientWidth;
+      if (!inVista) riga.scrollLeft = scelta.offsetLeft + scelta.offsetWidth / 2 - riga.clientWidth / 2;
     }
   });
   for (const riga of container.querySelectorAll(".riga")) centraScelta.observe(riga);

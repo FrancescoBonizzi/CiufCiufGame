@@ -65,10 +65,10 @@ button {
   image-rendering: pixelated;
 }
 
-/* Telefono in orizzontale, finestre basse o strette: tutto a ×2, ancora a pixel interi. Sotto i 1040 px di
+/* Telefono in orizzontale, finestre basse o strette: tutto a ×2, ancora a pixel interi. Sotto i 1043 px di
    larghezza le tre figure di una riga del menu a ×3 non starebbero accanto al titolo: 2×16 di margine,
-   312 di titolo, 36 di spazio, 3×216 di pannelli e 2×6 fra i pannelli fanno 1040. */
-@media (max-height: 680px), (max-width: 1040px) {
+   312 di titolo, 36 di spazio, 3×216 di pannelli, 2×6 fra i pannelli e 3 per l'ombra fanno 1043. */
+@media (max-height: 680px), (max-width: 1043px) {
   :root {
     --scala: 2;
   }
@@ -191,12 +191,20 @@ button {
 
 .menu__scelte {
   grid-area: scelte;
+  display: flex;
+  flex-direction: column;
+  gap: calc(3 * var(--pixel));
+  max-width: 100%;
 }
 
 .menu__avvio {
   grid-area: avvio;
   align-self: start;
   justify-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(4 * var(--pixel));
 }
 
 /* Ombra netta di un pixel d'interfaccia, senza sfocatura: ogni elemento sembra uno sprite appoggiato. Vale in
@@ -233,28 +241,9 @@ button {
   color: inherit;
 }
 
-.menu__avvio {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: calc(4 * var(--pixel));
-}
-
 .anteprima {
   width: calc(64 * var(--pixel));
   aspect-ratio: 64 / 40;
-}
-
-.menu__scelte {
-  display: flex;
-  flex-direction: column;
-  gap: calc(3 * var(--pixel));
-  max-width: 100%;
-}
-
-.riga {
-  display: flex;
-  gap: calc(2 * var(--pixel));
 }
 
 /* Ogni riga resta su una linea e, dove non ci sta, scorre di lato a scatti di un pannello: andando a capo
@@ -262,7 +251,9 @@ button {
    superano i 390 px) né in orizzontale sui telefoni stretti (667 px). Il pannello tagliato sul bordo dice
    che la riga continua. */
 .riga {
-  /* Il riferimento di offsetLeft, con cui menu.ts centra la scelta salvata. */
+  display: flex;
+  gap: calc(2 * var(--pixel));
+  /* Il riferimento di offsetLeft, con cui menu.ts porta in vista la scelta salvata. */
   position: relative;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
@@ -290,8 +281,28 @@ button {
   margin-right: auto;
 }
 
-/* Telefono in verticale: titolo, righe e ▶ uno sotto l'altro. L'anteprima animata ripeterebbe la locomotiva
-   già evidenziata nella sua riga: qui si toglie, così tutto sta in una schermata. */
+/* Lo scorrimento taglia ciò che sporge dalla riga, e l'anello di focus starebbe fuori dal pannello: si
+   disegna dentro la cornice. */
+.riga > .scelta:focus-visible {
+  outline: var(--pixel) solid var(--ink);
+  outline-offset: calc(-2 * var(--pixel));
+}
+
+/* Col mouse una riga senza barra di scorrimento non si scorre: nelle finestre strette le figure tornano ad
+   andare a capo. */
+@media (hover: hover) and (pointer: fine) {
+  .riga {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .riga > :first-child,
+  .riga > :last-child {
+    margin-inline: 0;
+  }
+}
+
+/* Schermo verticale: titolo, righe e ▶ uno sotto l'altro. */
 @media (orientation: portrait) {
   .menu {
     grid-template-columns: minmax(0, 1fr);
@@ -308,12 +319,16 @@ button {
     align-self: auto;
   }
 
-  .anteprima {
-    display: none;
-  }
-
   .riga {
     padding-inline: 16px;
+  }
+}
+
+/* Telefono in verticale: l'anteprima animata ripeterebbe la locomotiva già evidenziata nella sua riga, e
+   toglierla fa stare tutto in una schermata. Su tablet lo spazio c'è e resta. */
+@media (orientation: portrait) and (max-width: 640px) {
+  .anteprima {
+    display: none;
   }
 }
 
