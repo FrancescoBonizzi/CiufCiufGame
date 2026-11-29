@@ -573,7 +573,9 @@ def pezzo(id_asset: str) -> None:
 
 
 # Fine partita: pezzi di treno (sconfitta) e stelle filanti (vittoria) che cadono dall'alto, a 16 pixel: a 12 ruota e stelle filanti non si leggevano.
-CADUTE = ("rottame-ruota", "rottame-bullone", "rottame-fumaiolo", "rottame-campanella",
+CADUTE = ("rottame-ruota", "rottame-bullone", "rottame-fumaiolo", "rottame-campanella", "rottame-portellone",
+          "rottame-manometro", "rottame-pistone", "rottame-biella", "rottame-ruota-motrice", "rottame-respingente",
+          "rottame-gancio", "rottame-fischio",
           "festa-filante-rossa", "festa-filante-gialla", "festa-filante-azzurra")
 
 

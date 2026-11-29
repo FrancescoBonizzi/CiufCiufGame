@@ -27,7 +27,7 @@ export const altezzaSagoma = (tipo: IdLocomotiva): number => {
   throw new Error(`Sagoma vuota: locomotive/${tipo}`);
 };
 
-// Unico punto da cui partita, menu e fine partita prendono il foglio della locomotiva colorata.
+// Unico punto da cui partita e menu prendono il foglio della locomotiva colorata.
 const colorati = new Map<string, HTMLCanvasElement>();
 
 const colorata = (nome: `locomotive/${IdLocomotiva}`, colore: IdColore) => {

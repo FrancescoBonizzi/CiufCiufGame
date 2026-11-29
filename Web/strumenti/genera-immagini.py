@@ -86,8 +86,8 @@ ICONA = (
 PEZZO = (STILE + "One single tiny debris piece flying off a hit obstacle, drawn as if on an 8x8 pixel grid scaled "
          "up: one simple bold shape filling the image, centered, fully transparent background, nothing else. ")
 # Fine partita: cadono dall'alto. Più grandi dei pezzi dell'urto (16 pixel invece di 8): da soli sullo schermo
-# devono farsi riconoscere. Le grezze scelte sono nate da un prompt a 12x12: a 12 non si leggevano, e la
-# pulizia le porta a 16.
+# devono farsi riconoscere. Ruota, fumaiolo, campanella e stelle filanti sono nati da un prompt a 12x12, poi
+# portato a 16 perché a 12 non si leggevano; la pulizia li riporta tutti a 16.
 ROTTAME = (STILE + "One single small loose part fallen off a cartoon toy locomotive after a crash, drawn as if on "
            "a 16x16 pixel grid scaled up: one simple bold readable shape filling most of the image, centered, "
            "fully transparent background, nothing else. The part is: ")
@@ -204,6 +204,27 @@ ASSET = {
                          "with one thin grey band.", "1024x1024"),
     "rottame-campanella": (ROTTAME + "a small shiny golden bell like the one on top of a steam locomotive.",
                            "1024x1024"),
+    "rottame-portellone": (ROTTAME + "the round front smokebox door of a steam locomotive seen straight from the "
+                           "front: a dark charcoal disc with a lighter steel rim ring, a central steel handle "
+                           "wheel and a few rivets around the edge.", "1024x1024"),
+    "rottame-manometro": (ROTTAME + "a round brass pressure gauge from a locomotive boiler, seen from the front: "
+                          "a golden brass rim, a white dial with a few tick marks and one red needle, a short "
+                          "brass pipe stub at the bottom.", "1024x1024"),
+    "rottame-pistone": (ROTTAME + "a steam locomotive piston: a short shiny steel cylinder lying horizontally "
+                        "with a long thin steel rod sticking out of one end.", "1024x1024"),
+    "rottame-biella": (ROTTAME + "a steam locomotive connecting rod lying diagonally: a long flat bright steel bar "
+                       "with a round hole eye at each end, a few bolts.", "1024x1024"),
+    "rottame-ruota-motrice": (ROTTAME + "a big steam locomotive driving wheel seen from the side, painted bright "
+                              "red with many thin spokes, a dark steel tyre rim around it and a crescent "
+                              "counterweight.", "1024x1024"),
+    "rottame-respingente": (ROTTAME + "a railway buffer seen from the side: a round flat black-and-steel buffer "
+                            "plate on a short thick cylindrical spring housing, mounted on a small red plate.",
+                            "1024x1024"),
+    "rottame-gancio": (ROTTAME + "a railway coupling hook: a chunky dark steel hook shape attached to a short "
+                       "chain link.", "1024x1024"),
+    "rottame-fischio": (ROTTAME + "a shiny brass steam whistle from a locomotive: a vertical bell-shaped brass "
+                        "tube with a small lever on the side and a little white steam puff at the top.",
+                        "1024x1024"),
     "festa-filante-rossa": (FESTA + "a curly paper party streamer, a bright red ribbon twisting in a loose spiral "
                             "squiggle.", "1024x1024"),
     "festa-filante-gialla": (FESTA + "a curly paper party streamer, a bright yellow ribbon twisting in a loose "

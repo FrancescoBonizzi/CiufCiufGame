@@ -14,7 +14,11 @@ export type Pezzo = "legna" | "paglia" | "asse" | "stella" | "polvere";
 const PEZZI: Pezzo[] = ["legna", "paglia", "asse", "stella", "polvere"];
 // Fine partita: cadono dall'alto stelle filanti quando si vince, pezzi del treno quando si perde.
 export const CADUTE_VITTORIA = ["festa-filante-rossa", "festa-filante-gialla", "festa-filante-azzurra"] as const;
-export const CADUTE_SCONFITTA = ["rottame-ruota", "rottame-bullone", "rottame-fumaiolo", "rottame-campanella"] as const;
+export const CADUTE_SCONFITTA = [
+  "rottame-ruota", "rottame-bullone", "rottame-fumaiolo", "rottame-campanella", "rottame-portellone",
+  "rottame-manometro", "rottame-pistone", "rottame-biella", "rottame-ruota-motrice", "rottame-respingente",
+  "rottame-gancio", "rottame-fischio",
+] as const;
 type Caduta = (typeof CADUTE_VITTORIA)[number] | (typeof CADUTE_SCONFITTA)[number];
 // Usate dal DOM (icone.ts, styles.css): precaricate anche loro, così il menu non compare a pezzi.
 const INTERFACCIA = [

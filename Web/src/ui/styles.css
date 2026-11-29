@@ -160,8 +160,9 @@ button {
    a sinistra e titolo e ▶ a destra, dove la lettura finisce; in verticale si impilano titolo, righe e ▶,
    che resta in fondo alla stessa schermata. Le righe non vanno mai a capo: dove non ci stanno, menu.ts
    rimpicciolisce le figure impostando --pixel su .menu__scelte. */
-/* Misure fisse a pixel interi: in una finestra troppo bassa il menu scorre invece di uscire dallo schermo
-   ("safe" tiene visibile l'inizio quando il contenuto è più alto della finestra). */
+/* Misure a pixel interi del dispositivo (quelle di .menu__scelte le calcola menu.ts): in una finestra troppo
+   bassa il menu scorre invece di uscire dallo schermo ("safe" tiene visibile l'inizio quando il contenuto è
+   più alto della finestra). */
 /* Il paesaggio si scurisce dietro menu e fine partita e resta luminoso ai bordi: bottoni, pannelli e titolo ne
    emergono. */
 .menu,
