@@ -65,10 +65,11 @@ button {
   image-rendering: pixelated;
 }
 
-/* Telefono in orizzontale, finestre basse o strette: tutto a ×2, ancora a pixel interi. Sotto i 1040 px di
+/* Telefono in orizzontale, finestre basse o strette: tutto a ×2, ancora a pixel interi. Sotto i 1057 px di
    larghezza le tre figure di una riga del menu a ×3 non starebbero accanto al titolo: 2×16 di margine,
-   312 di titolo, 36 di spazio, 3×216 di pannelli e 2×6 fra i pannelli fanno 1040. */
-@media (max-height: 680px), (max-width: 1040px) {
+   312 di titolo, 36 di spazio, 3×216 di pannelli, 2×6 fra i pannelli e fino a 17 per la barra di
+   scorrimento, il cui spazio il menu tiene riservato, fanno 1057. */
+@media (max-height: 680px), (max-width: 1057px) {
   :root {
     --scala: 2;
   }
@@ -212,7 +213,7 @@ button {
 .tasto-grande,
 .tasto-medio,
 .scelta,
-.anteprima {
+.esito__locomotiva {
   filter: drop-shadow(var(--pixel) var(--pixel) 0 var(--accent-ink));
 }
 
@@ -240,8 +241,7 @@ button {
   color: inherit;
 }
 
-/* La locomotiva della fine partita. */
-.anteprima {
+.esito__locomotiva {
   width: calc(64 * var(--pixel));
   aspect-ratio: 64 / 40;
 }

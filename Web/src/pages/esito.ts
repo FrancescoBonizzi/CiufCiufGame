@@ -30,7 +30,7 @@ export function renderEsitoPage(container: HTMLElement, esito: Esito): void {
   const locomotiva = document.createElement("canvas");
   locomotiva.width = larghezza;
   locomotiva.height = altezza;
-  locomotiva.className = "pixel anteprima";
+  locomotiva.className = "pixel esito__locomotiva";
   locomotiva
     .getContext("2d")!
     .drawImage(foglioLocomotiva(preferenze.locomotiva, preferenze.colore), 0, 0, larghezza, altezza, 0, 0, larghezza, altezza);

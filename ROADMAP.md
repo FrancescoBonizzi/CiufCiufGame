@@ -149,7 +149,7 @@ in `try/catch`; un valore illeggibile torna ai default senza errori.
 
 ### 4. Menu, HUD, mobile
 
-- [x] Menu illustrato con anteprima dal vivo della locomotiva colorata (segnaposto fino alla fase 6)
+- [x] Menu illustrato con anteprima dal vivo della locomotiva colorata (segnaposto fino alla fase 6; anteprima tolta poi: ripeteva la locomotiva evidenziata nella riga)
 - [x] Sostituzione di palette sulla carrozzeria
 - [x] Preferenze salvate e ripristinate
 - [x] Barra del percorso (tolta in fase 6: sembrava un treno che vola)
