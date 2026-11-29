@@ -156,8 +156,8 @@ button {
 }
 
 /* Menu: prima le scelte, poi il ▶, nell'ordine in cui si usano. In orizzontale le tre righe di figure stanno
-   a sinistra e titolo, anteprima e ▶ a destra, dove la lettura finisce; in verticale si impilano titolo,
-   righe e ▶, che resta in fondo alla stessa schermata. Le righe non vanno mai a capo: dove non ci stanno, menu.ts
+   a sinistra e titolo e ▶ a destra, dove la lettura finisce; in verticale si impilano titolo, righe e ▶,
+   che resta in fondo alla stessa schermata. Le righe non vanno mai a capo: dove non ci stanno, menu.ts
    rimpicciolisce le figure impostando --pixel su .menu__scelte. */
 /* Misure fisse a pixel interi: in una finestra troppo bassa il menu scorre invece di uscire dallo schermo
    ("safe" tiene visibile l'inizio quando il contenuto è più alto della finestra). */
@@ -204,10 +204,6 @@ button {
   grid-area: avvio;
   align-self: start;
   justify-self: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: calc(4 * var(--pixel));
 }
 
 /* Ombra netta di un pixel d'interfaccia, senza sfocatura: ogni elemento sembra uno sprite appoggiato. Vale in
@@ -244,6 +240,7 @@ button {
   color: inherit;
 }
 
+/* La locomotiva della fine partita. */
 .anteprima {
   width: calc(64 * var(--pixel));
   aspect-ratio: 64 / 40;
@@ -261,8 +258,7 @@ button {
   flex: none;
 }
 
-/* Schermo verticale: titolo, righe e ▶ uno sotto l'altro. L'anteprima animata ripeterebbe la locomotiva già
-   evidenziata nella sua riga: si toglie, così tutto sta in una schermata. */
+/* Schermo verticale: titolo, righe e ▶ uno sotto l'altro. */
 @media (orientation: portrait) {
   .menu {
     grid-template-columns: minmax(0, 1fr);
@@ -275,10 +271,6 @@ button {
 
   .titolo-logo {
     align-self: auto;
-  }
-
-  .menu__avvio .anteprima {
-    display: none;
   }
 }
 

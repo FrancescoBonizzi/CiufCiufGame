@@ -1,6 +1,6 @@
 import { MUSICA_SCENARIO, SUONI_LOCOMOTIVA } from "../config/audio.ts";
 import type { IdLivello } from "../config/livelli.ts";
-import { FOTOGRAMMA_LOCOMOTIVA, foglioLocomotiva, pxPerFotogramma } from "../grafica/locomotive.ts";
+import { FOTOGRAMMA_LOCOMOTIVA, foglioLocomotiva } from "../grafica/locomotive.ts";
 import { rampaDa } from "../grafica/palette.ts";
 import { canvasDa } from "../grafica/immagini.ts";
 import {
@@ -18,9 +18,6 @@ import { SoundManagerInstance } from "../services/SoundInstance.ts";
 import { TESTI } from "../testi.ts";
 import { ICONE } from "../ui/icone.ts";
 import router from "./router.ts";
-
-/** px/s dell'anteprima: le ruote girano come a velocità moderata, ognuna secondo il suo raggio. */
-const VELOCITA_ANTEPRIMA = 120;
 
 /** Campione di colore 12×12 disegnato a pixel, coi toni della stessa rampa che ricolora la locomotiva. */
 const campione = (colore: string): HTMLCanvasElement => {
@@ -90,13 +87,10 @@ export function renderMenuPage(container: HTMLElement): void {
           ).join("")}
         </div>
       </section>
-      <section class="menu__avvio">
-        <canvas id="anteprima" class="pixel anteprima" width="${larghezza}" height="${altezza}"></canvas>
-        <div class="azioni">
-          <button id="btn-gioca" class="tasto-grande" aria-label="${TESTI.menu.gioca}">${ICONE.gioca}</button>
-          <button id="btn-audio" class="tasto-medio" aria-pressed="${preferenze.audio}"></button>
-        </div>
-      </section>
+      <div class="azioni menu__avvio">
+        <button id="btn-gioca" class="tasto-grande" aria-label="${TESTI.menu.gioca}">${ICONE.gioca}</button>
+        <button id="btn-audio" class="tasto-medio" aria-pressed="${preferenze.audio}"></button>
+      </div>
       <p class="crediti">${TESTI.menu.creditiMusiche}, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
     </main>
   `;
@@ -138,7 +132,7 @@ export function renderMenuPage(container: HTMLElement): void {
     }
     const stile = getComputedStyle(menu);
     let disponibile = menu.clientWidth - parseFloat(stile.paddingLeft) - parseFloat(stile.paddingRight);
-    // Due colonne (orizzontale): titolo, anteprima e ▶ occupano la seconda.
+    // Due colonne (orizzontale): titolo e ▶ occupano la seconda.
     if (stile.gridTemplateColumns.split(" ").length > 1) {
       disponibile -= parseFloat(stile.columnGap) + Math.max(titolo.offsetWidth, avvio.offsetWidth);
     }
@@ -147,10 +141,8 @@ export function renderMenuPage(container: HTMLElement): void {
   });
   adattaScelte.observe(menu);
 
-  const anteprima = container.querySelector<HTMLCanvasElement>("#anteprima")!;
-
-  // Le figure delle locomotive si ridipingono col colore scelto: l'anteprima dal vivo è la stessa
-  // sostituzione di palette della partita.
+  // Le figure delle locomotive si ridipingono col colore scelto, con la stessa sostituzione di palette della
+  // partita: il treno evidenziato è già quello che correrà.
   const ridipingi = () => {
     for (const figura of container.querySelectorAll<HTMLCanvasElement>(".figura-locomotiva")) {
       const ctx = figura.getContext("2d")!;
@@ -159,23 +151,6 @@ export function renderMenuPage(container: HTMLElement): void {
     }
   };
   ridipingi();
-
-  const ctxAnteprima = anteprima.getContext("2d")!;
-  // La strada si accumula come in Locomotiva: cambiando locomotiva il giro continua da dov'era.
-  let strada = 0;
-  let prima: number | null = null;
-  const anima = (ora: number) => {
-    // Si ferma da solo quando il menu lascia il posto a un'altra pagina.
-    if (!anteprima.isConnected) return;
-    strada += prima === null ? 0 : (VELOCITA_ANTEPRIMA * Math.min(ora - prima, 100)) / 1000;
-    prima = ora;
-    const passi = Math.floor(strada / pxPerFotogramma(preferenze.locomotiva));
-    const fotogramma = passi % FOTOGRAMMA_LOCOMOTIVA.numero;
-    ctxAnteprima.clearRect(0, 0, larghezza, altezza);
-    ctxAnteprima.drawImage(foglioLocomotiva(preferenze.locomotiva, preferenze.colore), fotogramma * larghezza, 0, larghezza, altezza, 0, 0, larghezza, altezza);
-    requestAnimationFrame(anima);
-  };
-  requestAnimationFrame(anima);
 
   // La musica dello scenario scelto: cambia con la scelta e prosegue senza interruzioni nella partita, che
   // avvia la stessa. Prima del primo gesto Howler la tiene in attesa e la fa partire allo sblocco.
