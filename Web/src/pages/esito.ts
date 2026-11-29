@@ -19,15 +19,28 @@ const COLORI_CORIANDOLI = Object.entries(COLORI)
 
 const aCaso = <T,>(elenco: readonly T[]): T => elenco[Math.floor(Math.random() * elenco.length)]!;
 
+/** Dove può cadere una figura grande: tratti [da, a] della colonna del suo bordo sinistro, in px. */
+type Tratti = [number, number][];
+
+/** Una colonna a caso dentro i tratti, ognuno con probabilità pari alla sua lunghezza. */
+const colonnaNei = (tratti: Tratti): number => {
+  let resto = Math.random() * tratti.reduce((somma, [da, a]) => somma + (a - da), 0);
+  for (const [da, a] of tratti) {
+    if (resto <= a - da) return da + resto;
+    resto -= a - da;
+  }
+  return tratti[0]![0];
+};
+
 // Una cosa che cade: un'immagine pixel art (stella filante, pezzo di treno) o un coriandolo, che è solo un
 // rettangolino di 4×3 pixel. Scende in verticale e intanto gira a scatti di 90°, così i pixel restano dritti;
 // le stelle filanti invece sventolano, specchiate a scatti: girate di lato sembrerebbero una «W».
-const caduta = (esito: Esito): HTMLElement => {
+// Le immagini cadono solo nei tratti ai lati di titolo e bottoni: grandi e tonde come una ruota, accanto ai
+// tasti sembrerebbero altri tasti. I coriandoli, piccoli, cadono ovunque.
+const caduta = (esito: Esito, aiLati: Tratti): HTMLElement => {
   const contenitore = document.createElement("div");
   contenitore.className = "caduta";
   const durata = Numbers.randomBetween(3, 6);
-  // La figura parte tutta dentro lo schermo: la colonna è quella del suo bordo sinistro.
-  contenitore.style.left = `calc(${Math.random()} * (100% - 32 * var(--pixel)))`;
   contenitore.style.animationDuration = `${durata}s`;
   // Ritardo negativo: all'apertura la pioggia è già a metà, non parte tutta insieme dal bordo in alto.
   contenitore.style.animationDelay = `${-Math.random() * durata}s`;
@@ -37,6 +50,7 @@ const caduta = (esito: Esito): HTMLElement => {
     figura = document.createElement("span");
     figura.className = "coriandolo";
     figura.style.setProperty("--colore", aCaso(COLORI_CORIANDOLI));
+    contenitore.style.left = `${Math.random() * 100}%`;
   } else if (esito === "vittoria") {
     figura = canvasDa(`esito/${aCaso(CADUTE_VITTORIA)}`);
     figura.classList.add("pixel", "filante");
@@ -44,6 +58,7 @@ const caduta = (esito: Esito): HTMLElement => {
     figura = canvasDa(`esito/${aCaso(CADUTE_SCONFITTA)}`);
     figura.classList.add("pixel");
   }
+  if (!figura.classList.contains("coriandolo")) contenitore.style.left = `${colonnaNei(aiLati)}px`;
   figura.style.animationDuration = `${Numbers.randomBetween(0.6, 1.6)}s`;
   if (Numbers.headOrTail()) figura.style.animationDirection = "reverse";
   contenitore.appendChild(figura);
@@ -69,9 +84,19 @@ export function renderEsitoPage(container: HTMLElement, esito: Esito): void {
   `;
 
   const pioggia = container.querySelector(".esito__pioggia")!;
+  // La colonna di titolo e bottoni, con un margine; la figura (32 pixel) parte tutta dentro lo schermo.
+  const titolo = container.querySelector(".titolo")!.getBoundingClientRect();
+  const azioni = container.querySelector(".azioni")!.getBoundingClientRect();
+  const figura = 32 * parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--scala"));
+  const margine = figura / 4;
+  const sinistra = Math.min(titolo.left, azioni.left) - margine - figura;
+  const destra = Math.max(titolo.right, azioni.right) + margine;
+  const tratti = ([[0, sinistra], [destra, innerWidth - figura]] as Tratti).filter(([da, a]) => a > da);
+  // Su uno schermo troppo stretto per i lati, meglio una pioggia su tutto che nessuna.
+  const aiLati: Tratti = tratti.length > 0 ? tratti : [[0, Math.max(0, innerWidth - figura)]];
   const fattore = Numbers.clamp(1 + (innerWidth - LARGHEZZA_TELEFONO) / 600, 1, 2.2);
   const quante = Math.round(QUANTE[esito] * fattore);
-  for (let i = 0; i < quante; i++) pioggia.appendChild(caduta(esito));
+  for (let i = 0; i < quante; i++) pioggia.appendChild(caduta(esito, aiLati));
 
   container.querySelector("#btn-ancora")?.addEventListener("click", () => router.navigate("/game"));
   container.querySelector("#btn-menu")?.addEventListener("click", () => router.navigate("/"));
