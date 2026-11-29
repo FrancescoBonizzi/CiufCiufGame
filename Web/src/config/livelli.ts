@@ -60,7 +60,7 @@ export const COMUNE = {
   /** Sotto questa distanza dal punto d'arrivo la locomotiva è ferma. */
   tolleranzaArrivoPx: 0.5,
   attesaDopoArrivoSecondi: 1.4,
-  /** Abbastanza da vedere i pezzi della locomotiva ricadere e fermarsi. */
+  /** Abbastanza da vedere i pezzi della locomotiva volare e ricadere; i più alti sono ancora in aria. */
   attesaDopoSchiantoSecondi: 1.8,
   /** Primo ostacolo: lo schermo resta vuoto quanto fra due sequenze, più questo. */
   attesaInizialeSecondi: 1,

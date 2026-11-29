@@ -54,6 +54,8 @@ const EFFETTI: Record<Exclude<IdLocomotiva, "elettrica">, Effetto> = {
 export interface EffettoLocomotiva {
   update(dt: number): void;
   avanza(passo: number, x: number, y: number): void;
+  /** Allo schianto: ciò che sta attaccato alla locomotiva sparisce con lei; ciò che è già partito finisce. */
+  spegni(): void;
   destroy(): void;
 }
 
@@ -93,6 +95,8 @@ class Fumo implements EffettoLocomotiva {
       this._particelle.emit(x + this._effetto.origine.x - this._scorre.x, y + this._effetto.origine.y);
     }
   }
+
+  spegni(): void {}
 
   destroy(): void {
     this._particelle.destroy();

@@ -1,8 +1,13 @@
 import { Container, Rectangle, Sprite, Texture } from "pixi.js";
 import { COMUNE } from "../config/livelli.ts";
+import Numbers from "../services/Numbers.ts";
 
 interface Frammento {
   sprite: Sprite;
+  /** Posizione esatta; lo sprite ne prende l'arrotondamento, come le scintille: con resolution 2 roundPixels
+   * metterebbe una posizione frazionaria a mezzo pixel di gioco, fuori dalla griglia di binario e ostacoli. */
+  x: number;
+  y: number;
   vx: number;
   vy: number;
   /** Secondi fra due scatti di 90°; Infinity per chi non gira. */
@@ -54,11 +59,15 @@ class Esplosione {
 
   /**
    * @param fotogramma la texture che la locomotiva mostra in questo istante.
-   * @param alfa i pixel del foglio da cui viene, per scartare i pezzi tutti trasparenti.
    * @param x, y la base della locomotiva (ancora 0.5, 1).
    */
-  scoppia(fotogramma: Texture, alfa: ImageData, x: number, y: number): void {
+  scoppia(fotogramma: Texture, x: number, y: number): void {
     const { frame } = fotogramma;
+    // I pixel dello stesso foglio da cui si ritagliano i pezzi, per scartare quelli vuoti.
+    const foglio = fotogramma.source.resource as HTMLCanvasElement;
+    const alfa = foglio.getContext("2d")!.getImageData(0, 0, foglio.width, foglio.height);
+    x = Math.round(x);
+    y = Math.round(y);
     const rettangoli: Rectangle[] = [];
     taglia(0, 0, frame.width, frame.height, rettangoli);
     const sinistra = x - frame.width / 2;
@@ -68,7 +77,7 @@ class Esplosione {
     const { esplosione } = COMUNE;
 
     for (const r of rettangoli) {
-      if (!this.pieno(alfa, frame.x + r.x, frame.y + r.y, r.width, r.height)) continue;
+      if (!this.haPixel(alfa, frame.x + r.x, frame.y + r.y, r.width, r.height)) continue;
       const sprite = new Sprite(
         new Texture({
           source: fotogramma.source,
@@ -82,17 +91,19 @@ class Esplosione {
 
       // Direzione dal centro della locomotiva; un po' di caso perché i pezzi vicini non viaggino paralleli.
       const angolo = Math.atan2(sprite.y - centroY, sprite.x - centroX) + (Math.random() - 0.5) * 1.2;
-      const velocita = esplosione.velocita.min + Math.random() * (esplosione.velocita.max - esplosione.velocita.min);
+      const velocita = Numbers.randomBetweenInterval(esplosione.velocita);
       // I pezzi piccoli ruotano più in fretta, quelli grossi a volte non girano affatto.
       const area = r.width * r.height;
       const periodoGiro = area > 40 && Math.random() < 0.3 ? Infinity : 0.04 + (area / 64) * 0.12 + Math.random() * 0.05;
       this._frammenti.push({
         sprite,
+        x: sprite.x,
+        y: sprite.y,
         vx: Math.cos(angolo) * velocita,
         vy: Math.sin(angolo) * velocita - esplosione.spintaVerso,
         periodoGiro,
         quarti: 0,
-        verso: Math.random() < 0.5 ? 1 : -1,
+        verso: Numbers.headOrTail() ? 1 : -1,
         attesaGiro: Math.random() * 0.05,
         aTerra: false,
       });
@@ -104,14 +115,12 @@ class Esplosione {
     for (const f of this._frammenti) {
       const s = f.sprite;
       if (!f.aTerra) f.vy += gravita * dt;
-      s.x += f.vx * dt;
-      s.y += f.vy * dt;
+      f.x += f.vx * dt;
+      f.y += f.vy * dt;
 
       // Il binario è y = 0: i pezzi ci rimbalzano sopra e poi strisciano fino a fermarsi.
-      const { width, height } = s.texture.frame;
-      const mezzo = (f.quarti % 2 === 0 ? height : width) / 2;
-      if (s.y + mezzo > 0 && f.vy > 0) {
-        s.y = -mezzo;
+      if (f.y + this.mezzaAltezza(f) > 0 && f.vy > 0) {
+        f.y = -this.mezzaAltezza(f);
         f.vy = -f.vy * rimbalzo;
         f.vx *= attrito;
         if (Math.abs(f.vy) < 40) {
@@ -121,7 +130,11 @@ class Esplosione {
           f.periodoGiro = Infinity;
         }
       }
-      if (f.aTerra) f.vx *= Math.pow(attrito, dt * 10);
+      if (f.aTerra) {
+        f.vx *= Math.pow(attrito, dt * 10);
+        // Il decadimento non arriva mai a zero: sotto questa soglia il pezzo si ferma davvero.
+        if (Math.abs(f.vx) < 5) f.vx = 0;
+      }
 
       if (f.periodoGiro !== Infinity) {
         f.attesaGiro -= dt;
@@ -129,8 +142,12 @@ class Esplosione {
           f.attesaGiro += f.periodoGiro;
           f.quarti = (f.quarti + f.verso + 4) % 4;
           s.rotation = (f.quarti * Math.PI) / 2;
+          // Un pezzo lungo che si gira vicino al binario ci affonderebbe: lo si appoggia sopra.
+          if (f.y + this.mezzaAltezza(f) > 0) f.y = -this.mezzaAltezza(f);
         }
       }
+      s.x = Math.round(f.x);
+      s.y = Math.round(f.y);
     }
   }
 
@@ -140,13 +157,19 @@ class Esplosione {
     this._strato.destroy({ children: true });
   }
 
-  private pieno(alfa: ImageData, x0: number, y0: number, w: number, h: number): boolean {
-    let pieni = 0;
+  /** Metà dell'ingombro verticale, che con un quarto di giro diventa la metà della larghezza. */
+  private mezzaAltezza(f: Frammento): number {
+    const { width, height } = f.sprite.texture.frame;
+    return (f.quarti % 2 === 0 ? height : width) / 2;
+  }
+
+  // Si scartano solo i rettangoli vuoti: la locomotiva sparisce tutta, e un pezzo quasi trasparente scartato
+  // farebbe svanire pantografo e bielle invece di farli volare.
+  private haPixel(alfa: ImageData, x0: number, y0: number, w: number, h: number): boolean {
     for (let y = y0; y < y0 + h; y++) {
-      for (let x = x0; x < x0 + w; x++) if (alfa.data[(y * alfa.width + x) * 4 + 3]! > 0) pieni++;
+      for (let x = x0; x < x0 + w; x++) if (alfa.data[(y * alfa.width + x) * 4 + 3]! > 0) return true;
     }
-    // Un pezzo con un pixel solo sembrerebbe polvere: almeno un quarto pieno.
-    return pieni * 4 >= w * h;
+    return false;
   }
 }
 
