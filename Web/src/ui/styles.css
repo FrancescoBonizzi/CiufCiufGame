@@ -65,10 +65,11 @@ button {
   image-rendering: pixelated;
 }
 
-/* Telefono in orizzontale, finestre basse o strette: tutto a ×2, ancora a pixel interi. Sotto i 1040 px di
+/* Telefono in orizzontale, finestre basse o strette: tutto a ×2, ancora a pixel interi. Sotto i 1057 px di
    larghezza le tre figure di una riga del menu a ×3 non starebbero accanto al titolo: 2×16 di margine,
-   312 di titolo, 36 di spazio, 3×216 di pannelli e 2×6 fra i pannelli fanno 1040. */
-@media (max-height: 680px), (max-width: 1040px) {
+   312 di titolo, 36 di spazio, 3×216 di pannelli, 2×6 fra i pannelli e fino a 17 per la barra di
+   scorrimento, il cui spazio il menu tiene riservato, fanno 1057. */
+@media (max-height: 680px), (max-width: 1057px) {
   :root {
     --scala: 2;
   }
@@ -155,30 +156,61 @@ button {
   gap: calc(6 * var(--pixel));
 }
 
-/* Menu: anteprima e ▶ da una parte, le tre righe di figure dall'altra. In verticale si impilano. */
-/* Misure fisse a pixel interi: in una finestra troppo bassa il menu scorre invece di uscire dallo schermo
-   ("safe" tiene visibile l'inizio quando il contenuto è più alto della finestra). */
-/* Il paesaggio si scurisce dietro il menu e resta luminoso ai bordi: bottoni, pannelli e titolo ne emergono. */
-.menu {
+/* Menu: prima le scelte, poi il ▶, nell'ordine in cui si usano. In orizzontale le tre righe di figure stanno
+   a sinistra e titolo e ▶ a destra, dove la lettura finisce; in verticale si impilano titolo, righe e ▶,
+   che resta in fondo alla stessa schermata. Le righe non vanno mai a capo: dove non ci stanno, menu.ts
+   rimpicciolisce le figure impostando --pixel su .menu__scelte. */
+/* Misure a pixel CSS interi, tranne quelle di .menu__scelte, intere in pixel del dispositivo (menu.ts): in una
+   finestra troppo bassa il menu scorre invece di uscire dallo schermo ("safe" tiene visibile l'inizio quando
+   il contenuto è più alto della finestra). */
+/* Il paesaggio si scurisce dietro menu e fine partita e resta luminoso ai bordi: bottoni, pannelli e titolo ne
+   emergono. */
+.menu,
+.esito {
   background-image:
     radial-gradient(ellipse 60% 70% at 50% 55%, rgb(43 33 51 / 55%), rgb(43 33 51 / 10%)),
     var(--img-menu-sfondo);
   background-size:
     100% 100%,
     calc(480px * var(--scala-sfondo, 3)) calc(270px * var(--scala-sfondo, 3));
+}
+
+.menu {
   height: 100svh;
   overflow-y: auto;
-  display: flex;
-  align-items: safe center;
+  /* Lo spazio della barra di scorrimento resta riservato: se comparisse e sparisse, cambierebbe la larghezza
+     da cui menu.ts ricava la misura delle figure, che a sua volta la farebbe comparire e sparire. */
+  scrollbar-gutter: stable;
+  display: grid;
+  grid-template-columns: minmax(0, max-content) max-content;
+  grid-template-areas:
+    "scelte titolo"
+    "scelte avvio";
+  align-content: safe center;
   justify-content: safe center;
-  gap: calc(12 * var(--pixel));
+  column-gap: calc(12 * var(--pixel));
+  row-gap: calc(4 * var(--pixel));
   padding: 16px;
 }
 
-@media (orientation: portrait) {
-  .menu {
-    flex-direction: column;
-  }
+.titolo-logo {
+  grid-area: titolo;
+  align-self: end;
+  justify-self: center;
+}
+
+.menu__scelte {
+  grid-area: scelte;
+  display: flex;
+  flex-direction: column;
+  gap: calc(3 * var(--pixel));
+  max-width: 100%;
+}
+
+.menu__avvio {
+  grid-area: avvio;
+  align-self: start;
+  justify-self: center;
 }
 
 /* Ombra netta di un pixel d'interfaccia, senza sfocatura: ogni elemento sembra uno sprite appoggiato. Vale in
@@ -186,8 +218,7 @@ button {
 .titolo-logo img,
 .tasto-grande,
 .tasto-medio,
-.scelta,
-.anteprima {
+.scelta {
   filter: drop-shadow(var(--pixel) var(--pixel) 0 var(--accent-ink));
 }
 
@@ -215,30 +246,32 @@ button {
   color: inherit;
 }
 
-.menu__anteprima {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: calc(4 * var(--pixel));
-}
-
-.anteprima {
-  width: calc(64 * var(--pixel));
-  aspect-ratio: 64 / 40;
-}
-
-.menu__scelte {
-  display: flex;
-  flex-direction: column;
-  gap: calc(3 * var(--pixel));
-  max-width: 100%;
-}
-
 .riga {
   display: flex;
-  flex-wrap: wrap;
+  /* "safe": se una riga non stesse nemmeno al più piccolo ingrandimento, esce a destra e non dove non si
+     arriva. */
+  justify-content: safe center;
   gap: calc(2 * var(--pixel));
-  justify-content: center;
+}
+
+.riga > .scelta {
+  flex: none;
+}
+
+/* Schermo verticale: titolo, righe e ▶ uno sotto l'altro. */
+@media (orientation: portrait) {
+  .menu {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "titolo"
+      "scelte"
+      "avvio";
+    row-gap: calc(8 * var(--pixel));
+  }
+
+  .titolo-logo {
+    align-self: auto;
+  }
 }
 
 /* Pannelli con la cornice pixel art (interfaccia/cornice*.png, 12×12 con 4 px di bordo). */
@@ -276,6 +309,8 @@ button {
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
+  /* Altrimenti il min-width di .didascalia la allargherebbe come il pannello. */
+  min-width: 0;
 }
 
 .campione {
@@ -285,19 +320,111 @@ button {
 }
 
 .didascalia {
-  font-size: 0.8rem;
+  /* Nei pannelli più rimpiccioliti anche il testo scende, finché «Campagna» sta nei 64 pixel della figura. */
+  font-size: clamp(0.6rem, calc(var(--pixel) * 11), 0.8rem);
   line-height: 1.2;
+  /* Larga quanto la figura, senza allargare il pannello: la riga misura solo i disegni (menu.ts), e una
+     didascalia lunga in un pannello rimpicciolito va su due righe. */
+  width: 0;
+  min-width: 100%;
+  text-align: center;
 }
 
-.esito__figura {
-  display: flex;
-  align-items: flex-end;
-  gap: 8px;
+/* Fine partita: titolo grande e bottoni un passo più grandi del resto dell'interfaccia (sempre multipli interi
+   della misura nativa), sopra una pioggia di coriandoli e stelle filanti, o di pezzi del treno. */
+.esito {
+  position: relative;
+  overflow: hidden;
+  gap: calc(8 * var(--pixel));
 }
 
-.esito__stazione {
-  width: calc(16 * var(--pixel));
-  height: calc(16 * var(--pixel));
+.esito .titolo {
+  position: relative;
+  font-size: clamp(3rem, 11vw, 6rem);
+}
+
+/* I bottoni sono un passo più grandi: misure, ombra e pressione seguono tutte quel pixel. */
+.esito .azioni {
+  --pixel: calc((var(--scala) + 1) * 1px);
+  position: relative;
+  gap: calc(6 * var(--pixel));
+}
+
+/* Alla vittoria la scritta saltella di due pixel, a scatti come la locomotiva del caricamento. */
+.esito--vittoria .titolo {
+  animation: esito-salto 0.7s steps(1, end) infinite;
+}
+
+@keyframes esito-salto {
+  50% {
+    transform: translateY(calc(-2 * var(--pixel)));
+  }
+}
+
+/* Prima di titolo e bottoni nel markup, e come loro posizionata: passa dietro. */
+.esito__pioggia {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Parte sopra il bordo alto e scende oltre quello basso; durata, ritardo e colonna li sceglie esito.ts. */
+.caduta {
+  position: absolute;
+  top: calc(-36 * var(--pixel));
+  animation: esito-cade linear infinite;
+}
+
+/* Gira a scatti di 90°: una rotazione continua storcerebbe i pixel. */
+.caduta > * {
+  display: block;
+  animation: esito-gira steps(4, end) infinite;
+}
+
+.caduta > .filante {
+  animation-name: esito-sventola;
+  animation-timing-function: steps(1, end);
+}
+
+.caduta canvas {
+  width: calc(32 * var(--pixel));
+  height: calc(32 * var(--pixel));
+}
+
+.coriandolo {
+  width: calc(4 * var(--pixel));
+  height: calc(3 * var(--pixel));
+  background: var(--colore);
+}
+
+@keyframes esito-cade {
+  to {
+    transform: translateY(calc(100svh + 72 * var(--pixel)));
+  }
+}
+
+/* Due pose, dritta e specchiata: con steps(2) su un solo fotogramma la seconda sarebbe scaleX(0), invisibile. */
+@keyframes esito-sventola {
+  50%,
+  100% {
+    transform: scaleX(-1);
+  }
+}
+
+@keyframes esito-gira {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esito__pioggia {
+    display: none;
+  }
+
+  .esito--vittoria .titolo {
+    animation: none;
+  }
 }
 
 .errori {

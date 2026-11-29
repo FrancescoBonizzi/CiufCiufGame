@@ -20,7 +20,7 @@ aperto. Ogni fase si chiude con le sue voci spuntate e una partita giocata davve
 | Treno | **Solo la locomotiva**, nessun vagone | Una hitbox corta e leggibile; i vagoni allungherebbero salti e distanze contro l'obiettivo del facile. |
 | Urto nel facile | L'ostacolo **viene sbalzato via** (parabola, rotazione, suono buffo); il treno frena e riprende velocità in circa 2 s | L'urto si capisce e non spaventa; la partita non si interrompe. |
 | HUD | **Nessuno**: solo il bottone di pausa; la stazione si scopre all'arrivo | La barra del percorso, con la locomotiva in miniatura sospesa sopra il cielo, sembrava un treno che vola (tolta in fase 6). Niente timer né punteggi. |
-| Menu | **Illustrato, usabile da chi non legge**: tre righe di figure (locomotive, colori, scenari) e un grande bottone ▶; parole solo come didascalia; anteprima dal vivo della locomotiva colorata | La bambina sceglie e parte da sola. |
+| Menu | **Illustrato, usabile da chi non legge**: tre righe di figure (locomotive, colori, scenari) e un grande bottone ▶; parole solo come didascalia; le locomotive si ricolorano dal vivo col colore scelto; il ▶ dopo le scelte e, su telefono, tutto in una schermata | La bambina sceglie e parte da sola. |
 | Pausa | Esc o bottone in alto a destra; pausa automatica a scheda nascosta (già nello starter) | Il tocco sul bottone di pausa non fa saltare. |
 | Scenari | **Campagna**, **cittadina con stazione**, **porto** con gru, navi e container, ispirati alle ferrovie dei cartoni per bambini senza nomi né personaggi | Ambienti che un bambino riconosce, sempre più fitti mentre il gioco accelera. Il porto rende colorato il livello difficile, che l'industria faceva grigio. |
 | Grafica | **Pixel art** generata con AI e ripulita a codice ([`docs/prompt-pixel-art.md`](docs/prompt-pixel-art.md)); ruote e bielle disegnate a codice | Un generatore non tiene ferma una biella fra un fotogramma e l'altro. |
@@ -149,7 +149,7 @@ in `try/catch`; un valore illeggibile torna ai default senza errori.
 
 ### 4. Menu, HUD, mobile
 
-- [x] Menu illustrato con anteprima dal vivo della locomotiva colorata (segnaposto fino alla fase 6)
+- [x] Menu illustrato con anteprima dal vivo della locomotiva colorata (segnaposto fino alla fase 6; anteprima tolta poi: ripeteva la locomotiva evidenziata nella riga)
 - [x] Sostituzione di palette sulla carrozzeria
 - [x] Preferenze salvate e ripristinate
 - [x] Barra del percorso (tolta in fase 6: sembrava un treno che vola)
@@ -190,7 +190,7 @@ dalla fase 7.
       fondo illustrato di menu e fine partita, font pixel (Pixelify Sans), favicon; tutto a ×3 (×2 su telefono)
 - [x] Una grana sola: sfondi generati a griglia fine, fondo del menu a ingrandimento intero, polvere
       all'atterraggio in pixel art
-- [x] Niente atlas: 52 PNG singoli per 173 KB, caricati prima del menu da `src/grafica/immagini.ts`.
+- [x] Niente atlas: 66 PNG singoli per 181 KB, caricati prima del menu da `src/grafica/immagini.ts`.
       Mentre arrivano, una locomotiva e una barra d'avanzamento scritte in `index.html` (compaiono prima
       ancora dello script)
 

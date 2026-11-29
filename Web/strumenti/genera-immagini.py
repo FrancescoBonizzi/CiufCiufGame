@@ -85,6 +85,15 @@ ICONA = (
 )
 PEZZO = (STILE + "One single tiny debris piece flying off a hit obstacle, drawn as if on an 8x8 pixel grid scaled "
          "up: one simple bold shape filling the image, centered, fully transparent background, nothing else. ")
+# Fine partita: cadono dall'alto. Molto più grandi dei pezzi dell'urto (32 pixel invece di 8): da soli sullo
+# schermo devono farsi riconoscere. La griglia nel prompt è solo un'indicazione di semplicità (il modello non
+# la rispetta): la misura finale la decide pulisci-immagini.py.
+ROTTAME = (STILE + "One single small loose part fallen off a cartoon toy locomotive after a crash, drawn as if on "
+           "a 16x16 pixel grid scaled up: one simple bold readable shape filling most of the image, centered, "
+           "fully transparent background, nothing else. The part is: ")
+FESTA = (STILE + "One single piece of party decoration, drawn as if on a 16x16 pixel grid scaled up: one simple "
+         "bold readable shape filling most of the image, centered, fully transparent background, nothing else. "
+         "It is: ")
 BOTTONE = (
     "Pixel art round push button for a children's game menu, seen from the front, drawn as if on a 32x32 pixel "
     "grid scaled up: a perfect circle face with a lighter highlight at the top-left, a darker thicker rim at the "
@@ -172,10 +181,6 @@ ASSET = {
                  "pitched red roof, a big round clock in the gable, two windows, a wooden door, and a green flag on "
                  "a pole on the roof. A blank sign board with no text. About 1.7 times wider than tall.",
                  "1536x1024"),
-    "icona-stazione": (STILE + OGGETTO + "A tiny icon of a small railway station, designed to stay readable at 16x16 "
-                       "pixels: very few, very big shapes. A cream square building with one dark door, a big bright "
-                       "red triangular roof, and a green flag on a pole on top. No details, no windows, no text.",
-                       "1024x1024"),
 
     # --- Pezzi che volano via all'urto nel facile ---
     "pezzo-legna": (PEZZO + "a small broken piece of a firewood log, brown bark with a light round ring on its end.",
@@ -187,6 +192,45 @@ ASSET = {
                       "cloud made of three round blobs, drawn as if on an 8x8 pixel grid scaled up. No rock, no "
                       "stone, no debris. Outline in a darker beige-brown instead of dark purple.", "1024x1024"),
     "pezzo-stella": (PEZZO + "a small bright yellow cartoon impact star with five points.", "1024x1024"),
+
+    # --- Fine partita: pezzi di treno che cadono quando perdi, stelle filanti quando vinci ---
+    "rottame-ruota": (ROTTAME + "a train wheel seen from the side: a round dark grey wheel with a light steel rim, "
+                      "four thick spokes and a small red hub.", "1024x1024"),
+    # Il bullone di lato sembrava un manubrio da palestra: il dado si legge di fronte.
+    "rottame-bullone": (ROTTAME + "a big steel hexagonal nut seen straight from the front: a bold hexagon with a "
+                        "big round hole in the middle, shiny light grey steel with a white highlight.",
+                        "1024x1024"),
+    "rottame-fumaiolo": (ROTTAME + "a short black steam locomotive smokestack, wider at the top like a funnel, "
+                         "with one thin grey band.", "1024x1024"),
+    "rottame-campanella": (ROTTAME + "a small shiny golden bell like the one on top of a steam locomotive.",
+                           "1024x1024"),
+    "rottame-portellone": (ROTTAME + "the round front smokebox door of a steam locomotive seen straight from the "
+                           "front: a dark charcoal disc with a lighter steel rim ring, a central steel handle "
+                           "wheel and a few rivets around the edge.", "1024x1024"),
+    "rottame-manometro": (ROTTAME + "a round brass pressure gauge from a locomotive boiler, seen from the front: "
+                          "a golden brass rim, a white dial with a few tick marks and one red needle, a short "
+                          "brass pipe stub at the bottom.", "1024x1024"),
+    "rottame-pistone": (ROTTAME + "a steam locomotive piston: a short shiny steel cylinder lying horizontally "
+                        "with a long thin steel rod sticking out of one end.", "1024x1024"),
+    "rottame-biella": (ROTTAME + "a steam locomotive connecting rod lying diagonally: a long flat bright steel bar "
+                       "with a round hole eye at each end, a few bolts.", "1024x1024"),
+    "rottame-ruota-motrice": (ROTTAME + "a big steam locomotive driving wheel seen from the side, painted bright "
+                              "red with many thin spokes, a dark steel tyre rim around it and a crescent "
+                              "counterweight.", "1024x1024"),
+    "rottame-respingente": (ROTTAME + "a railway buffer seen from the side: a round flat black-and-steel buffer "
+                            "plate on a short thick cylindrical spring housing, mounted on a small red plate.",
+                            "1024x1024"),
+    "rottame-gancio": (ROTTAME + "a railway coupling hook: a chunky dark steel hook shape attached to a short "
+                       "chain link.", "1024x1024"),
+    "rottame-fischio": (ROTTAME + "a shiny brass steam whistle from a locomotive: a vertical bell-shaped brass "
+                        "tube with a small lever on the side and a little white steam puff at the top.",
+                        "1024x1024"),
+    "festa-filante-rossa": (FESTA + "a curly paper party streamer, a bright red ribbon twisting in a loose spiral "
+                            "squiggle.", "1024x1024"),
+    "festa-filante-gialla": (FESTA + "a curly paper party streamer, a bright yellow ribbon twisting in a loose "
+                             "spiral squiggle.", "1024x1024"),
+    "festa-filante-azzurra": (FESTA + "a curly paper party streamer, a bright sky-blue ribbon twisting in a loose "
+                              "spiral squiggle.", "1024x1024"),
 
     # --- Interfaccia: icone, bottoni, titolo, fondo del menu ---
     "icona-gioca": (ICONA + "a play symbol, a big right-pointing triangle with rounded corners.", "1024x1024"),

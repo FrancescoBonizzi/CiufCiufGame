@@ -1,6 +1,6 @@
 import { MUSICA_SCENARIO, SUONI_LOCOMOTIVA } from "../config/audio.ts";
 import type { IdLivello } from "../config/livelli.ts";
-import { FOTOGRAMMA_LOCOMOTIVA, foglioLocomotiva, pxPerFotogramma } from "../grafica/locomotive.ts";
+import { FOTOGRAMMA_LOCOMOTIVA, foglioLocomotiva } from "../grafica/locomotive.ts";
 import { rampaDa } from "../grafica/palette.ts";
 import { canvasDa } from "../grafica/immagini.ts";
 import {
@@ -18,9 +18,6 @@ import { SoundManagerInstance } from "../services/SoundInstance.ts";
 import { TESTI } from "../testi.ts";
 import { ICONE } from "../ui/icone.ts";
 import router from "./router.ts";
-
-/** px/s dell'anteprima: le ruote girano come a velocità moderata, ognuna secondo il suo raggio. */
-const VELOCITA_ANTEPRIMA = 120;
 
 /** Campione di colore 12×12 disegnato a pixel, coi toni della stessa rampa che ricolora la locomotiva. */
 const campione = (colore: string): HTMLCanvasElement => {
@@ -68,16 +65,11 @@ export function renderMenuPage(container: HTMLElement): void {
       <span class="didascalia">${etichetta}</span>
     </button>`;
 
+  // Il ▶ viene dopo le scelte, nel markup come sullo schermo: chi sceglie finisce sul tasto per partire, e
+  // anche il Tab ci arriva dopo le tre righe. La griglia di styles.css dispone i blocchi secondo l'orientamento.
   container.innerHTML = `
     <main class="menu">
-      <section class="menu__anteprima">
-        <h1 class="titolo-logo" aria-label="${TESTI.titolo}">${ICONE.titolo}</h1>
-        <canvas id="anteprima" class="pixel anteprima" width="${larghezza}" height="${altezza}"></canvas>
-        <div class="azioni">
-          <button id="btn-gioca" class="tasto-grande" aria-label="${TESTI.menu.gioca}">${ICONE.gioca}</button>
-          <button id="btn-audio" class="tasto-medio" aria-pressed="${preferenze.audio}"></button>
-        </div>
-      </section>
+      <h1 class="titolo-logo" aria-label="${TESTI.titolo}">${ICONE.titolo}</h1>
       <section class="menu__scelte">
         <div class="riga" role="group" aria-label="${TESTI.menu.locomotive}">
           ${LOCOMOTIVE.map((id) =>
@@ -95,6 +87,10 @@ export function renderMenuPage(container: HTMLElement): void {
           ).join("")}
         </div>
       </section>
+      <div class="azioni menu__avvio">
+        <button id="btn-gioca" class="tasto-grande" aria-label="${TESTI.menu.gioca}">${ICONE.gioca}</button>
+        <button id="btn-audio" class="tasto-medio" aria-pressed="${preferenze.audio}"></button>
+      </div>
       <p class="crediti">${TESTI.menu.creditiMusiche}, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
     </main>
   `;
@@ -109,10 +105,44 @@ export function renderMenuPage(container: HTMLElement): void {
     segnaposto.replaceWith(miniatura);
   }
 
-  const anteprima = container.querySelector<HTMLCanvasElement>("#anteprima")!;
+  // Locomotive, colori e scenari stanno sempre su una riga: dove all'ingrandimento dell'interfaccia non ci
+  // starebbero (telefoni, finestre strette), le figure si rimpiccioliscono. Il nuovo ingrandimento è intero in
+  // pixel del dispositivo (×4 su un iPhone a densità 3 è 4/3 di px CSS), così ogni pixel del disegno resta un
+  // quadrato netto. Il ResizeObserver scatta alla prima disposizione e a ogni rotazione o ridimensionamento.
+  const menu = container.querySelector<HTMLElement>(".menu")!;
+  const scelte = container.querySelector<HTMLElement>(".menu__scelte")!;
+  const titolo = container.querySelector<HTMLElement>(".titolo-logo")!;
+  const avvio = container.querySelector<HTMLElement>(".menu__avvio")!;
+  let larghezzaDisegno = 0;
+  const adattaScelte = new ResizeObserver(() => {
+    // Il menu ha lasciato il posto a un'altra pagina.
+    if (!menu.isConnected) {
+      adattaScelte.disconnect();
+      return;
+    }
+    const scala = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--scala"));
+    // Una volta sola, alla prima disposizione, quando --pixel è ancora la scala intera dell'interfaccia: ogni
+    // misura delle righe ne è un multiplo, e la riga più larga (dal bordo del primo pannello a quello
+    // dell'ultimo) divisa per --pixel dà la sua larghezza in pixel del disegno. Più tardi, con un --pixel
+    // frazionario, i browser arrotondano i bordi e la divisione non tornerebbe. Le didascalie non contano
+    // (styles.css).
+    if (larghezzaDisegno === 0) {
+      const larghezzaRiga = (riga: Element) => riga.lastElementChild!.getBoundingClientRect().right - riga.firstElementChild!.getBoundingClientRect().left;
+      larghezzaDisegno = Math.max(...[...scelte.querySelectorAll(".riga")].map(larghezzaRiga)) / scala;
+    }
+    const stile = getComputedStyle(menu);
+    let disponibile = menu.clientWidth - parseFloat(stile.paddingLeft) - parseFloat(stile.paddingRight);
+    // Due colonne (orizzontale): titolo e ▶ occupano la seconda.
+    if (stile.gridTemplateColumns.split(" ").length > 1) {
+      disponibile -= parseFloat(stile.columnGap) + Math.max(titolo.offsetWidth, avvio.offsetWidth);
+    }
+    const passi = Math.max(1, Math.floor((disponibile * devicePixelRatio) / larghezzaDisegno));
+    scelte.style.setProperty("--pixel", `${Math.min(scala, passi / devicePixelRatio)}px`);
+  });
+  adattaScelte.observe(menu);
 
-  // Le figure delle locomotive si ridipingono col colore scelto: l'anteprima dal vivo è la stessa
-  // sostituzione di palette della partita.
+  // Le figure delle locomotive si ridipingono col colore scelto, con la stessa sostituzione di palette della
+  // partita: il treno evidenziato è già quello che correrà.
   const ridipingi = () => {
     for (const figura of container.querySelectorAll<HTMLCanvasElement>(".figura-locomotiva")) {
       const ctx = figura.getContext("2d")!;
@@ -121,23 +151,6 @@ export function renderMenuPage(container: HTMLElement): void {
     }
   };
   ridipingi();
-
-  const ctxAnteprima = anteprima.getContext("2d")!;
-  // La strada si accumula come in Locomotiva: cambiando locomotiva il giro continua da dov'era.
-  let strada = 0;
-  let prima: number | null = null;
-  const anima = (ora: number) => {
-    // Si ferma da solo quando il menu lascia il posto a un'altra pagina.
-    if (!anteprima.isConnected) return;
-    strada += prima === null ? 0 : (VELOCITA_ANTEPRIMA * Math.min(ora - prima, 100)) / 1000;
-    prima = ora;
-    const passi = Math.floor(strada / pxPerFotogramma(preferenze.locomotiva));
-    const fotogramma = passi % FOTOGRAMMA_LOCOMOTIVA.numero;
-    ctxAnteprima.clearRect(0, 0, larghezza, altezza);
-    ctxAnteprima.drawImage(foglioLocomotiva(preferenze.locomotiva, preferenze.colore), fotogramma * larghezza, 0, larghezza, altezza, 0, 0, larghezza, altezza);
-    requestAnimationFrame(anima);
-  };
-  requestAnimationFrame(anima);
 
   // La musica dello scenario scelto: cambia con la scelta e prosegue senza interruzioni nella partita, che
   // avvia la stessa. Prima del primo gesto Howler la tiene in attesa e la fa partire allo sblocco.
