@@ -158,6 +158,12 @@ class Scintille {
     }
   }
 
+  /** L'arco del pantografo resterebbe sospeso sui pezzi fino a fine durata. */
+  spegni(): void {
+    this._arcoResiduo = 0;
+    this.mostraForma(-1);
+  }
+
   destroy(): void {
     this._arco.destroy({ children: true });
     this._scorre.destroy({ children: true });

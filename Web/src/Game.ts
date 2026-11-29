@@ -2,6 +2,7 @@ import { Application, Container, Sprite, Ticker } from "pixi.js";
 import type GameAssets from "./assets/GameAssets.ts";
 import { COMUNE, LIVELLI, type Livello } from "./config/livelli.ts";
 import AudioPartita from "./gioco/AudioPartita.ts";
+import Esplosione from "./gioco/Esplosione.ts";
 import { creaEffettoLocomotiva, type EffettoLocomotiva } from "./gioco/Fumo.ts";
 import Generatore from "./gioco/Generatore.ts";
 import Pezzi from "./gioco/Pezzi.ts";
@@ -39,6 +40,7 @@ class Game {
   private readonly _polvere: ParticleSystem;
   private readonly _fumo: EffettoLocomotiva;
   private readonly _pezzi: Pezzi;
+  private readonly _esplosione: Esplosione;
   private readonly _audio: AudioPartita;
 
   private _stato: Stato = "viaggio";
@@ -104,6 +106,7 @@ class Game {
     });
 
     this._pezzi = new Pezzi(particelle);
+    this._esplosione = new Esplosione(particelle);
     this._audio = new AudioPartita(_sounds, preferenze.locomotiva, preferenze.livello);
 
     // Solo in sviluppo (Vite lo toglie dal build): lo stato che legge il bot della prova automatica.
@@ -138,6 +141,7 @@ class Game {
     this._polvere.update(dt);
     this._fumo.update(dt);
     this._pezzi.update(dt);
+    this._esplosione.update(dt);
     if (this._stato === "finita") return;
     this._tempo += dt;
 
@@ -239,6 +243,10 @@ class Game {
         this._attesa = 0;
         this._audio.schianto();
         this._camera.shake(8);
+        const { sprite } = this._locomotiva;
+        this._esplosione.scoppia(sprite.texture, sprite.x, sprite.y);
+        sprite.visible = false;
+        this._fumo.spegni();
         return;
       }
     }
@@ -259,6 +267,7 @@ class Game {
     this._polvere.destroy();
     this._fumo.destroy();
     this._pezzi.destroy();
+    this._esplosione.destroy();
   }
 }
 
