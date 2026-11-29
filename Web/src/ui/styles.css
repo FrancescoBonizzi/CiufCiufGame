@@ -160,9 +160,9 @@ button {
    a sinistra e titolo e ▶ a destra, dove la lettura finisce; in verticale si impilano titolo, righe e ▶,
    che resta in fondo alla stessa schermata. Le righe non vanno mai a capo: dove non ci stanno, menu.ts
    rimpicciolisce le figure impostando --pixel su .menu__scelte. */
-/* Misure a pixel interi del dispositivo (quelle di .menu__scelte le calcola menu.ts): in una finestra troppo
-   bassa il menu scorre invece di uscire dallo schermo ("safe" tiene visibile l'inizio quando il contenuto è
-   più alto della finestra). */
+/* Misure a pixel CSS interi, tranne quelle di .menu__scelte, intere in pixel del dispositivo (menu.ts): in una
+   finestra troppo bassa il menu scorre invece di uscire dallo schermo ("safe" tiene visibile l'inizio quando
+   il contenuto è più alto della finestra). */
 /* Il paesaggio si scurisce dietro menu e fine partita e resta luminoso ai bordi: bottoni, pannelli e titolo ne
    emergono. */
 .menu,
@@ -340,7 +340,6 @@ button {
 
 .esito .titolo {
   position: relative;
-  z-index: 1;
   font-size: clamp(3rem, 11vw, 6rem);
 }
 
@@ -348,7 +347,6 @@ button {
 .esito .azioni {
   --pixel: calc((var(--scala) + 1) * 1px);
   position: relative;
-  z-index: 1;
   gap: calc(6 * var(--pixel));
 }
 
@@ -363,10 +361,9 @@ button {
   }
 }
 
-/* Sotto titolo e bottoni (z-index 1): senza, le figure girate, che hanno un transform, passano davanti. */
+/* Prima di titolo e bottoni nel markup, e come loro posizionata: passa dietro. */
 .esito__pioggia {
   position: absolute;
-  z-index: 0;
   inset: 0;
   pointer-events: none;
 }
