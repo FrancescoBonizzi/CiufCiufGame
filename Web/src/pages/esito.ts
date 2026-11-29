@@ -8,8 +8,8 @@ import router from "./router.ts";
 type Esito = "vittoria" | "sconfitta";
 
 /** Quanti oggetti cadono insieme su un telefono in orizzontale: la vittoria è una festa fitta, la sconfitta una
- * manciata di pezzi del treno. Su schermi più larghi crescono in proporzione, fino a 2,2 volte: con lo stesso
- * numero, su desktop la pioggia sembrava rada. */
+ * manciata di pezzi del treno. Su schermi più larghi crescono, fino a 2,2 volte (il doppio a 1440 px): con lo
+ * stesso numero, su desktop la pioggia sembrava rada. */
 const QUANTE: Record<Esito, number> = { vittoria: 36, sconfitta: 16 };
 const LARGHEZZA_TELEFONO = 844;
 /** Coriandoli nei colori della carrozzeria, tranne il nero, che sul paesaggio scurito non si vedrebbe. */
@@ -69,7 +69,8 @@ export function renderEsitoPage(container: HTMLElement, esito: Esito): void {
   `;
 
   const pioggia = container.querySelector(".esito__pioggia")!;
-  const quante = Math.round(QUANTE[esito] * Numbers.clamp(innerWidth / LARGHEZZA_TELEFONO, 1, 2.2));
+  const fattore = Numbers.clamp(1 + (innerWidth - LARGHEZZA_TELEFONO) / 600, 1, 2.2);
+  const quante = Math.round(QUANTE[esito] * fattore);
   for (let i = 0; i < quante; i++) pioggia.appendChild(caduta(esito));
 
   container.querySelector("#btn-ancora")?.addEventListener("click", () => router.navigate("/game"));
