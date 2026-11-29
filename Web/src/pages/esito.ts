@@ -56,11 +56,12 @@ const caduta = (esito: Esito): HTMLElement => {
   } else if (esito === "vittoria") {
     figura = canvasDa(`esito/${aCaso(CADUTE_VITTORIA)}`);
     figura.classList.add("pixel", "filante");
+    contenitore.dataset["u"] = String(Math.random());
   } else {
     figura = canvasDa(`esito/${aCaso(CADUTE_SCONFITTA)}`);
     figura.classList.add("pixel");
+    contenitore.dataset["u"] = String(Math.random());
   }
-  if (!figura.classList.contains("coriandolo")) contenitore.dataset["u"] = String(Math.random());
   figura.style.animationDuration = `${Numbers.randomBetween(0.6, 1.6)}s`;
   if (Numbers.headOrTail()) figura.style.animationDirection = "reverse";
   contenitore.appendChild(figura);
@@ -92,7 +93,9 @@ export function renderEsitoPage(container: HTMLElement, esito: Esito): void {
   for (let i = 0; i < quante; i++) pioggia.appendChild(caduta(esito));
 
   // Le immagini cadono ai lati della colonna di titolo e bottoni, con un margine, e partono tutte dentro lo
-  // schermo. Si rifà a ogni cambio di misura: dopo la partita l'orientamento si sblocca e si può ruotare.
+  // schermo. Le colonne si rifanno a ogni cambio di misura (dopo la partita l'orientamento si sblocca e si
+  // può ruotare), il numero di pezzi resta quello dell'apertura. Si osserva anche la pioggia: nascosta da
+  // «riduci animazioni» misura zero, e quando ricompare le colonne vanno rifatte con la figura vera.
   const titolo = container.querySelector(".titolo")!;
   const azioni = container.querySelector(".azioni")!;
   const disponi = new ResizeObserver(() => {
@@ -116,6 +119,7 @@ export function renderEsitoPage(container: HTMLElement, esito: Esito): void {
     for (const c of immagini) c.style.left = `${colonnaNei(aiLati, Number(c.dataset["u"]))}px`;
   });
   disponi.observe(pagina);
+  disponi.observe(pioggia);
 
   container.querySelector("#btn-ancora")?.addEventListener("click", () => router.navigate("/game"));
   container.querySelector("#btn-menu")?.addEventListener("click", () => router.navigate("/"));
