@@ -85,9 +85,9 @@ ICONA = (
 )
 PEZZO = (STILE + "One single tiny debris piece flying off a hit obstacle, drawn as if on an 8x8 pixel grid scaled "
          "up: one simple bold shape filling the image, centered, fully transparent background, nothing else. ")
-# Fine partita: cadono dall'alto. Più grandi dei pezzi dell'urto (16 pixel invece di 8): da soli sullo schermo
-# devono farsi riconoscere. Ruota, fumaiolo, campanella e stelle filanti sono nati da un prompt a 12x12, poi
-# portato a 16 perché a 12 non si leggevano; la pulizia li riporta tutti a 16.
+# Fine partita: cadono dall'alto. Molto più grandi dei pezzi dell'urto (32 pixel invece di 8): da soli sullo
+# schermo devono farsi riconoscere. La griglia nel prompt è solo un'indicazione di semplicità (il modello non
+# la rispetta): la misura finale la decide pulisci-immagini.py.
 ROTTAME = (STILE + "One single small loose part fallen off a cartoon toy locomotive after a crash, drawn as if on "
            "a 16x16 pixel grid scaled up: one simple bold readable shape filling most of the image, centered, "
            "fully transparent background, nothing else. The part is: ")

@@ -340,6 +340,7 @@ button {
 
 .esito .titolo {
   position: relative;
+  z-index: 1;
   font-size: clamp(3rem, 11vw, 6rem);
 }
 
@@ -347,6 +348,7 @@ button {
 .esito .azioni {
   --pixel: calc((var(--scala) + 1) * 1px);
   position: relative;
+  z-index: 1;
   gap: calc(6 * var(--pixel));
 }
 
@@ -361,8 +363,10 @@ button {
   }
 }
 
+/* Sotto titolo e bottoni (z-index 1): senza, le figure girate, che hanno un transform, passano davanti. */
 .esito__pioggia {
   position: absolute;
+  z-index: 0;
   inset: 0;
   pointer-events: none;
 }
@@ -370,7 +374,7 @@ button {
 /* Parte sopra il bordo alto e scende oltre quello basso; durata, ritardo e colonna li sceglie esito.ts. */
 .caduta {
   position: absolute;
-  top: calc(-20 * var(--pixel));
+  top: calc(-36 * var(--pixel));
   animation: esito-cade linear infinite;
 }
 
@@ -386,8 +390,8 @@ button {
 }
 
 .caduta canvas {
-  width: calc(16 * var(--pixel));
-  height: calc(16 * var(--pixel));
+  width: calc(32 * var(--pixel));
+  height: calc(32 * var(--pixel));
 }
 
 .coriandolo {
@@ -398,7 +402,7 @@ button {
 
 @keyframes esito-cade {
   to {
-    transform: translateY(calc(100svh + 40 * var(--pixel)));
+    transform: translateY(calc(100svh + 72 * var(--pixel)));
   }
 }
 

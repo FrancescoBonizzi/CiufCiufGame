@@ -572,7 +572,8 @@ def pezzo(id_asset: str) -> None:
     salva(figura_quadrata(id_asset, 8, contorno=id_asset != "pezzo-polvere"), f"pezzi/{id_asset.split('-', 1)[1]}.png")
 
 
-# Fine partita: pezzi di treno (sconfitta) e stelle filanti (vittoria) che cadono dall'alto, a 16 pixel: a 12 ruota e stelle filanti non si leggevano.
+# Fine partita: pezzi di treno (sconfitta) e stelle filanti (vittoria) che cadono dall'alto, a 32 pixel con la grana del resto: a 12 e a 16 ruote, portellone e gancio non si
+# leggevano.
 CADUTE = ("rottame-ruota", "rottame-bullone", "rottame-fumaiolo", "rottame-campanella", "rottame-portellone",
           "rottame-manometro", "rottame-pistone", "rottame-biella", "rottame-ruota-motrice", "rottame-respingente",
           "rottame-gancio", "rottame-fischio",
@@ -580,7 +581,7 @@ CADUTE = ("rottame-ruota", "rottame-bullone", "rottame-fumaiolo", "rottame-campa
 
 
 def caduta(id_asset: str) -> None:
-    salva(figura_quadrata(id_asset, 16), f"esito/{id_asset}.png")
+    salva(figura_quadrata(id_asset, 32), f"esito/{id_asset}.png")
 
 
 BIANCO, GRIGIO_ICONA = (0xFF, 0xFF, 0xFF), (0xC9, 0xC6, 0xD1)

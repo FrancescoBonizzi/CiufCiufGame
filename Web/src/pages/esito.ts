@@ -10,7 +10,7 @@ type Esito = "vittoria" | "sconfitta";
 /** Quanti oggetti cadono insieme su un telefono in orizzontale: la vittoria è una festa fitta, la sconfitta una
  * manciata di pezzi del treno. Su schermi più larghi crescono, fino a 2,2 volte (il doppio a 1440 px): con lo
  * stesso numero, su desktop la pioggia sembrava rada. */
-const QUANTE: Record<Esito, number> = { vittoria: 36, sconfitta: 16 };
+const QUANTE: Record<Esito, number> = { vittoria: 36, sconfitta: 8 };
 const LARGHEZZA_TELEFONO = 844;
 /** Coriandoli nei colori della carrozzeria, tranne il nero, che sul paesaggio scurito non si vedrebbe. */
 const COLORI_CORIANDOLI = Object.entries(COLORI)
@@ -27,13 +27,13 @@ const caduta = (esito: Esito): HTMLElement => {
   contenitore.className = "caduta";
   const durata = Numbers.randomBetween(3, 6);
   // La figura parte tutta dentro lo schermo: la colonna è quella del suo bordo sinistro.
-  contenitore.style.left = `calc(${Math.random()} * (100% - 16 * var(--pixel)))`;
+  contenitore.style.left = `calc(${Math.random()} * (100% - 32 * var(--pixel)))`;
   contenitore.style.animationDuration = `${durata}s`;
   // Ritardo negativo: all'apertura la pioggia è già a metà, non parte tutta insieme dal bordo in alto.
   contenitore.style.animationDelay = `${-Math.random() * durata}s`;
 
   let figura: HTMLElement;
-  if (esito === "vittoria" && Math.random() < 0.7) {
+  if (esito === "vittoria" && Math.random() < 0.8) {
     figura = document.createElement("span");
     figura.className = "coriandolo";
     figura.style.setProperty("--colore", aCaso(COLORI_CORIANDOLI));
