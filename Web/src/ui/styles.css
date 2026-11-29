@@ -22,7 +22,7 @@
 
 * {
   -webkit-tap-highlight-color: transparent;
-  /* Niente zoom col doppio tocco: iOS ignora user-scalable=no del viewport; il pinch lo blocca main.ts. Lo scorrimento del menu resta. */
+  /* Niente zoom col doppio tocco: iOS ignora user-scalable=no del viewport; il pinch in Safari lo blocca main.ts. Lo scorrimento del menu resta. */
   touch-action: manipulation;
 }
 
