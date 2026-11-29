@@ -119,7 +119,7 @@ export function renderMenuPage(container: HTMLElement): void {
   const scelte = container.querySelector<HTMLElement>(".menu__scelte")!;
   const titolo = container.querySelector<HTMLElement>(".titolo-logo")!;
   const avvio = container.querySelector<HTMLElement>(".menu__avvio")!;
-  let pixelScelte = 0;
+  let larghezzaDisegno = 0;
   const adattaScelte = new ResizeObserver(() => {
     // Il menu ha lasciato il posto a un'altra pagina.
     if (!menu.isConnected) {
@@ -127,13 +127,15 @@ export function renderMenuPage(container: HTMLElement): void {
       return;
     }
     const scala = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--scala"));
-    if (pixelScelte === 0) pixelScelte = scala;
-    // Ogni misura delle righe è un multiplo di --pixel: la riga più larga, dal bordo del primo pannello a
-    // quello dell'ultimo, divisa per il --pixel con cui è disegnata, dà la sua larghezza in pixel del disegno.
-    // Le didascalie non contano (styles.css). Non scrollWidth: in una riga centrata la parte che esce a
-    // sinistra non vi rientra.
-    const larghezzaRiga = (riga: Element) => riga.lastElementChild!.getBoundingClientRect().right - riga.firstElementChild!.getBoundingClientRect().left;
-    const larghezzaDisegno = Math.max(...[...scelte.querySelectorAll(".riga")].map(larghezzaRiga)) / pixelScelte;
+    // Una volta sola, alla prima disposizione, quando --pixel è ancora la scala intera dell'interfaccia: ogni
+    // misura delle righe ne è un multiplo, e la riga più larga (dal bordo del primo pannello a quello
+    // dell'ultimo) divisa per --pixel dà la sua larghezza in pixel del disegno. Più tardi, con un --pixel
+    // frazionario, i browser arrotondano i bordi e la divisione non tornerebbe. Le didascalie non contano
+    // (styles.css).
+    if (larghezzaDisegno === 0) {
+      const larghezzaRiga = (riga: Element) => riga.lastElementChild!.getBoundingClientRect().right - riga.firstElementChild!.getBoundingClientRect().left;
+      larghezzaDisegno = Math.max(...[...scelte.querySelectorAll(".riga")].map(larghezzaRiga)) / scala;
+    }
     const stile = getComputedStyle(menu);
     let disponibile = menu.clientWidth - parseFloat(stile.paddingLeft) - parseFloat(stile.paddingRight);
     // Due colonne (orizzontale): titolo, anteprima e ▶ occupano la seconda.
@@ -141,8 +143,7 @@ export function renderMenuPage(container: HTMLElement): void {
       disponibile -= parseFloat(stile.columnGap) + Math.max(titolo.offsetWidth, avvio.offsetWidth);
     }
     const passi = Math.max(1, Math.floor((disponibile * devicePixelRatio) / larghezzaDisegno));
-    pixelScelte = Math.min(scala, passi / devicePixelRatio);
-    scelte.style.setProperty("--pixel", `${pixelScelte}px`);
+    scelte.style.setProperty("--pixel", `${Math.min(scala, passi / devicePixelRatio)}px`);
   });
   adattaScelte.observe(menu);
 

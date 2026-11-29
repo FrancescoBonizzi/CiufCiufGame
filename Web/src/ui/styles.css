@@ -171,6 +171,9 @@ button {
     calc(480px * var(--scala-sfondo, 3)) calc(270px * var(--scala-sfondo, 3));
   height: 100svh;
   overflow-y: auto;
+  /* Lo spazio della barra di scorrimento resta riservato: se comparisse e sparisse, cambierebbe la larghezza
+     da cui menu.ts ricava la misura delle figure, che a sua volta la farebbe comparire e sparire. */
+  scrollbar-gutter: stable;
   display: grid;
   grid-template-columns: minmax(0, max-content) max-content;
   grid-template-areas:
@@ -248,7 +251,9 @@ button {
 
 .riga {
   display: flex;
-  justify-content: center;
+  /* "safe": se una riga non stesse nemmeno al più piccolo ingrandimento, esce a destra e non dove non si
+     arriva. */
+  justify-content: safe center;
   gap: calc(2 * var(--pixel));
 }
 
@@ -272,7 +277,7 @@ button {
     align-self: auto;
   }
 
-  .anteprima {
+  .menu__avvio .anteprima {
     display: none;
   }
 }
@@ -312,6 +317,8 @@ button {
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
+  /* Altrimenti il min-width di .didascalia la allargherebbe come il pannello. */
+  min-width: 0;
 }
 
 .campione {
@@ -321,7 +328,8 @@ button {
 }
 
 .didascalia {
-  font-size: 0.8rem;
+  /* Nei pannelli più rimpiccioliti anche il testo scende, finché «Campagna» sta nei 64 pixel della figura. */
+  font-size: clamp(0.6rem, calc(var(--pixel) * 11), 0.8rem);
   line-height: 1.2;
   /* Larga quanto la figura, senza allargare il pannello: la riga misura solo i disegni (menu.ts), e una
      didascalia lunga in un pannello rimpicciolito va su due righe. */
