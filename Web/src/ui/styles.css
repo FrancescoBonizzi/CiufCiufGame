@@ -155,7 +155,9 @@ button {
   gap: calc(6 * var(--pixel));
 }
 
-/* Menu: anteprima e ▶ da una parte, le tre righe di figure dall'altra. In verticale si impilano. */
+/* Menu: prima le scelte, poi il ▶, nell'ordine in cui si usano. In orizzontale le tre righe di figure stanno
+   a sinistra e titolo, anteprima e ▶ a destra, dove la lettura finisce; in verticale si impilano titolo,
+   righe e ▶, che resta in fondo alla stessa schermata. */
 /* Misure fisse a pixel interi: in una finestra troppo bassa il menu scorre invece di uscire dallo schermo
    ("safe" tiene visibile l'inizio quando il contenuto è più alto della finestra). */
 /* Il paesaggio si scurisce dietro il menu e resta luminoso ai bordi: bottoni, pannelli e titolo ne emergono. */
@@ -168,17 +170,33 @@ button {
     calc(480px * var(--scala-sfondo, 3)) calc(270px * var(--scala-sfondo, 3));
   height: 100svh;
   overflow-y: auto;
-  display: flex;
-  align-items: safe center;
+  display: grid;
+  /* La colonna delle scelte può stringersi: le sue righe scorrono di lato invece di andare a capo. */
+  grid-template-columns: minmax(0, max-content) max-content;
+  grid-template-areas:
+    "scelte titolo"
+    "scelte avvio";
+  align-content: safe center;
   justify-content: safe center;
-  gap: calc(12 * var(--pixel));
+  column-gap: calc(12 * var(--pixel));
+  row-gap: calc(4 * var(--pixel));
   padding: 16px;
 }
 
-@media (orientation: portrait) {
-  .menu {
-    flex-direction: column;
-  }
+.titolo-logo {
+  grid-area: titolo;
+  align-self: end;
+  justify-self: center;
+}
+
+.menu__scelte {
+  grid-area: scelte;
+}
+
+.menu__avvio {
+  grid-area: avvio;
+  align-self: start;
+  justify-self: center;
 }
 
 /* Ombra netta di un pixel d'interfaccia, senza sfocatura: ogni elemento sembra uno sprite appoggiato. Vale in
@@ -215,7 +233,7 @@ button {
   color: inherit;
 }
 
-.menu__anteprima {
+.menu__avvio {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -236,9 +254,67 @@ button {
 
 .riga {
   display: flex;
-  flex-wrap: wrap;
   gap: calc(2 * var(--pixel));
-  justify-content: center;
+}
+
+/* Ogni riga resta su una linea e, dove non ci sta, scorre di lato a scatti di un pannello: andando a capo
+   il menu non starebbe in una schermata di telefono, in verticale (a ×2 tre pannelli, 3×144 più gli spazi,
+   superano i 390 px) né in orizzontale sui telefoni stretti (667 px). Il pannello tagliato sul bordo dice
+   che la riga continua. */
+.riga {
+  /* Il riferimento di offsetLeft, con cui menu.ts centra la scelta salvata. */
+  position: relative;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  /* L'ombra dei pannelli sporge di un pixel d'interfaccia: senza, lo scorrimento la taglierebbe. */
+  padding: 0 var(--pixel) var(--pixel) 0;
+}
+
+.riga::-webkit-scrollbar {
+  display: none;
+}
+
+.riga > .scelta {
+  flex: none;
+  scroll-snap-align: center;
+}
+
+/* Centrate quando c'è spazio, dall'inizio quando scorrono: "justify-content: center" taglierebbe la prima
+   figura fuori dalla zona raggiungibile. */
+.riga > :first-child {
+  margin-left: auto;
+}
+
+.riga > :last-child {
+  margin-right: auto;
+}
+
+/* Telefono in verticale: titolo, righe e ▶ uno sotto l'altro. L'anteprima animata ripeterebbe la locomotiva
+   già evidenziata nella sua riga: qui si toglie, così tutto sta in una schermata. */
+@media (orientation: portrait) {
+  .menu {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "titolo"
+      "scelte"
+      "avvio";
+    row-gap: calc(8 * var(--pixel));
+    /* Le righe arrivano ai bordi dello schermo; il margine laterale lo tengono loro, dentro lo scorrimento. */
+    padding-inline: 0;
+  }
+
+  .titolo-logo {
+    align-self: auto;
+  }
+
+  .anteprima {
+    display: none;
+  }
+
+  .riga {
+    padding-inline: 16px;
+  }
 }
 
 /* Pannelli con la cornice pixel art (interfaccia/cornice*.png, 12×12 con 4 px di bordo). */

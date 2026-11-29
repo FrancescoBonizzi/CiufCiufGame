@@ -68,16 +68,11 @@ export function renderMenuPage(container: HTMLElement): void {
       <span class="didascalia">${etichetta}</span>
     </button>`;
 
+  // Il ▶ viene dopo le scelte, nel markup come sullo schermo: chi sceglie finisce sul tasto per partire, e
+  // anche il Tab ci arriva per ultimo. La griglia di styles.css dispone i tre blocchi secondo l'orientamento.
   container.innerHTML = `
     <main class="menu">
-      <section class="menu__anteprima">
-        <h1 class="titolo-logo" aria-label="${TESTI.titolo}">${ICONE.titolo}</h1>
-        <canvas id="anteprima" class="pixel anteprima" width="${larghezza}" height="${altezza}"></canvas>
-        <div class="azioni">
-          <button id="btn-gioca" class="tasto-grande" aria-label="${TESTI.menu.gioca}">${ICONE.gioca}</button>
-          <button id="btn-audio" class="tasto-medio" aria-pressed="${preferenze.audio}"></button>
-        </div>
-      </section>
+      <h1 class="titolo-logo" aria-label="${TESTI.titolo}">${ICONE.titolo}</h1>
       <section class="menu__scelte">
         <div class="riga" role="group" aria-label="${TESTI.menu.locomotive}">
           ${LOCOMOTIVE.map((id) =>
@@ -95,6 +90,13 @@ export function renderMenuPage(container: HTMLElement): void {
           ).join("")}
         </div>
       </section>
+      <section class="menu__avvio">
+        <canvas id="anteprima" class="pixel anteprima" width="${larghezza}" height="${altezza}"></canvas>
+        <div class="azioni">
+          <button id="btn-gioca" class="tasto-grande" aria-label="${TESTI.menu.gioca}">${ICONE.gioca}</button>
+          <button id="btn-audio" class="tasto-medio" aria-pressed="${preferenze.audio}"></button>
+        </div>
+      </section>
       <p class="crediti">${TESTI.menu.creditiMusiche}, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
     </main>
   `;
@@ -108,6 +110,17 @@ export function renderMenuPage(container: HTMLElement): void {
     miniatura.classList.add("pixel");
     segnaposto.replaceWith(miniatura);
   }
+
+  // Su telefono in verticale le righe scorrono di lato e la scelta salvata (l'Elettrica, il Porto, il nero)
+  // può stare oltre il bordo: la riga parte centrata su di lei. Il ResizeObserver scatta alla prima
+  // disposizione e a ogni rotazione; dove la riga non scorre, scrollLeft resta 0 e non cambia niente.
+  const centraScelta = new ResizeObserver((voci) => {
+    for (const { target: riga } of voci) {
+      const scelta = riga.querySelector<HTMLElement>('.scelta[aria-pressed="true"]');
+      if (scelta) riga.scrollLeft = scelta.offsetLeft + scelta.offsetWidth / 2 - riga.clientWidth / 2;
+    }
+  });
+  for (const riga of container.querySelectorAll(".riga")) centraScelta.observe(riga);
 
   const anteprima = container.querySelector<HTMLCanvasElement>("#anteprima")!;
 
