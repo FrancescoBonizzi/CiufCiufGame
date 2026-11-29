@@ -85,6 +85,14 @@ ICONA = (
 )
 PEZZO = (STILE + "One single tiny debris piece flying off a hit obstacle, drawn as if on an 8x8 pixel grid scaled "
          "up: one simple bold shape filling the image, centered, fully transparent background, nothing else. ")
+# Fine partita: cadono dall'alto. Più grandi dei pezzi dell'urto (16 pixel invece di 8): da soli sullo schermo
+# devono farsi riconoscere.
+ROTTAME = (STILE + "One single small loose part fallen off a cartoon toy locomotive after a crash, drawn as if on "
+           "a 12x12 pixel grid scaled up: one simple bold readable shape filling most of the image, centered, "
+           "fully transparent background, nothing else. The part is: ")
+FESTA = (STILE + "One single piece of party decoration, drawn as if on a 12x12 pixel grid scaled up: one simple "
+         "bold readable shape filling most of the image, centered, fully transparent background, nothing else. "
+         "It is: ")
 BOTTONE = (
     "Pixel art round push button for a children's game menu, seen from the front, drawn as if on a 32x32 pixel "
     "grid scaled up: a perfect circle face with a lighter highlight at the top-left, a darker thicker rim at the "
@@ -172,10 +180,6 @@ ASSET = {
                  "pitched red roof, a big round clock in the gable, two windows, a wooden door, and a green flag on "
                  "a pole on the roof. A blank sign board with no text. About 1.7 times wider than tall.",
                  "1536x1024"),
-    "icona-stazione": (STILE + OGGETTO + "A tiny icon of a small railway station, designed to stay readable at 16x16 "
-                       "pixels: very few, very big shapes. A cream square building with one dark door, a big bright "
-                       "red triangular roof, and a green flag on a pole on top. No details, no windows, no text.",
-                       "1024x1024"),
 
     # --- Pezzi che volano via all'urto nel facile ---
     "pezzo-legna": (PEZZO + "a small broken piece of a firewood log, brown bark with a light round ring on its end.",
@@ -187,6 +191,21 @@ ASSET = {
                       "cloud made of three round blobs, drawn as if on an 8x8 pixel grid scaled up. No rock, no "
                       "stone, no debris. Outline in a darker beige-brown instead of dark purple.", "1024x1024"),
     "pezzo-stella": (PEZZO + "a small bright yellow cartoon impact star with five points.", "1024x1024"),
+
+    # --- Fine partita: pezzi di treno che cadono quando perdi, stelle filanti quando vinci ---
+    "rottame-ruota": (ROTTAME + "a train wheel seen from the side: a round dark grey wheel with a light steel rim, "
+                      "four thick spokes and a small red hub.", "1024x1024"),
+    "rottame-bullone": (ROTTAME + "a big hexagonal steel bolt with its nut, shiny light grey steel.", "1024x1024"),
+    "rottame-fumaiolo": (ROTTAME + "a short black steam locomotive smokestack, wider at the top like a funnel, "
+                         "with one thin grey band.", "1024x1024"),
+    "rottame-campanella": (ROTTAME + "a small shiny golden bell like the one on top of a steam locomotive.",
+                           "1024x1024"),
+    "festa-filante-rossa": (FESTA + "a curly paper party streamer, a bright red ribbon twisting in a loose spiral "
+                            "squiggle.", "1024x1024"),
+    "festa-filante-gialla": (FESTA + "a curly paper party streamer, a bright yellow ribbon twisting in a loose "
+                             "spiral squiggle.", "1024x1024"),
+    "festa-filante-azzurra": (FESTA + "a curly paper party streamer, a bright sky-blue ribbon twisting in a loose "
+                              "spiral squiggle.", "1024x1024"),
 
     # --- Interfaccia: icone, bottoni, titolo, fondo del menu ---
     "icona-gioca": (ICONA + "a play symbol, a big right-pointing triangle with rounded corners.", "1024x1024"),

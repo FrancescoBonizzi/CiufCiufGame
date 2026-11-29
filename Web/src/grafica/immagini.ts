@@ -12,6 +12,10 @@ type StratoScenario = "cielo" | "lontano" | "vicino" | "binario" | "miniatura";
 const STRATI: StratoScenario[] = ["cielo", "lontano", "vicino", "binario", "miniatura"];
 export type Pezzo = "legna" | "paglia" | "asse" | "stella" | "polvere";
 const PEZZI: Pezzo[] = ["legna", "paglia", "asse", "stella", "polvere"];
+// Fine partita: cadono dall'alto stelle filanti quando si vince, pezzi del treno quando si perde.
+export const CADUTE_VITTORIA = ["festa-filante-rossa", "festa-filante-gialla", "festa-filante-azzurra"] as const;
+export const CADUTE_SCONFITTA = ["rottame-ruota", "rottame-bullone", "rottame-fumaiolo", "rottame-campanella"] as const;
+type Caduta = (typeof CADUTE_VITTORIA)[number] | (typeof CADUTE_SCONFITTA)[number];
 // Usate dal DOM (icone.ts, styles.css): precaricate anche loro, così il menu non compare a pezzi.
 const INTERFACCIA = [
   "tasti/gioca", "tasti/pausa", "tasti/casa", "tasti/ancora", "tasti/audio", "tasti/muto", "icone/ruota",
@@ -24,9 +28,9 @@ export type NomeImmagine =
   | `effetti/${Effetto}`
   | `scenari/${IdLivello}-${StratoScenario}`
   | `pezzi/${Pezzo}`
+  | `esito/${Caduta}`
   | (typeof INTERFACCIA)[number]
-  | "stazione"
-  | "icona-stazione";
+  | "stazione";
 
 // Un file per variante di ostacolo: ostacoli/<tipo>-<indice>, come le varianti di OSTACOLI.
 const NOMI: NomeImmagine[] = [
@@ -35,9 +39,9 @@ const NOMI: NomeImmagine[] = [
     OSTACOLI[tipo].map((_, i) => `ostacoli/${tipo}-${i}` as const),
   ),
   "stazione",
-  "icona-stazione",
   ...EFFETTI.map((nome) => `effetti/${nome}` as const),
   ...PEZZI.map((nome) => `pezzi/${nome}` as const),
+  ...[...CADUTE_VITTORIA, ...CADUTE_SCONFITTA].map((nome) => `esito/${nome}` as const),
   ...INTERFACCIA,
   ...LIVELLI_IN_ORDINE.flatMap((livello) => STRATI.map((quale) => `scenari/${livello}-${quale}` as const)),
 ];

@@ -1,13 +1,52 @@
-import { FOTOGRAMMA_LOCOMOTIVA, foglioLocomotiva } from "../grafica/locomotive.ts";
-import { canvasDa } from "../grafica/immagini.ts";
-import { leggiPreferenze } from "../preferenze.ts";
+import { canvasDa, CADUTE_SCONFITTA, CADUTE_VITTORIA } from "../grafica/immagini.ts";
+import { COLORI } from "../preferenze.ts";
 import { TESTI } from "../testi.ts";
 import { ICONE } from "../ui/icone.ts";
 import router from "./router.ts";
 
 type Esito = "vittoria" | "sconfitta";
 
-// Fine partita: la stessa pagina per vittoria e sconfitta, con il bottone grande per rigiocare.
+/** Quanti oggetti cadono insieme: la vittoria è una festa fitta, la sconfitta una manciata di pezzi del treno. */
+const QUANTE: Record<Esito, number> = { vittoria: 36, sconfitta: 16 };
+/** Coriandoli nei colori della carrozzeria, tranne il nero, che sul paesaggio scurito non si vedrebbe. */
+const COLORI_CORIANDOLI = Object.entries(COLORI)
+  .filter(([nome]) => nome !== "nero")
+  .map(([, colore]) => colore);
+
+const aCaso = <T,>(elenco: readonly T[]): T => elenco[Math.floor(Math.random() * elenco.length)]!;
+
+// Una cosa che cade: un'immagine pixel art (stella filante, pezzo di treno) o un coriandolo, che è solo un
+// rettangolino di 3×2 pixel. Scende in verticale e intanto gira a scatti di 90°, così i pixel restano dritti;
+// le stelle filanti invece sventolano, specchiate a scatti: girate di lato sembrerebbero una «W».
+const caduta = (esito: Esito): HTMLElement => {
+  const contenitore = document.createElement("div");
+  contenitore.className = "caduta";
+  const durata = 3 + Math.random() * 3;
+  contenitore.style.left = `${Math.random() * 100}%`;
+  contenitore.style.animationDuration = `${durata}s`;
+  // Ritardo negativo: all'apertura la pioggia è già a metà, non parte tutta insieme dal bordo in alto.
+  contenitore.style.animationDelay = `${-Math.random() * durata}s`;
+
+  let figura: HTMLElement;
+  if (esito === "vittoria" && Math.random() < 0.7) {
+    figura = document.createElement("span");
+    figura.className = "coriandolo";
+    figura.style.setProperty("--colore", aCaso(COLORI_CORIANDOLI));
+  } else if (esito === "vittoria") {
+    figura = canvasDa(`esito/${aCaso(CADUTE_VITTORIA)}`);
+    figura.classList.add("pixel", "filante");
+  } else {
+    figura = canvasDa(`esito/${aCaso(CADUTE_SCONFITTA)}`);
+    figura.classList.add("pixel");
+  }
+  figura.style.animationDuration = `${0.6 + Math.random()}s`;
+  if (Math.random() < 0.5) figura.style.animationDirection = "reverse";
+  contenitore.appendChild(figura);
+  return contenitore;
+};
+
+// Fine partita: si capisce dall'esito prima che dalla scritta. Alla vittoria piovono coriandoli e stelle
+// filanti, alla sconfitta i pezzi del treno. Il paesaggio si scurisce dietro titolo e bottoni come nel menu.
 // Nessun punteggio: il traguardo è arrivare.
 export function renderEsitoPage(container: HTMLElement, esito: Esito): void {
   const testi = esito === "vittoria" ? TESTI.vittoria : TESTI.gameOver;
@@ -15,7 +54,7 @@ export function renderEsitoPage(container: HTMLElement, esito: Esito): void {
 
   container.innerHTML = `
     <main class="page esito esito--${esito}">
-      <div class="esito__figura"></div>
+      <div class="esito__pioggia" aria-hidden="true"></div>
       <h1 class="titolo">${testi.titolo}</h1>
       <nav class="azioni">
         <button id="btn-ancora" class="tasto-grande" aria-label="${rigioca}">${ICONE.ancora}</button>
@@ -24,22 +63,8 @@ export function renderEsitoPage(container: HTMLElement, esito: Esito): void {
     </main>
   `;
 
-  const preferenze = leggiPreferenze();
-  const { larghezza, altezza } = FOTOGRAMMA_LOCOMOTIVA;
-  const figura = container.querySelector(".esito__figura")!;
-  const locomotiva = document.createElement("canvas");
-  locomotiva.width = larghezza;
-  locomotiva.height = altezza;
-  locomotiva.className = "pixel esito__locomotiva";
-  locomotiva
-    .getContext("2d")!
-    .drawImage(foglioLocomotiva(preferenze.locomotiva, preferenze.colore), 0, 0, larghezza, altezza, 0, 0, larghezza, altezza);
-  figura.appendChild(locomotiva);
-  if (esito === "vittoria") {
-    const stazione = canvasDa("icona-stazione");
-    stazione.className = "pixel esito__stazione";
-    figura.appendChild(stazione);
-  }
+  const pioggia = container.querySelector(".esito__pioggia")!;
+  for (let i = 0; i < QUANTE[esito]; i++) pioggia.appendChild(caduta(esito));
 
   container.querySelector("#btn-ancora")?.addEventListener("click", () => router.navigate("/game"));
   container.querySelector("#btn-menu")?.addEventListener("click", () => router.navigate("/"));
