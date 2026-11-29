@@ -342,19 +342,11 @@ button {
   font-size: clamp(3rem, 11vw, 6rem);
 }
 
+/* I bottoni sono un passo più grandi: misure, ombra e pressione seguono tutte quel pixel. */
 .esito .azioni {
+  --pixel: calc((var(--scala) + 1) * 1px);
   position: relative;
-  gap: calc(8 * var(--pixel));
-}
-
-.esito .tasto-grande {
-  width: calc(32px * (var(--scala) + 1));
-  height: calc(32px * (var(--scala) + 1));
-}
-
-.esito .tasto-medio {
-  width: calc(24px * (var(--scala) + 1));
-  height: calc(24px * (var(--scala) + 1));
+  gap: calc(6 * var(--pixel));
 }
 
 /* Alla vittoria la scritta saltella di due pixel, a scatti come la locomotiva del caricamento. */
@@ -389,7 +381,7 @@ button {
 
 .caduta > .filante {
   animation-name: esito-sventola;
-  animation-timing-function: steps(2, end);
+  animation-timing-function: steps(1, end);
 }
 
 .caduta canvas {
@@ -409,8 +401,10 @@ button {
   }
 }
 
+/* Due pose, dritta e specchiata: con steps(2) su un solo fotogramma la seconda sarebbe scaleX(0), invisibile. */
 @keyframes esito-sventola {
-  to {
+  50%,
+  100% {
     transform: scaleX(-1);
   }
 }
@@ -430,7 +424,6 @@ button {
     animation: none;
   }
 }
-
 
 .errori {
   text-align: left;

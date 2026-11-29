@@ -1,5 +1,6 @@
 import { canvasDa, CADUTE_SCONFITTA, CADUTE_VITTORIA } from "../grafica/immagini.ts";
 import { COLORI } from "../preferenze.ts";
+import Numbers from "../services/Numbers.ts";
 import { TESTI } from "../testi.ts";
 import { ICONE } from "../ui/icone.ts";
 import router from "./router.ts";
@@ -21,8 +22,9 @@ const aCaso = <T,>(elenco: readonly T[]): T => elenco[Math.floor(Math.random() *
 const caduta = (esito: Esito): HTMLElement => {
   const contenitore = document.createElement("div");
   contenitore.className = "caduta";
-  const durata = 3 + Math.random() * 3;
-  contenitore.style.left = `${Math.random() * 100}%`;
+  const durata = Numbers.randomBetween(3, 6);
+  // La figura parte tutta dentro lo schermo: la colonna è quella del suo bordo sinistro.
+  contenitore.style.left = `calc(${Math.random()} * (100% - 16 * var(--pixel)))`;
   contenitore.style.animationDuration = `${durata}s`;
   // Ritardo negativo: all'apertura la pioggia è già a metà, non parte tutta insieme dal bordo in alto.
   contenitore.style.animationDelay = `${-Math.random() * durata}s`;
@@ -39,8 +41,8 @@ const caduta = (esito: Esito): HTMLElement => {
     figura = canvasDa(`esito/${aCaso(CADUTE_SCONFITTA)}`);
     figura.classList.add("pixel");
   }
-  figura.style.animationDuration = `${0.6 + Math.random()}s`;
-  if (Math.random() < 0.5) figura.style.animationDirection = "reverse";
+  figura.style.animationDuration = `${Numbers.randomBetween(0.6, 1.6)}s`;
+  if (Numbers.headOrTail()) figura.style.animationDirection = "reverse";
   contenitore.appendChild(figura);
   return contenitore;
 };

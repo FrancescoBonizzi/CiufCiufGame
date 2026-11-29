@@ -86,11 +86,12 @@ ICONA = (
 PEZZO = (STILE + "One single tiny debris piece flying off a hit obstacle, drawn as if on an 8x8 pixel grid scaled "
          "up: one simple bold shape filling the image, centered, fully transparent background, nothing else. ")
 # Fine partita: cadono dall'alto. Più grandi dei pezzi dell'urto (16 pixel invece di 8): da soli sullo schermo
-# devono farsi riconoscere.
+# devono farsi riconoscere. Le grezze scelte sono nate da un prompt a 12x12: a 12 non si leggevano, e la
+# pulizia le porta a 16.
 ROTTAME = (STILE + "One single small loose part fallen off a cartoon toy locomotive after a crash, drawn as if on "
-           "a 12x12 pixel grid scaled up: one simple bold readable shape filling most of the image, centered, "
+           "a 16x16 pixel grid scaled up: one simple bold readable shape filling most of the image, centered, "
            "fully transparent background, nothing else. The part is: ")
-FESTA = (STILE + "One single piece of party decoration, drawn as if on a 12x12 pixel grid scaled up: one simple "
+FESTA = (STILE + "One single piece of party decoration, drawn as if on a 16x16 pixel grid scaled up: one simple "
          "bold readable shape filling most of the image, centered, fully transparent background, nothing else. "
          "It is: ")
 BOTTONE = (
