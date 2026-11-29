@@ -22,9 +22,10 @@ const aCaso = <T,>(elenco: readonly T[]): T => elenco[Math.floor(Math.random() *
 /** Dove può cadere una figura grande: tratti [da, a] della colonna del suo bordo sinistro, in px. */
 type Tratti = [number, number][];
 
-/** Una colonna a caso dentro i tratti, ognuno con probabilità pari alla sua lunghezza. */
-const colonnaNei = (tratti: Tratti): number => {
-  let resto = Math.random() * tratti.reduce((somma, [da, a]) => somma + (a - da), 0);
+/** La colonna alla frazione `u` (0-1) della lunghezza totale dei tratti: con `u` a caso, ogni tratto è scelto
+ * in proporzione alla sua lunghezza. La stessa `u` ridà la colonna corrispondente quando i tratti cambiano. */
+const colonnaNei = (tratti: Tratti, u: number): number => {
+  let resto = u * tratti.reduce((somma, [da, a]) => somma + (a - da), 0);
   for (const [da, a] of tratti) {
     if (resto <= a - da) return da + resto;
     resto -= a - da;
@@ -36,8 +37,9 @@ const colonnaNei = (tratti: Tratti): number => {
 // rettangolino di 4×3 pixel. Scende in verticale e intanto gira a scatti di 90°, così i pixel restano dritti;
 // le stelle filanti invece sventolano, specchiate a scatti: girate di lato sembrerebbero una «W».
 // Le immagini cadono solo nei tratti ai lati di titolo e bottoni: grandi e tonde come una ruota, accanto ai
-// tasti sembrerebbero altri tasti. I coriandoli, piccoli, cadono ovunque.
-const caduta = (esito: Esito, aiLati: Tratti): HTMLElement => {
+// tasti sembrerebbero altri tasti. I coriandoli, piccoli, cadono ovunque. La colonna delle immagini la mette
+// disponi(), che la ricalcola quando lo schermo ruota.
+const caduta = (esito: Esito): HTMLElement => {
   const contenitore = document.createElement("div");
   contenitore.className = "caduta";
   const durata = Numbers.randomBetween(3, 6);
@@ -50,7 +52,7 @@ const caduta = (esito: Esito, aiLati: Tratti): HTMLElement => {
     figura = document.createElement("span");
     figura.className = "coriandolo";
     figura.style.setProperty("--colore", aCaso(COLORI_CORIANDOLI));
-    contenitore.style.left = `${Math.random() * 100}%`;
+    contenitore.style.left = `calc(${Math.random()} * (100% - 4 * var(--pixel)))`;
   } else if (esito === "vittoria") {
     figura = canvasDa(`esito/${aCaso(CADUTE_VITTORIA)}`);
     figura.classList.add("pixel", "filante");
@@ -58,7 +60,7 @@ const caduta = (esito: Esito, aiLati: Tratti): HTMLElement => {
     figura = canvasDa(`esito/${aCaso(CADUTE_SCONFITTA)}`);
     figura.classList.add("pixel");
   }
-  if (!figura.classList.contains("coriandolo")) contenitore.style.left = `${colonnaNei(aiLati)}px`;
+  if (!figura.classList.contains("coriandolo")) contenitore.dataset["u"] = String(Math.random());
   figura.style.animationDuration = `${Numbers.randomBetween(0.6, 1.6)}s`;
   if (Numbers.headOrTail()) figura.style.animationDirection = "reverse";
   contenitore.appendChild(figura);
@@ -83,20 +85,37 @@ export function renderEsitoPage(container: HTMLElement, esito: Esito): void {
     </main>
   `;
 
+  const pagina = container.querySelector<HTMLElement>(".esito")!;
   const pioggia = container.querySelector(".esito__pioggia")!;
-  // La colonna di titolo e bottoni, con un margine; la figura (32 pixel) parte tutta dentro lo schermo.
-  const titolo = container.querySelector(".titolo")!.getBoundingClientRect();
-  const azioni = container.querySelector(".azioni")!.getBoundingClientRect();
-  const figura = 32 * parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--scala"));
-  const margine = figura / 4;
-  const sinistra = Math.min(titolo.left, azioni.left) - margine - figura;
-  const destra = Math.max(titolo.right, azioni.right) + margine;
-  const tratti = ([[0, sinistra], [destra, innerWidth - figura]] as Tratti).filter(([da, a]) => a > da);
-  // Su uno schermo troppo stretto per i lati, meglio una pioggia su tutto che nessuna.
-  const aiLati: Tratti = tratti.length > 0 ? tratti : [[0, Math.max(0, innerWidth - figura)]];
   const fattore = Numbers.clamp(1 + (innerWidth - LARGHEZZA_TELEFONO) / 600, 1, 2.2);
   const quante = Math.round(QUANTE[esito] * fattore);
-  for (let i = 0; i < quante; i++) pioggia.appendChild(caduta(esito, aiLati));
+  for (let i = 0; i < quante; i++) pioggia.appendChild(caduta(esito));
+
+  // Le immagini cadono ai lati della colonna di titolo e bottoni, con un margine, e partono tutte dentro lo
+  // schermo. Si rifà a ogni cambio di misura: dopo la partita l'orientamento si sblocca e si può ruotare.
+  const titolo = container.querySelector(".titolo")!;
+  const azioni = container.querySelector(".azioni")!;
+  const disponi = new ResizeObserver(() => {
+    // La pagina ha lasciato il posto a un'altra.
+    if (!pagina.isConnected) {
+      disponi.disconnect();
+      return;
+    }
+    const immagini = [...pioggia.querySelectorAll<HTMLElement>(".caduta[data-u]")];
+    if (immagini.length === 0) return;
+    // La misura della figura com'è disegnata (offsetWidth ignora il giro), non ricopiata dal CSS.
+    const figura = immagini[0]!.querySelector("canvas")!.offsetWidth;
+    const t = titolo.getBoundingClientRect();
+    const a = azioni.getBoundingClientRect();
+    const larghezza = pagina.clientWidth;
+    const sinistra = Math.min(t.left, a.left) - figura / 4 - figura;
+    const destra = Math.max(t.right, a.right) + figura / 4;
+    const tratti = ([[0, sinistra], [destra, larghezza - figura]] as Tratti).filter(([da, fine]) => fine > da);
+    // Su uno schermo troppo stretto per i lati, meglio una pioggia su tutto che nessuna.
+    const aiLati: Tratti = tratti.length > 0 ? tratti : [[0, Math.max(0, larghezza - figura)]];
+    for (const c of immagini) c.style.left = `${colonnaNei(aiLati, Number(c.dataset["u"]))}px`;
+  });
+  disponi.observe(pagina);
 
   container.querySelector("#btn-ancora")?.addEventListener("click", () => router.navigate("/game"));
   container.querySelector("#btn-menu")?.addEventListener("click", () => router.navigate("/"));
