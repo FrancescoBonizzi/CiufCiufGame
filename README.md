@@ -2,12 +2,15 @@
 
 **Una locomotiva corre lungo i binari: salta gli ostacoli e arriva in stazione.**
 
-[Gioca sul web](https://imaginesoftware.it/ciufciuf-play/) · [Pagina del progetto](https://imaginesoftware.it/open-source-projects/ciufciuf)
+### [▶ Gioca ora sul web](https://imaginesoftware.it/ciufciuf-play/)
+
+Gratis, nel browser, su smartphone, tablet e PC. Nessuna installazione, nessuna pubblicità, nessun tracciamento.
 
 ![Una locomotiva a vapore rossa salta una staccionata nella campagna](docs/screenshot/partita-campagna.png)
 
 Gioco web 2D per tutti, pensato perché il livello facile sia giocabile anche da una bambina di quattro anni:
-un solo comando, partite brevi con un traguardo, nessun punteggio.
+un solo comando, partite brevi con un traguardo, nessun punteggio. La storia completa è sulla
+[pagina del progetto](https://imaginesoftware.it/open-source-projects/ciufciuf).
 
 ## Come si gioca
 
@@ -28,9 +31,9 @@ un solo comando, partite brevi con un traguardo, nessun punteggio.
 
 ![La locomotiva elettrica azzurra al porto, davanti a un container](docs/screenshot/partita-porto.png)
 
-## Com'è fatto
+## Dietro le quinte
 
-- **PixiJS 8**, Vite e TypeScript; menu e fine partita sono pagine HTML, Pixi disegna solo la corsa.
+- **Menu in HTML, corsa in PixiJS**: menu e fine partita sono pagine HTML, Pixi disegna solo la corsa.
 - **Pixel art a 480×270**, ingrandita di un fattore intero dove lo schermo arriva almeno al doppio. Sprite e sfondi sono generati con AI e ripuliti a
   codice ([`docs/prompt-pixel-art.md`](docs/prompt-pixel-art.md)); ruote, bielle e scintille del pantografo
   sono disegnate a codice. Il colore della locomotiva si cambia sostituendo la palette della carrozzeria.
@@ -39,26 +42,35 @@ un solo comando, partite brevi con un traguardo, nessun punteggio.
 - **Ogni ostacolo è superabile per costruzione**: `validaConfigurazione` verifica a ogni avvio in sviluppo, e
   in un test sulla configurazione rilasciata, che a ogni velocità ci sia una finestra utile per saltare e che
   sotto le travi si passi da terra.
-- Nessun tracciamento, nessuna pubblicità, nessun dato raccolto: le preferenze restano nel browser.
+- **Nessun dato raccolto**: le preferenze restano nel browser.
 
 Decisioni, conti e storia dello sviluppo: [ROADMAP.md](ROADMAP.md).
 
-## Sviluppo
+## Tecnologie
 
-Il gioco sta in `Web/`.
+Il gioco è in [`Web/`](Web): [TypeScript](https://www.typescriptlang.org), [PixiJS 8](https://pixijs.com) per la grafica, [Howler.js](https://howlerjs.com) per l'audio, [Navigo](https://github.com/krasimir/navigo) per le pagine, [Vite](https://vite.dev) per la build, [Vitest](https://vitest.dev) per i test.
 
-```sh
+## Avviarlo in locale
+
+Serve [Node.js](https://nodejs.org) 20.19 o successivo (lo richiede Vite 7).
+
+```bash
 cd Web
 npm install
-npm run dev     # http://localhost:5173/ciufciuf-play/
-npm test        # validaConfigurazione sulla configurazione rilasciata
-npm run build
+npm run dev
 ```
 
-Il bilanciamento dei tre livelli sta in `Web/src/config/livelli.ts`; i testi in `Web/src/testi.ts`. Il build
-si pubblica nella sottocartella `ciufciuf-play/` del sito Imagine Software.
+Il gioco risponde su `http://localhost:5173/ciufciuf-play/`: il percorso coincide con quello di pubblicazione sul sito. `npm run build` produce la versione statica in `Web/dist`; `npm test` controlla con `validaConfigurazione` la configurazione rilasciata.
 
-## Crediti e licenza
+Il bilanciamento dei tre livelli sta in [`Web/src/config/livelli.ts`](Web/src/config/livelli.ts); i testi in [`Web/src/testi.ts`](Web/src/testi.ts).
 
-Codice e pixel art sotto licenza [MIT](LICENSE). Musiche di Kevin MacLeod (CC BY 4.0), effetti sonori CC0 da
-Freesound, font Pixelify Sans: elenco completo in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+## Crediti
+
+- Codice: Francesco Bonizzi
+- Pixel art: generata con AI e ripulita a codice
+- Musiche: Kevin MacLeod (CC BY 4.0)
+- Effetti sonori: registrazioni CC0 da Freesound
+
+## Licenza
+
+Codice e pixel art sono rilasciati sotto [licenza MIT](LICENSE). Musiche, effetti sonori e il font Pixelify Sans restano sotto le loro licenze, elencate in [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).

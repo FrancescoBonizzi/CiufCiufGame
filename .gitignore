@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+
+# Rider
+.idea/
+
+# Node.js
+node_modules/
+dist/
+*.log
