@@ -1,7 +1,7 @@
 import { ASSETS_ROOT } from "../assets/paths.ts";
 
 // Bottoni e icone sono pixel art (strumenti/pulisci-immagini.py, TASTI): bottone e icona sono un'immagine
-// sola, mostrata a ×3 come tutta l'interfaccia. Chi non legge riconosce la figura; l'etichetta resta
+// sola, mostrata alla scala di tutta l'interfaccia. Chi non legge riconosce la figura; l'etichetta resta
 // nell'aria-label del bottone.
 const immagine = (file: string) =>
   `<img class="pixel" src="${ASSETS_ROOT}images/${file}.png" alt="" draggable="false">`;

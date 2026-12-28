@@ -1,17 +1,20 @@
 import { Application, TextureSource } from "pixi.js";
 import { loadAssets } from "../assets/AssetsLoader.ts";
-import { GAME } from "../config.ts";
+import { GAME, GRANA } from "../config.ts";
 import Game from "../Game.ts";
 import { leggiPreferenze } from "../preferenze.ts";
 import { SoundManagerInstance } from "../services/SoundInstance.ts";
 import { TESTI } from "../testi.ts";
 import { ICONE } from "../ui/icone.ts";
 import LoadingText from "../ui/LoadingText.ts";
+import { apriMenu, chiudiMenu } from "../ui/tastiMenu.ts";
+import Schermo from "../world/Schermo.ts";
 import router from "./router.ts";
 
 // Ogni ingresso in /game crea un'Application nuova e ogni uscita la distrugge: niente stato che passa
 // da una partita all'altra. Le texture restano nella cache di Assets, quindi la seconda partita non ricarica.
 let app: Application | null = null;
+let schermo: Schermo | null = null;
 let game: Game | null = null;
 let gameContainer: HTMLDivElement | null = null;
 let orientationOverlay: HTMLDivElement | null = null;
@@ -20,7 +23,6 @@ let resizeObserver: ResizeObserver | null = null;
 
 // Pause indipendenti: il ticker gira solo se nessuna è attiva.
 let pausedByOrientation = false;
-let pausedByHiddenPage = false;
 let pausedByPlayer = false;
 
 // WARNING: initGame attende più volte (init, caricamento). Se nel frattempo si esce da /game, destroyGame
@@ -36,7 +38,7 @@ export async function initGame(container: HTMLElement) {
     <div id="game-wrapper">
       <div id="game-container"></div>
       <button id="btn-pausa" class="tasto-pausa" aria-label="${TESTI.partita.pausa}">${ICONE.pausa}</button>
-      <div id="pause-overlay" class="overlay-pausa">
+      <div id="pause-overlay" class="overlay-pausa" data-fila>
         <button id="btn-riprendi" class="tasto-grande" aria-label="${TESTI.partita.riprendi}">${ICONE.gioca}</button>
         <button id="btn-pausa-menu" class="tasto-medio" aria-label="${TESTI.partita.menu}">${ICONE.casa}</button>
       </div>
@@ -58,16 +60,8 @@ export async function initGame(container: HTMLElement) {
   for (const elemento of container.querySelectorAll("#btn-pausa, #pause-overlay")) {
     elemento.addEventListener("pointerdown", (e) => e.stopPropagation());
   }
-  container.querySelector("#btn-pausa")?.addEventListener("click", (e) => {
-    // Il fuoco resta sul bottone: lo spazio dopo la ripresa lo riattiverebbe.
-    (e.currentTarget as HTMLElement).blur();
-    setPausedByPlayer(true);
-  });
-  container.querySelector("#btn-riprendi")?.addEventListener("click", (e) => {
-    // Con il fuoco su Riprendi lo spazio attiverebbe il bottone invece di far saltare.
-    (e.currentTarget as HTMLElement).blur();
-    setPausedByPlayer(false);
-  });
+  container.querySelector("#btn-pausa")?.addEventListener("click", () => setPausedByPlayer(true));
+  container.querySelector("#btn-riprendi")?.addEventListener("click", () => setPausedByPlayer(false));
   container.querySelector("#btn-pausa-menu")?.addEventListener("click", () => router.navigate("/"));
 
   if (GAME.pixelArt) {
@@ -83,20 +77,18 @@ export async function initGame(container: HTMLElement) {
       height: GAME.height,
       background: GAME.background,
       antialias: !GAME.pixelArt,
-      // Sprite e particelle a coordinate intere: a risoluzione 2 una posizione frazionaria li metterebbe a
-      // mezzo pixel di gioco, fuori dalla griglia degli altri.
+      // Ogni vertice sul pixel disegnato più vicino: una posizione frazionaria finirebbe fuori griglia.
       roundPixels: GAME.pixelArt,
       autoDensity: true,
-      // Oltre 2x la memoria del canvas cresce col quadrato senza differenza visibile.
-      resolution: Math.min(window.devicePixelRatio || 1, 2),
+      resolution: GRANA,
     });
     if (mySession !== session) {
       newApp.destroy(true, { children: true });
       return;
     }
     app = newApp;
-    app.canvas.classList.toggle("pixel-art", GAME.pixelArt);
     gameContainer.appendChild(app.canvas);
+    schermo = new Schermo(app, gameContainer);
 
     // Esiste su Android Chrome; iOS Safari non la implementa, e lì resta l'overlay. Prima della 16.4 Safari
     // non ha nemmeno screen.orientation: senza il ?. la lettura lancia e la partita non parte. Non si attende:
@@ -109,6 +101,7 @@ export async function initGame(container: HTMLElement) {
     resizeObserver.observe(gameContainer);
     resize();
     document.addEventListener("visibilitychange", onVisibilityChange);
+    window.addEventListener("blur", onBlur);
     window.addEventListener("keydown", onKeyDown);
 
     // Il font prima di qualunque Text, anche la scritta di caricamento.
@@ -126,6 +119,8 @@ export async function initGame(container: HTMLElement) {
       onSconfitta: () => router.navigate("/gameover", { historyAPIMethod: "replaceState" }),
     });
     app.ticker.add((ticker) => game?.update(ticker));
+    // Chi se n'è andato prima che i due eventi fossero ascoltati non li manda più.
+    if (document.hidden || !document.hasFocus()) setPausedByPlayer(true);
   } catch (e) {
     console.error(e);
     alert(TESTI.erroreCaricamento);
@@ -136,6 +131,7 @@ export async function initGame(container: HTMLElement) {
 export function destroyGame() {
   session++;
   document.removeEventListener("visibilitychange", onVisibilityChange);
+  window.removeEventListener("blur", onBlur);
   window.removeEventListener("keydown", onKeyDown);
   resizeObserver?.disconnect();
   resizeObserver = null;
@@ -146,6 +142,8 @@ export function destroyGame() {
   SoundManagerInstance.fermaPartita();
   game?.destroy();
   game = null;
+  schermo?.destroy();
+  schermo = null;
   // children: true distrugge l'albero della scena; le texture no, perché restano in cache per la prossima partita.
   app?.destroy(true, { children: true });
   app = null;
@@ -153,7 +151,6 @@ export function destroyGame() {
   orientationOverlay = null;
   pauseOverlay = null;
   pausedByOrientation = false;
-  pausedByHiddenPage = false;
   pausedByPlayer = false;
 }
 
@@ -173,32 +170,36 @@ function resize() {
   pausedByOrientation = wrongOrientation;
   applyPause();
 
-  // Letterbox: il renderer resta alla risoluzione logica, si scala solo la misura CSS del canvas.
-  let scale = Math.min(containerW / GAME.width, containerH / GAME.height);
-  if (GAME.pixelArt && scale >= 2) scale = Math.floor(scale);
-  app.canvas.style.width = `${Math.floor(GAME.width * scale)}px`;
-  app.canvas.style.height = `${Math.floor(GAME.height * scale)}px`;
+  schermo?.adatta();
 }
 
+// Chi lascia la finestra trova la pausa aperta e la chiude da sé: ripartendo da sola, la partita lo coglierebbe con le
+// mani lontane dai tasti. Una finestra messa davanti non nasconde la pagina: per quella c'è blur.
 function onVisibilityChange() {
-  pausedByHiddenPage = document.hidden;
-  applyPause();
+  if (document.hidden) setPausedByPlayer(true);
+}
+
+function onBlur() {
+  setPausedByPlayer(true);
 }
 
 function onKeyDown(e: KeyboardEvent) {
-  if (e.code === "Escape") setPausedByPlayer(!pausedByPlayer);
+  if (e.code === "Escape" && !e.repeat) setPausedByPlayer(!pausedByPlayer);
 }
 
 function setPausedByPlayer(paused: boolean) {
+  if (paused === pausedByPlayer || !pauseOverlay) return;
   pausedByPlayer = paused;
-  pauseOverlay?.classList.toggle("visible", paused);
+  pauseOverlay.classList.toggle("visible", paused);
+  if (paused) apriMenu(pauseOverlay, pauseOverlay.querySelector<HTMLElement>("#btn-riprendi"));
+  else chiudiMenu(pauseOverlay);
   applyPause();
 }
 
 function applyPause() {
   if (!app) return;
   // NOTE: il ticker ripartito non recupera il tempo passato in pausa, quindi nessun salto in avanti.
-  const paused = pausedByOrientation || pausedByHiddenPage || pausedByPlayer;
+  const paused = pausedByOrientation || pausedByPlayer;
   // Un punto solo per tutte le pause: i suoni si fermano e riprendono con il ticker.
   if (paused) SoundManagerInstance.sospendi("partita");
   else SoundManagerInstance.riprendi("partita");

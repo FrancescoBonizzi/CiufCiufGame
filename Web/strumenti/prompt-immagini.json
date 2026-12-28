@@ -1,0 +1,458 @@
+{
+  "immagini": {
+    "alberi-1": {
+      "prompt": "Pixel art game background layer for a cheerful children's side-scrolling train game, late 16-bit / modern indie quality, painterly but crisp. Side view, orthographic. NO dark outlines: shapes are defined by light and colour. Light from the top-left, clear light side and shadow side on every volume. No text, no people, no vehicles, no railway. VERY FINE pixel art: draw it exactly as if the whole image were only 768 pixels wide and 512 pixels tall, then scaled up; every pixel is a tiny crisp square. No blur, no gradients, no dithering. A nearer row of countryside trees and bushes behind a railway: groups of big round leafy oaks and poplars of different heights with rich volume (sunlit warm yellow-green tops, deep cool green shadows, visible trunks), with wide open gaps between the groups where only low bushes and tall grass remain. Saturated, warm. No fences, no hay, no houses. Trees reach 40% of the image height, in the gaps the bushes reach only 10%. Everything above the scenery is fully transparent: NO sky, no clouds. The scenery runs across the whole width, touching both left and right edges, at the same ground height on both edges.",
+      "misura": "1536x1024",
+      "trasparente": true
+    },
+    "alberi-2": {
+      "prompt": "Pixel art game background layer for a cheerful children's side-scrolling train game, late 16-bit / modern indie quality, painterly but crisp. Side view, orthographic. NO dark outlines: shapes are defined by light and colour. Light from the top-left, clear light side and shadow side on every volume. No text, no people, no vehicles, no railway. VERY FINE pixel art: draw it exactly as if the whole image were only 768 pixels wide and 512 pixels tall, then scaled up; every pixel is a tiny crisp square. No blur, no gradients, no dithering. A nearer row of countryside trees and bushes behind a railway: groups of big round leafy oaks and poplars of different heights with rich volume (sunlit warm yellow-green tops, deep cool green shadows, visible trunks), with wide open gaps between the groups where only low bushes and tall grass remain. Saturated, warm. No fences, no hay, no houses. Trees reach 40% of the image height, in the gaps the bushes reach only 10%. Everything above the scenery is fully transparent: NO sky, no clouds. The scenery runs across the whole width, touching both left and right edges, at the same ground height on both edges.",
+      "misura": "1536x1024",
+      "trasparente": true
+    },
+    "barca-1": {
+      "prompt": "Hand-placed pixel art sprite in the style of the best modern indie pixel art games: big crisp square pixels on ONE perfectly regular grid; the object is exactly 44 pixels wide and fills the image. Clean clusters of flat colour, smooth stepped curves, NO stray pixels, NO noise, NO dithering, no gradients, no anti-aliasing, no blur. 4-5 tones per material, light from the top-left. Only details that read clearly at this size. NO dark outline: edges in darker tones of the same colours, slightly soft colours, it belongs to the background. Strict side view, friendly toy-like proportions. A small wooden fishing boat in the evening, side view facing right: white and blue hull, tiny cabin with one warm lit window, a short mast with a lantern. Fully transparent background, no ground, no cast shadow, no text.",
+      "misura": "1024x1024",
+      "trasparente": true
+    },
+    "binario-1": {
+      "prompt": "Pixel art game background layer for a cheerful children's side-scrolling train game, late 16-bit / modern indie quality, painterly but crisp. Side view, orthographic. NO dark outlines: shapes are defined by light and colour. Light from the top-left, clear light side and shadow side on every volume. No text, no people, no vehicles, . VERY FINE pixel art: draw it exactly as if the whole image were only 768 pixels wide and 512 pixels tall, then scaled up; every pixel is a tiny crisp square. No blur, no gradients, no dithering. A straight railway track seen exactly from the side, filling the whole width: one shiny steel rail on top with a bright highlight line on the head, a thin web and a foot, steel clips, the ends of warm brown wooden sleepers with visible wood grain just below it at regular distance, and grey-brown gravel ballast made of small individually shaded stones underneath, with a few tufts of grass and tiny flowers among the stones, filling the bottom. The track is a strip in the bottom 25% of the image, fully transparent above the rail. The rail is perfectly horizontal and uniform.",
+      "misura": "1536x1024",
+      "trasparente": true
+    },
+    "cielo-2": {
+      "prompt": "Pixel art game background layer for a cheerful children's side-scrolling train game, late 16-bit / modern indie quality, painterly but crisp. Side view, orthographic. NO dark outlines: shapes are defined by light and colour. Light from the top-left, clear light side and shadow side on every volume. No text, no people, no vehicles, no railway. VERY FINE pixel art: draw it exactly as if the whole image were only 768 pixels wide and 512 pixels tall, then scaled up; every pixel is a tiny crisp square. No blur, no gradients, no dithering. A luminous early-morning countryside sky for the whole image: soft clear blue at the top turning into pale warm cream-peach near the horizon at the bottom, a few beautiful layered cumulus clouds with warm lit tops and cool lilac-blue undersides, mostly in the upper half, small thin clouds lower. Calm, airy, not busy. Only sky, no ground, no sun disc.",
+      "misura": "1536x1024",
+      "trasparente": false
+    },
+    "costa-intera": {
+      "prompt": "This pixel art coast layer is cut off vertically on its left side: the wooded hillside with houses must continue. Redraw the SAME image and complete the missing left part: the hill rounds off at its top and descends gently to the left with the same trees and a few small lit houses, down to the rocky shoreline, ending before the left edge of the image; the far left stays empty and transparent. Everything already drawn stays identical: same style, pixels, colours, position. The bottom shoreline stays perfectly flat at the same height. Transparent background, no sea, no sky.",
+      "misura": "1536x1024",
+      "trasparente": true,
+      "da": "costa-tagliata",
+      "nota": "costa-tagliata è la collina di difficile-costa-1 (primi 870 pixel) accostata al bordo destro"
+    },
+    "difficile-banchina-1": {
+      "prompt": "Pixel art game background layer for a cheerful children's side-scrolling train game, late 16-bit / modern indie quality, painterly but crisp. Side view, orthographic. NO dark outlines: shapes are defined by light and colour. Light from the top-left, clear light side and shadow side on every volume. No text, no people, no vehicles, no railway. VERY FINE pixel art: draw it exactly as if the whole image were only 768 pixels wide and 512 pixels tall, then scaled up; every pixel is a tiny crisp square. No blur, no gradients, no dithering.  LIGHT: clear blue summer evening just after sunset: deep teal-blue shadows, last peach glow, warm electric lamps. Magical and cheerful, never scary; nothing pure black. ONLY a concrete harbour quay wall seen from the side: warm grey concrete with vertical joints, a steel rail with rivets along the top edge, small caged lamps mounted on the wall at regular distance, each casting a soft warm cone of light down the wall, a little green moss and small weeds at the base. Calm, low detail, mid-bright so that things in front of it stand out. The wall fills the bottom 20% of the image. No containers, no barrels, no bollards, no life rings, nothing on top. Everything above the scenery is fully transparent: NO sky, no clouds. The scenery runs across the whole width, touching both left and right edges, at the same ground height on both edges.",
+      "misura": "1536x1024",
+      "trasparente": true
+    },
+    "difficile-cielo-1": {
+      "prompt": "Pixel art game background layer for a cheerful children's side-scrolling train game, late 16-bit / modern indie quality, painterly but crisp. Side view, orthographic. NO dark outlines: shapes are defined by light and colour. Light from the top-left, clear light side and shadow side on every volume. No text, no people, no vehicles, no railway. VERY FINE pixel art: draw it exactly as if the whole image were only 768 pixels wide and 512 pixels tall, then scaled up; every pixel is a tiny crisp square. No blur, no gradients, no dithering.  LIGHT: clear blue summer evening just after sunset: deep teal-blue shadows, last peach glow, warm electric lamps. Magical and cheerful, never scary; nothing pure black. An evening sky over a calm sea for the whole image: deep teal-blue sky at the top turning turquoise and then a peach-orange glow on the horizon, a few small clouds with pink undersides, NO stars, NO moon; far low mountain silhouettes on the horizon; the bottom 30% is calm dark-blue sea with a soft peach glow near the horizon and fine horizontal ripples. No boats, no lights, no land in front.",
+      "misura": "1536x1024",
+      "trasparente": false
+    },
+    "difficile-costa-1": {
+      "prompt": "Pixel art game background layer for a cheerful children's side-scrolling train game, late 16-bit / modern indie quality, painterly but crisp. Side view, orthographic. NO dark outlines: shapes are defined by light and colour. Light from the top-left, clear light side and shadow side on every volume. No text, no people, no vehicles, no railway. VERY FINE pixel art: draw it exactly as if the whole image were only 768 pixels wide and 512 pixels tall, then scaled up; every pixel is a tiny crisp square. No blur, no gradients, no dithering.  LIGHT: clear blue summer evening just after sunset: deep teal-blue shadows, last peach glow, warm electric lamps. Magical and cheerful, never scary; nothing pure black. A coast seen across a bay: on the left a long wooded hillside descending to the water, covered with small houses with many warm lit windows and street lamps along the shore; then open EMPTY transparent space; on the right a small rocky islet with a red-and-white striped lighthouse whose lantern room is bright, and a keeper's house. The bottom edge is the shoreline, perfectly flat. The hill reaches 45% of the image height. Between hill and islet nothing at all, fully transparent. No sea drawn, no boats, no sky.",
+      "misura": "1536x1024",
+      "trasparente": true
+    },
+    "difficile-porto-1": {
+      "prompt": "Pixel art game background layer for a cheerful children's side-scrolling train game, late 16-bit / modern indie quality, painterly but crisp. Side view, orthographic. NO dark outlines: shapes are defined by light and colour. Light from the top-left, clear light side and shadow side on every volume. No text, no people, no vehicles, no railway. VERY FINE pixel art: draw it exactly as if the whole image were only 768 pixels wide and 512 pixels tall, then scaled up; every pixel is a tiny crisp square. No blur, no gradients, no dithering.  LIGHT: clear blue summer evening just after sunset: deep teal-blue shadows, last peach glow, warm electric lamps. Magical and cheerful, never scary; nothing pure black. A harbour yard in the middle distance: low warehouses with lit windows and blue roofs, neat stacks of colourful shipping containers slightly darkened and hazy, tall floodlight poles with warm lamps, a few trees, a small red-roofed harbour office, gaps between the groups where the sea will show. NO cranes, no ships. It fills the bottom 26% of the image. Everything above the scenery is fully transparent: NO sky, no clouds. The scenery runs across the whole width, touching both left and right edges, at the same ground height on both edges.",
+      "misura": "1536x1024",
+      "trasparente": true
+    },
+    "difficile-porto-2": {
+      "prompt": "Pixel art game background layer for a cheerful children's side-scrolling train game, late 16-bit / modern indie quality, painterly but crisp. Side view, orthographic. NO dark outlines: shapes are defined by light and colour. Light from the top-left, clear light side and shadow side on every volume. No text, no people, no vehicles, no railway. VERY FINE pixel art: draw it exactly as if the whole image were only 768 pixels wide and 512 pixels tall, then scaled up; every pixel is a tiny crisp square. No blur, no gradients, no dithering.  LIGHT: clear blue summer evening just after sunset: deep teal-blue shadows, last peach glow, warm electric lamps. Magical and cheerful, never scary; nothing pure black. A harbour yard in the middle distance: low warehouses with lit windows and blue roofs, neat stacks of colourful shipping containers slightly darkened and hazy, tall floodlight poles with warm lamps, a few trees, a small red-roofed harbour office, gaps between the groups where the sea will show. NO cranes, no ships. It fills the bottom 26% of the image. Everything above the scenery is fully transparent: NO sky, no clouds. The scenery runs across the whole width, touching both left and right edges, at the same ground height on both edges.",
+      "misura": "1536x1024",
+      "trasparente": true
+    },
+    "difficile-primopiano-1": {
+      "prompt": "Pixel art game background layer for a cheerful children's side-scrolling train game, late 16-bit / modern indie quality, painterly but crisp. Side view, orthographic. NO dark outlines: shapes are defined by light and colour. Light from the top-left, clear light side and shadow side on every volume. No text, no people, no vehicles, no railway. VERY FINE pixel art: draw it exactly as if the whole image were only 768 pixels wide and 512 pixels tall, then scaled up; every pixel is a tiny crisp square. No blur, no gradients, no dithering.  LIGHT: clear blue summer evening just after sunset: deep teal-blue shadows, last peach glow, warm electric lamps. Magical and cheerful, never scary; nothing pure black. Extreme foreground: separate clumps of tall dark blue-green coastal grass and a few small pale sea daisies, very close to the viewer, growing up from the bottom edge, wide empty transparent gaps between clumps. It fills only the bottom 14% of the image. Everything above the scenery is fully transparent: NO sky, no clouds. The scenery runs across the whole width, touching both left and right edges, at the same ground height on both edges.",
+      "misura": "1536x1024",
+      "trasparente": true
+    },
+    "facile-colline-2": {
+      "prompt": "Pixel art game background layer for a cheerful children's side-scrolling train game, late 16-bit / modern indie quality, painterly but crisp. Side view, orthographic. NO dark outlines: shapes are defined by light and colour. Light from the top-left, clear light side and shadow side on every volume. No text, no people, no vehicles, no railway. VERY FINE pixel art: draw it exactly as if the whole image were only 768 pixels wide and 512 pixels tall, then scaled up; every pixel is a tiny crisp square. No blur, no gradients, no dithering. Very distant landscape ONLY: two or three overlapping ridges of soft lilac-blue mountains and pale blue-green rolling hills with tiny far woods, small pale fields and one tiny village with a bell tower. Low contrast, softened by morning haze. NO near trees, NO big trees, NO flowers, NO rocks, no foreground at all. The scenery fills the bottom 36% of the image. Everything above the scenery is fully transparent: NO sky, no clouds. The scenery runs across the whole width, touching both left and right edges, at the same ground height on both edges.",
+      "misura": "1536x1024",
+      "trasparente": true
+    },
+    "fattoria-1": {
+      "prompt": "Pixel art game background layer for a cheerful children's side-scrolling train game, late 16-bit / modern indie quality, painterly but crisp. Side view, orthographic. NO dark outlines: shapes are defined by light and colour. Light from the top-left, clear light side and shadow side on every volume. No text, no people, no vehicles, no railway. VERY FINE pixel art: draw it exactly as if the whole image were only 768 pixels wide and 512 pixels tall, then scaled up; every pixel is a tiny crisp square. No blur, no gradients, no dithering. Middle distance: rolling green hills with a patchwork of wheat, lavender and green fields with visible crop rows, hedgerows, a winding lane, a wooden windmill on a knoll, a red barn, a farmhouse with a red roof, orchards in rows, a small pond. Medium saturation, slightly cool and hazy, softer than a foreground. Varied skyline: a high knoll on one side, a low valley in the middle. The scenery fills the bottom 42% of the image. Everything above the scenery is fully transparent: NO sky, no clouds. The scenery runs across the whole width, touching both left and right edges, at the same ground height on both edges.",
+      "misura": "1536x1024",
+      "trasparente": true
+    },
+    "fattoria-2": {
+      "prompt": "Pixel art game background layer for a cheerful children's side-scrolling train game, late 16-bit / modern indie quality, painterly but crisp. Side view, orthographic. NO dark outlines: shapes are defined by light and colour. Light from the top-left, clear light side and shadow side on every volume. No text, no people, no vehicles, no railway. VERY FINE pixel art: draw it exactly as if the whole image were only 768 pixels wide and 512 pixels tall, then scaled up; every pixel is a tiny crisp square. No blur, no gradients, no dithering. Middle distance: rolling green hills with a patchwork of wheat, lavender and green fields with visible crop rows, hedgerows, a winding lane, a wooden windmill on a knoll, a red barn, a farmhouse with a red roof, orchards in rows, a small pond. Medium saturation, slightly cool and hazy, softer than a foreground. Varied skyline: a high knoll on one side, a low valley in the middle. The scenery fills the bottom 42% of the image. Everything above the scenery is fully transparent: NO sky, no clouds. The scenery runs across the whole width, touching both left and right edges, at the same ground height on both edges.",
+      "misura": "1536x1024",
+      "trasparente": true
+    },
+    "fattoria-2b": {
+      "prompt": "Redraw this SAME pixel art landscape strip, identical in everything: same style, colours, positions, heights, left and right edges. Only ONE change: remove the windmill from the hill on the right and put there one big round leafy oak tree of the same height as the other trees. No windmill anywhere. Transparent background above, no sky.",
+      "misura": "1536x1024",
+      "trasparente": true,
+      "da": "fattoria-2"
+    },
+    "festa-filante-azzurra": {
+      "prompt": "Pixel art game asset, 16-bit era style, clean and readable for a 4-year-old child. Side view, orthographic, no perspective. Thick dark outline (#2b2133) around every object. Flat shading with at most 3 tones per material, light coming from the top-left. Limited palette, no gradients, no dithering, no anti-aliasing, no blur, no glow, no text, no watermark. Friendly, rounded, cartoon shapes. Big chunky pixels on a coarse, perfectly regular pixel grid. One single piece of party decoration, drawn as if on a 16x16 pixel grid scaled up: one simple bold readable shape filling most of the image, centered, fully transparent background, nothing else. It is: a curly paper party streamer, a bright sky-blue ribbon twisting in a loose spiral squiggle.",
+      "misura": "1024x1024",
+      "trasparente": true
+    },
+    "festa-filante-gialla": {
+      "prompt": "Pixel art game asset, 16-bit era style, clean and readable for a 4-year-old child. Side view, orthographic, no perspective. Thick dark outline (#2b2133) around every object. Flat shading with at most 3 tones per material, light coming from the top-left. Limited palette, no gradients, no dithering, no anti-aliasing, no blur, no glow, no text, no watermark. Friendly, rounded, cartoon shapes. Big chunky pixels on a coarse, perfectly regular pixel grid. One single piece of party decoration, drawn as if on a 16x16 pixel grid scaled up: one simple bold readable shape filling most of the image, centered, fully transparent background, nothing else. It is: a curly paper party streamer, a bright yellow ribbon twisting in a loose spiral squiggle.",
+      "misura": "1024x1024",
+      "trasparente": true
+    },
+    "festa-filante-rossa": {
+      "prompt": "Pixel art game asset, 16-bit era style, clean and readable for a 4-year-old child. Side view, orthographic, no perspective. Thick dark outline (#2b2133) around every object. Flat shading with at most 3 tones per material, light coming from the top-left. Limited palette, no gradients, no dithering, no anti-aliasing, no blur, no glow, no text, no watermark. Friendly, rounded, cartoon shapes. Big chunky pixels on a coarse, perfectly regular pixel grid. One single piece of party decoration, drawn as if on a 16x16 pixel grid scaled up: one simple bold readable shape filling most of the image, centered, fully transparent background, nothing else. It is: a curly paper party streamer, a bright red ribbon twisting in a loose spiral squiggle.",
+      "misura": "1024x1024",
+      "trasparente": true
+    },
+    "fumo": {
+      "prompt": "Pixel art game asset, 16-bit era style, clean and readable for a 4-year-old child. Side view, orthographic, no perspective. Thick dark outline (#2b2133) around every object. Flat shading with at most 3 tones per material, light coming from the top-left. Limited palette, no gradients, no dithering, no anti-aliasing, no blur, no glow, no text, no watermark. Friendly, rounded, cartoon shapes. Big chunky pixels on a coarse, perfectly regular pixel grid. ONLY the effect itself, floating alone in the middle of a fully transparent background. NO locomotive, no train, no vehicle, no machine, no chimney, no object producing it, no ground, nothing else at all. A single soft round puff of white and very light grey steam, made of four overlapping round blobs, like a small cartoon cloud. Outline in light grey (#b8b2c0), not dark.",
+      "misura": "1024x1024",
+      "trasparente": true
+    },
+    "gru-2": {
+      "prompt": "Hand-placed pixel art sprite in the style of the best modern indie pixel art games: big crisp square pixels on ONE perfectly regular grid; the object is exactly 150 pixels wide and fills the image. Clean clusters of flat colour, smooth stepped curves, NO stray pixels, NO noise, NO dithering, no gradients, no anti-aliasing, no blur. 4-5 tones per material, light from the top-left. Only details that read clearly at this size. NO dark outline: edges in darker tones of the same colours, slightly soft colours, it belongs to the background. Strict side view, friendly toy-like proportions. A tall ship-to-shore harbour gantry crane, orange steel: two pairs of legs with cross bracing, a long horizontal boom extending to the right, a white operator cabin, suspension cables from an A-frame top, small red warning lamps on the tips. EMPTY boom: no trolley, no hook, no container. Evening light: slightly dark and hazy. Fully transparent background, no ground, no cast shadow, no text.",
+      "misura": "1536x1024",
+      "trasparente": true
+    },
+    "m-barile-1": {
+      "prompt": "This is a damaged low-resolution game sprite of a blue oil barrel with a yellow label. Redraw it as a perfectly clean, hand-placed pixel art sprite: SAME object, same colours, same position, same outer size and same proportions as in the image. Every pixel is a crisp square exactly 18 image pixels wide on one perfectly regular grid; the sprite is exactly 36 pixels wide and 52 pixels tall and touches all four sides of its box. Simplify: few big readable details, clean clusters of flat colour, 4 tones per material, light from the top-left, symmetrical where the object is symmetrical, one-pixel dark outline #2b2133 around the silhouette. No stray pixels, no dithering, no gradients, no blur. Fully transparent background, no shadow, no text.",
+      "misura": "1024x1536",
+      "trasparente": true,
+      "da": "o-barile-1-ingrandita",
+      "nota": "nativa stirata a 36×52 e ingrandita ×18"
+    },
+    "m-carrello-1": {
+      "prompt": "This is a damaged low-resolution game sprite of a station luggage trolley with a blue and a red suitcase. Redraw it as a perfectly clean, hand-placed pixel art sprite: SAME object, same colours, same position, same outer size and same proportions as in the image. Every pixel is a crisp square exactly 17 image pixels wide on one perfectly regular grid; the sprite is exactly 80 pixels wide and 56 pixels tall and touches all four sides of its box. Simplify: few big readable details, clean clusters of flat colour, 4 tones per material, light from the top-left, symmetrical where the object is symmetrical, one-pixel dark outline #2b2133 around the silhouette. No stray pixels, no dithering, no gradients, no blur. Fully transparent background, no shadow, no text.",
+      "misura": "1536x1024",
+      "trasparente": true,
+      "da": "o-carrello-1-ingrandita",
+      "nota": "nativa stirata a 80×56 e ingrandita ×17"
+    },
+    "m-container-verde-2": {
+      "prompt": "This is a damaged low-resolution game sprite of the door end of a green shipping container. Redraw it as a perfectly clean, hand-placed pixel art sprite: SAME object, same colours, same position, same outer size and same proportions as in the image. Every pixel is a crisp square exactly 18 image pixels wide on one perfectly regular grid; the sprite is exactly 40 pixels wide and 40 pixels tall and touches all four sides of its box. Simplify: few big readable details, clean clusters of flat colour, 4 tones per material, light from the top-left, symmetrical where the object is symmetrical, one-pixel dark outline #2b2133 around the silhouette. No stray pixels, no dithering, no gradients, no blur. Fully transparent background, no shadow, no text.",
+      "misura": "1536x1024",
+      "trasparente": true,
+      "da": "o-container-verde-1-ingrandita",
+      "nota": "nativa stirata a 40×40 e ingrandita ×18"
+    },
+    "m-pallet-2": {
+      "prompt": "This is a damaged low-resolution game sprite of two stacked wooden pallets. Redraw it as a perfectly clean, hand-placed pixel art sprite: SAME object, same colours, same position, same outer size and same proportions as in the image. Every pixel is a crisp square exactly 18 image pixels wide on one perfectly regular grid; the sprite is exactly 72 pixels wide and 32 pixels tall and touches all four sides of its box. Simplify: few big readable details, clean clusters of flat colour, 4 tones per material, light from the top-left, symmetrical where the object is symmetrical, one-pixel dark outline #2b2133 around the silhouette. No stray pixels, no dithering, no gradients, no blur. Fully transparent background, no shadow, no text.",
+      "misura": "1536x1024",
+      "trasparente": true,
+      "da": "o-pallet-2-ingrandita",
+      "nota": "nativa stirata a 72×32 e ingrandita ×18"
+    },
+    "m-staccionata-1": {
+      "prompt": "This is a damaged low-resolution game sprite of a short white wooden fence, three pointed posts and two rails. Redraw it as a perfectly clean, hand-placed pixel art sprite: SAME object, same colours, same position, same outer size and same proportions as in the image. Every pixel is a crisp square exactly 18 image pixels wide on one perfectly regular grid; the sprite is exactly 80 pixels wide and 48 pixels tall and touches all four sides of its box. Simplify: few big readable details, clean clusters of flat colour, 4 tones per material, light from the top-left, symmetrical where the object is symmetrical, one-pixel dark outline #2b2133 around the silhouette. No stray pixels, no dithering, no gradients, no blur. Fully transparent background, no shadow, no text.",
+      "misura": "1536x1024",
+      "trasparente": true,
+      "da": "o-staccionata-1-ingrandita",
+      "nota": "nativa stirata a 80×48 e ingrandita ×18"
+    },
+    "medio-alberi-1": {
+      "prompt": "Pixel art game background layer for a cheerful children's side-scrolling train game, late 16-bit / modern indie quality, painterly but crisp. Side view, orthographic. NO dark outlines: shapes are defined by light and colour. Light from the top-left, clear light side and shadow side on every volume. No text, no people, no vehicles, no railway. VERY FINE pixel art: draw it exactly as if the whole image were only 768 pixels wide and 512 pixels tall, then scaled up; every pixel is a tiny crisp square. No blur, no gradients, no dithering.  LIGHT: golden hour just before sunset: warm orange light from the low sun, long soft violet shadows, warm rim light on edges facing the sky. Cheerful and glowing. A continuous row of round leafy trees and some cypresses, golden-olive tops lit by the sunset, violet-green shadows, softer and hazier than a foreground, with varied heights. No houses. It fills the bottom 38% of the image. Everything above the scenery is fully transparent: NO sky, no clouds. The scenery runs across the whole width, touching both left and right edges, at the same ground height on both edges.",
+      "misura": "1536x1024",
+      "trasparente": true
+    },
+    "medio-banchina-1": {
+      "prompt": "Pixel art game background layer for a cheerful children's side-scrolling train game, late 16-bit / modern indie quality, painterly but crisp. Side view, orthographic. NO dark outlines: shapes are defined by light and colour. Light from the top-left, clear light side and shadow side on every volume. No text, no people, no vehicles, no railway. VERY FINE pixel art: draw it exactly as if the whole image were only 768 pixels wide and 512 pixels tall, then scaled up; every pixel is a tiny crisp square. No blur, no gradients, no dithering.  LIGHT: golden hour just before sunset: warm orange light from the low sun, long soft violet shadows, warm rim light on edges facing the sky. Cheerful and glowing. ONLY a stone railway platform seen from the side: a low wall of pale warm stone with shallow arches and pilasters, a paved top edge with a yellow safety line, elegant dark green cast-iron lamp posts with LIT warm lanterns standing on it at regular distance, two wooden benches and flower planters between them. Low contrast stone, calm. The platform wall fills the bottom 16% of the image, the lamp posts rise to 40%. Nothing else behind. No crates, no trolleys, no signals. Everything above the scenery is fully transparent: NO sky, no clouds. The scenery runs across the whole width, touching both left and right edges, at the same ground height on both edges.",
+      "misura": "1536x1024",
+      "trasparente": true
+    },
+    "medio-case-2": {
+      "prompt": "Pixel art game background layer for a cheerful children's side-scrolling train game, late 16-bit / modern indie quality, painterly but crisp. Side view, orthographic. NO dark outlines: shapes are defined by light and colour. Light from the top-left, clear light side and shadow side on every volume. No text, no people, no vehicles, no railway. VERY FINE pixel art: draw it exactly as if the whole image were only 768 pixels wide and 512 pixels tall, then scaled up; every pixel is a tiny crisp square. No blur, no gradients, no dithering.  LIGHT: golden hour just before sunset: warm orange light from the low sun, long soft violet shadows, warm rim light on edges facing the sky. Cheerful and glowing. A row of colorful terraced houses (brick red, ochre, cream, teal) with slate roofs, chimneys, white window frames and window boxes, and ONE small stone railway station with arched windows and a big round clock. ALL the windows are DARK and unlit: panes in flat dark slate blue #2f3f63, clearly bordered by white frames. The buildings fill the bottom 48% of the image. Flower bushes at the base. At the far left and far right edges there is ONLY a low garden hedge, 8% of the image high, so the strip can be repeated. Above the buildings fully transparent, NO sky.",
+      "misura": "1536x1024",
+      "trasparente": true
+    },
+    "medio-case-due-1": {
+      "prompt": "Pixel art game background layer for a cheerful children's side-scrolling train game, late 16-bit / modern indie quality, painterly but crisp. Side view, orthographic. NO dark outlines: shapes are defined by light and colour. Light from the top-left, clear light side and shadow side on every volume. No text, no people, no vehicles, no railway. VERY FINE pixel art: draw it exactly as if the whole image were only 768 pixels wide and 512 pixels tall, then scaled up; every pixel is a tiny crisp square. No blur, no gradients, no dithering.  LIGHT: golden hour just before sunset: warm orange light from the low sun, long soft violet shadows, warm rim light on edges facing the sky. Cheerful and glowing. A row of cozy town buildings: a bakery with a striped awning, a tall narrow teal house, a brick house with a bay window, a cream house with green shutters, a small town hall with a little bell tower, slate and terracotta roofs, chimneys. No signs, no text. ALL the windows are DARK and unlit: panes in flat dark slate blue #2f3f63, clearly bordered by white frames. The buildings fill the bottom 48% of the image. Flower bushes at the base. At the far left and far right edges there is ONLY a low garden hedge, 8% of the image high, so the strip can be repeated. Above the buildings fully transparent, NO sky.",
+      "misura": "1536x1024",
+      "trasparente": true
+    },
+    "medio-cielo-1": {
+      "prompt": "Pixel art game background layer for a cheerful children's side-scrolling train game, late 16-bit / modern indie quality, painterly but crisp. Side view, orthographic. NO dark outlines: shapes are defined by light and colour. Light from the top-left, clear light side and shadow side on every volume. No text, no people, no vehicles, no railway. VERY FINE pixel art: draw it exactly as if the whole image were only 768 pixels wide and 512 pixels tall, then scaled up; every pixel is a tiny crisp square. No blur, no gradients, no dithering.  LIGHT: golden hour just before sunset: warm orange light from the low sun, long soft violet shadows, warm rim light on edges facing the sky. Cheerful and glowing. A sunset sky for the whole image: soft violet-blue at the top, pink in the middle, glowing orange-gold near the horizon at the bottom; beautiful cumulus clouds lit from below in peach and gold with lilac tops, mostly in the upper half; calm lower half. Only sky, no sun disc, no ground.",
+      "misura": "1536x1024",
+      "trasparente": false
+    },
+    "medio-colline-2": {
+      "prompt": "Pixel art game background layer for a cheerful children's side-scrolling train game, late 16-bit / modern indie quality, painterly but crisp. Side view, orthographic. NO dark outlines: shapes are defined by light and colour. Light from the top-left, clear light side and shadow side on every volume. No text, no people, no vehicles, no railway. VERY FINE pixel art: draw it exactly as if the whole image were only 768 pixels wide and 512 pixels tall, then scaled up; every pixel is a tiny crisp square. No blur, no gradients, no dithering.  LIGHT: golden hour just before sunset: warm orange light from the low sun, long soft violet shadows, warm rim light on edges facing the sky. Cheerful and glowing. Very distant landscape ONLY: overlapping ridges of violet and mauve mountains, hazy blue-violet rolling hills with tiny woods and one tiny village with a spire, low contrast. No near trees, no foreground. It fills the bottom 34% of the image. Everything above the scenery is fully transparent: NO sky, no clouds. The scenery runs across the whole width, touching both left and right edges, at the same ground height on both edges.",
+      "misura": "1536x1024",
+      "trasparente": true
+    },
+    "medio-primopiano-1": {
+      "prompt": "Pixel art game background layer for a cheerful children's side-scrolling train game, late 16-bit / modern indie quality, painterly but crisp. Side view, orthographic. NO dark outlines: shapes are defined by light and colour. Light from the top-left, clear light side and shadow side on every volume. No text, no people, no vehicles, no railway. VERY FINE pixel art: draw it exactly as if the whole image were only 768 pixels wide and 512 pixels tall, then scaled up; every pixel is a tiny crisp square. No blur, no gradients, no dithering.  LIGHT: golden hour just before sunset: warm orange light from the low sun, long soft violet shadows, warm rim light on edges facing the sky. Cheerful and glowing. Extreme foreground: separate clumps of tall grass, lavender and a few small cream roses very close to the viewer, in shadowed violet-green with warm lit tips, growing up from the bottom edge, wide empty transparent gaps between clumps. It fills only the bottom 14% of the image. Everything above the scenery is fully transparent: NO sky, no clouds. The scenery runs across the whole width, touching both left and right edges, at the same ground height on both edges.",
+      "misura": "1536x1024",
+      "trasparente": true
+    },
+    "menu-sfondo-2": {
+      "prompt": "Pixel art game background layer for a cheerful children's side-scrolling train game, late 16-bit / modern indie quality, painterly but crisp. Side view, orthographic. NO dark outlines: shapes are defined by light and colour. Light from the top-left, clear light side and shadow side on every volume. No text, no people, no vehicles, . VERY FINE pixel art: draw it exactly as if the whole image were only 768 pixels wide and 512 pixels tall, then scaled up; every pixel is a tiny crisp square. No blur, no gradients, no dithering. A cozy wide countryside landscape for a children's game title screen, luminous early morning like a storybook: soft blue sky with warm cream-peach cumulus clouds, lilac mountains, rolling green hills with lavender and wheat fields and a windmill, a small red-roofed station far on the right, a railway track running horizontally along the bottom, meadow with daisies in front. The centre and left stay calm and simple. No train, no people, no text.",
+      "misura": "1536x1024",
+      "trasparente": false
+    },
+    "mongolfiera-1": {
+      "prompt": "Hand-placed pixel art sprite, best modern indie quality: big crisp square pixels on ONE perfectly regular grid, as if the whole image were only 64 pixels wide. Clean clusters of flat colour, NO stray pixels, NO noise, NO dithering, no gradients, no blur. A distant hot-air balloon, round envelope with vertical stripes in soft coral, cream and pale teal, small wicker basket, thin ropes. NO people. NO dark outline, soft slightly hazy colours. Light from the top-left. Fully transparent background, no ground, no text.",
+      "misura": "1024x1536",
+      "trasparente": true
+    },
+    "nave-1": {
+      "prompt": "Hand-placed pixel art sprite in the style of the best modern indie pixel art games: big crisp square pixels on ONE perfectly regular grid; the object is exactly 150 pixels wide and fills the image. Clean clusters of flat colour, smooth stepped curves, NO stray pixels, NO noise, NO dithering, no gradients, no anti-aliasing, no blur. 4-5 tones per material, light from the top-left. Only details that read clearly at this size. NO dark outline: edges in darker tones of the same colours, slightly soft colours, it belongs to the background. Strict side view, friendly toy-like proportions. A cargo ship in the evening, side view facing left: dark blue hull with a red waterline, white bridge at the stern with warm lit windows, neat rows of small colourful containers on deck, a red and a white navigation light. Slightly hazy. Fully transparent background, no ground, no cast shadow, no text.",
+      "misura": "1536x1024",
+      "trasparente": true
+    },
+    "nuovo-diesel-2": {
+      "prompt": "Hand-placed pixel art sprite in the style of the best modern indie pixel art games: big crisp square pixels on ONE perfectly regular grid, every pixel exactly 11 image pixels wide, so that the whole train is about 125 pixels long. Every pixel is deliberate: clean clusters of flat colour, smooth stepped curves, NO single stray pixels, NO noise, NO texture, NO dithering, no gradients, no anti-aliasing, no blur. 5 tones per material with a clear light from the top-left: bright band along the top, core colour, dark underside, thin reflected light at the bottom. Only details that read clearly at this size, each at least 2 pixels thick. Selective outline: dark #2b2133 around the outer silhouette, darker tone of the same colour between inner parts. Strict side view facing right, the train fills the image width. A classic European mainline diesel locomotive in toy-like proportions, about 2.3 times as long as tall: one long body with softly rounded roof edges, clearly a railway locomotive and not a truck or a camper: a driver's cab at EACH end with a raked light-blue windshield seen from the side and a small side window, a recessed cab door with a white handrail, in the middle ONE large tidy dark ventilation grille of horizontal slats and two small round portholes, a cream-white stripe running along the whole body, a low exhaust box and a small brass horn on the roof, a round headlight, a buffer sticking out at the front and at the rear, a yellow-and-black striped panel low at the front. Personality: strong and good-natured. Body painted ONLY in flat magenta shades (#ffb8ff, #ff7aff, #ff24ff, #cc00cc, #8f008f, #5a005a), no other magenta anywhere. IMPORTANT: draw the locomotive WITHOUT ANY WHEELS, without connecting rods, without bogies. Its bottom edge is one straight horizontal dark-grey running board (chassis beam) along the whole length; absolutely nothing below it. Every part is solidly attached to the body: one compact connected silhouette. Fully transparent background, no smoke, no ground, no text.",
+      "misura": "1536x1024",
+      "trasparente": true
+    },
+    "nuovo-elettrica-1": {
+      "prompt": "Hand-placed pixel art sprite in the style of the best modern indie pixel art games: big crisp square pixels on ONE perfectly regular grid, every pixel exactly 11 image pixels wide, so that the whole train is about 125 pixels long. Every pixel is deliberate: clean clusters of flat colour, smooth stepped curves, NO single stray pixels, NO noise, NO texture, NO dithering, no gradients, no anti-aliasing, no blur. 5 tones per material with a clear light from the top-left: bright band along the top, core colour, dark underside, thin reflected light at the bottom. Only details that read clearly at this size, each at least 2 pixels thick. Selective outline: dark #2b2133 around the outer silhouette, darker tone of the same colour between inner parts. Strict side view facing right, the train fills the image width. A sleek high-speed electric train power car in toy-like proportions, about 3.2 times as long as tall: long smooth duck-bill nose sloping down to the right, a wrap-around light-blue cockpit windshield, ONE continuous dark-blue window band along the side divided into six big clean light-blue windows, a white stripe sweeping along the body and up to the nose, a white headlight on the nose, one door at the rear, a clear open diamond-shaped grey pantograph raised on the roof, smooth skirts at the bottom. Personality: fast and elegant. Body painted ONLY in flat magenta shades (#ffb8ff, #ff7aff, #ff24ff, #cc00cc, #8f008f, #5a005a), no other magenta anywhere. IMPORTANT: draw the locomotive WITHOUT ANY WHEELS, without connecting rods, without bogies. Its bottom edge is one straight horizontal dark-grey running board (chassis beam) along the whole length; absolutely nothing below it. Every part is solidly attached to the body: one compact connected silhouette. Fully transparent background, no smoke, no ground, no text.",
+      "misura": "1536x1024",
+      "trasparente": true
+    },
+    "nuovo-vapore-2": {
+      "prompt": "Hand-placed pixel art sprite in the style of the best modern indie pixel art games: big crisp square pixels on ONE perfectly regular grid, every pixel exactly 11 image pixels wide, so that the whole train is about 125 pixels long. Every pixel is deliberate: clean clusters of flat colour, smooth stepped curves, NO single stray pixels, NO noise, NO texture, NO dithering, no gradients, no anti-aliasing, no blur. 5 tones per material with a clear light from the top-left: bright band along the top, core colour, dark underside, thin reflected light at the bottom. Only details that read clearly at this size, each at least 2 pixels thick. Selective outline: dark #2b2133 around the outer silhouette, darker tone of the same colour between inner parts. Strict side view facing right, the train fills the image width. A charming toy-like old steam locomotive, short and stubby, about 1.8 times as long as tall. From left to right: a tall cab with an overhanging rounded roof and one big round porthole window with light-blue glass and a grey steel ring; a fat round boiler with two raised bands; a big polished golden bell on a black bracket on top of the boiler; a tall black smokestack with a flared rim near the front; a rounded smokebox front with a small golden headlamp; a slatted cowcatcher at the front bottom. Personality: proud and friendly. Body painted ONLY in flat magenta shades (#ffb8ff, #ff7aff, #ff24ff, #cc00cc, #8f008f, #5a005a), no other magenta anywhere. IMPORTANT: draw the locomotive WITHOUT ANY WHEELS, without connecting rods, without bogies. Its bottom edge is one straight horizontal dark-grey running board (chassis beam) along the whole length; absolutely nothing below it. Every part is solidly attached to the body: one compact connected silhouette. Fully transparent background, no smoke, no ground, no text.",
+      "misura": "1536x1024",
+      "trasparente": true
+    },
+    "o-barile-1": {
+      "prompt": "Hand-placed pixel art sprite in the style of the best modern indie pixel art games: big crisp square pixels on ONE perfectly regular grid; the object is exactly 36 pixels wide and fills the image. Clean clusters of flat colour, smooth stepped curves, NO stray pixels, NO noise, NO dithering, no gradients, no anti-aliasing, no blur. 4-5 tones per material, light from the top-left. Only details that read clearly at this size. Dark outline #2b2133 around the outer silhouette, darker tone of the same colour between inner parts. Strict side view, friendly toy-like proportions. One blue steel oil barrel standing upright: cylinder shading, two raised rims, a yellow warning label with no text in the middle. 1.44 times taller than wide. Fully transparent background, no ground, no cast shadow, no text.",
+      "misura": "1024x1536",
+      "trasparente": true
+    },
+    "o-carrello-1": {
+      "prompt": "Hand-placed pixel art sprite in the style of the best modern indie pixel art games: big crisp square pixels on ONE perfectly regular grid; the object is exactly 80 pixels wide and fills the image. Clean clusters of flat colour, smooth stepped curves, NO stray pixels, NO noise, NO dithering, no gradients, no anti-aliasing, no blur. 4-5 tones per material, light from the top-left. Only details that read clearly at this size. Dark outline #2b2133 around the outer silhouette, darker tone of the same colour between inner parts. Strict side view, friendly toy-like proportions. A vintage station luggage trolley: flat wooden deck on two spoked wheels, a curved handle rising on the right, loaded with a blue suitcase and a taller red suitcase with brass corners and a leather strap. 1.43 times wider than tall. Fully transparent background, no ground, no cast shadow, no text.",
+      "misura": "1536x1024",
+      "trasparente": true
+    },
+    "o-cassa-1": {
+      "prompt": "Hand-placed pixel art sprite in the style of the best modern indie pixel art games: big crisp square pixels on ONE perfectly regular grid; the object is exactly 56 pixels wide and fills the image. Clean clusters of flat colour, smooth stepped curves, NO stray pixels, NO noise, NO dithering, no gradients, no anti-aliasing, no blur. 4-5 tones per material, light from the top-left. Only details that read clearly at this size. Dark outline #2b2133 around the outer silhouette, darker tone of the same colour between inner parts. Strict side view, friendly toy-like proportions. A square wooden railway freight crate: planks, a diagonal brace, grey steel corner brackets with rivets, a dark stencilled arrow pointing up. Perfectly square. Fully transparent background, no ground, no cast shadow, no text.",
+      "misura": "1024x1024",
+      "trasparente": true
+    },
+    "o-container-verde-1": {
+      "prompt": "Hand-placed pixel art sprite in the style of the best modern indie pixel art games: big crisp square pixels on ONE perfectly regular grid; the object is exactly 40 pixels wide and fills the image. Clean clusters of flat colour, smooth stepped curves, NO stray pixels, NO noise, NO dithering, no gradients, no anti-aliasing, no blur. 4-5 tones per material, light from the top-left. Only details that read clearly at this size. Dark outline #2b2133 around the outer silhouette, darker tone of the same colour between inner parts. Strict side view, friendly toy-like proportions. A shipping container seen exactly from its door end, perfect square: bright green corrugated steel, two doors, two pairs of vertical steel locking bars with handles, corner castings. Fully transparent background, no ground, no cast shadow, no text.",
+      "misura": "1024x1024",
+      "trasparente": true
+    },
+    "o-fieno-2": {
+      "prompt": "Hand-placed pixel art sprite in the style of the best modern indie pixel art games: big crisp square pixels on ONE perfectly regular grid; the object is exactly 64 pixels wide and fills the image. Clean clusters of flat colour, smooth stepped curves, NO stray pixels, NO noise, NO dithering, no gradients, no anti-aliasing, no blur. 4-5 tones per material, light from the top-left. Only details that read clearly at this size. Dark outline #2b2133 around the outer silhouette, darker tone of the same colour between inner parts. Strict side view, friendly toy-like proportions. A round golden hay bale seen from the side as a perfect circle, spiral of straw in warm yellows, a few loose straws at the edge, two thin brown twine bands. Fully transparent background, no ground, no cast shadow, no text.",
+      "misura": "1024x1024",
+      "trasparente": true
+    },
+    "o-legna-1": {
+      "prompt": "Hand-placed pixel art sprite in the style of the best modern indie pixel art games: big crisp square pixels on ONE perfectly regular grid; the object is exactly 72 pixels wide and fills the image. Clean clusters of flat colour, smooth stepped curves, NO stray pixels, NO noise, NO dithering, no gradients, no anti-aliasing, no blur. 4-5 tones per material, light from the top-left. Only details that read clearly at this size. Dark outline #2b2133 around the outer silhouette, darker tone of the same colour between inner parts. Strict side view, friendly toy-like proportions. A bundle of firewood logs stacked in a pyramid, three at the bottom and two on top, tied with a red rope; round log ends with light growth rings, warm brown bark. 1.29 times wider than tall. Fully transparent background, no ground, no cast shadow, no text.",
+      "misura": "1536x1024",
+      "trasparente": true
+    },
+    "o-pallet-2": {
+      "prompt": "Hand-placed pixel art sprite in the style of the best modern indie pixel art games: big crisp square pixels on ONE perfectly regular grid; the object is exactly 72 pixels wide and fills the image. Clean clusters of flat colour, smooth stepped curves, NO stray pixels, NO noise, NO dithering, no gradients, no anti-aliasing, no blur. 4-5 tones per material, light from the top-left. Only details that read clearly at this size. Dark outline #2b2133 around the outer silhouette, darker tone of the same colour between inner parts. Strict side view, friendly toy-like proportions. A stack of two wooden shipping pallets: pale planks with visible grain, dark gaps between the blocks. 2.25 times as wide as tall. Fully transparent background, no ground, no cast shadow, no text.",
+      "misura": "1536x1024",
+      "trasparente": true
+    },
+    "o-sbarra-2": {
+      "prompt": "Hand-placed pixel art sprite in the style of the best modern indie pixel art games: big crisp square pixels on ONE perfectly regular grid; the object is exactly 88 pixels wide and fills the image. Clean clusters of flat colour, smooth stepped curves, NO stray pixels, NO noise, NO dithering, no gradients, no anti-aliasing, no blur. 4-5 tones per material, light from the top-left. Only details that read clearly at this size. Dark outline #2b2133 around the outer silhouette, darker tone of the same colour between inner parts. Strict side view, friendly toy-like proportions. A lowered level-crossing barrier: a short dark-grey post with round top on the left, a long horizontal red-and-white striped arm extending right at three quarters of the height, a round red lamp hanging under the tip. 1.83 times wider than tall. Fully transparent background, no ground, no cast shadow, no text.",
+      "misura": "1536x1024",
+      "trasparente": true
+    },
+    "o-segnale-1": {
+      "prompt": "Hand-placed pixel art sprite in the style of the best modern indie pixel art games: big crisp square pixels on ONE perfectly regular grid; the object is exactly 40 pixels wide and fills the image. Clean clusters of flat colour, smooth stepped curves, NO stray pixels, NO noise, NO dithering, no gradients, no anti-aliasing, no blur. 4-5 tones per material, light from the top-left. Only details that read clearly at this size. Dark outline #2b2133 around the outer silhouette, darker tone of the same colour between inner parts. Strict side view, friendly toy-like proportions. A small railway ground signal: grey steel pole on a dark square base, round black signal head on top with one bright red lamp and a white rim. Tall and narrow, 1.6 times taller than wide. Fully transparent background, no ground, no cast shadow, no text.",
+      "misura": "1024x1536",
+      "trasparente": true
+    },
+    "o-staccionata-1": {
+      "prompt": "Hand-placed pixel art sprite in the style of the best modern indie pixel art games: big crisp square pixels on ONE perfectly regular grid; the object is exactly 80 pixels wide and fills the image. Clean clusters of flat colour, smooth stepped curves, NO stray pixels, NO noise, NO dithering, no gradients, no anti-aliasing, no blur. 4-5 tones per material, light from the top-left. Only details that read clearly at this size. Dark outline #2b2133 around the outer silhouette, darker tone of the same colour between inner parts. Strict side view, friendly toy-like proportions. A short white-painted wooden fence section: three vertical pointed posts and two horizontal rails, light and shadow side on each post, nail heads. 1.67 times wider than tall. Fully transparent background, no ground, no cast shadow, no text.",
+      "misura": "1536x1024",
+      "trasparente": true
+    },
+    "o-trave-1": {
+      "prompt": "Hand-placed pixel art sprite in the style of the best modern indie pixel art games: big crisp square pixels on ONE perfectly regular grid; the object is exactly 192 pixels wide and fills the image. Clean clusters of flat colour, smooth stepped curves, NO stray pixels, NO noise, NO dithering, no gradients, no anti-aliasing, no blur. 4-5 tones per material, light from the top-left. Only details that read clearly at this size. Dark outline #2b2133 around the outer silhouette, darker tone of the same colour between inner parts. Strict side view, friendly toy-like proportions. A very long thin horizontal steel I-beam, orange-red paint, a row of rivets, yellow-black warning stripes at both ends, two steel lifting eyes on top. EIGHT times wider than tall. Fully transparent background, no ground, no cast shadow, no text.",
+      "misura": "1536x1024",
+      "trasparente": true
+    },
+    "pezzo-asse": {
+      "prompt": "Pixel art game asset, 16-bit era style, clean and readable for a 4-year-old child. Side view, orthographic, no perspective. Thick dark outline (#2b2133) around every object. Flat shading with at most 3 tones per material, light coming from the top-left. Limited palette, no gradients, no dithering, no anti-aliasing, no blur, no glow, no text, no watermark. Friendly, rounded, cartoon shapes. Big chunky pixels on a coarse, perfectly regular pixel grid. One single tiny debris piece flying off a hit obstacle, drawn as if on an 8x8 pixel grid scaled up: one simple bold shape filling the image, centered, fully transparent background, nothing else. a small broken piece of a white-painted wooden fence plank with a jagged end.",
+      "misura": "1024x1024",
+      "trasparente": true
+    },
+    "pezzo-legna": {
+      "prompt": "Pixel art game asset, 16-bit era style, clean and readable for a 4-year-old child. Side view, orthographic, no perspective. Thick dark outline (#2b2133) around every object. Flat shading with at most 3 tones per material, light coming from the top-left. Limited palette, no gradients, no dithering, no anti-aliasing, no blur, no glow, no text, no watermark. Friendly, rounded, cartoon shapes. Big chunky pixels on a coarse, perfectly regular pixel grid. One single tiny debris piece flying off a hit obstacle, drawn as if on an 8x8 pixel grid scaled up: one simple bold shape filling the image, centered, fully transparent background, nothing else. a small broken piece of a firewood log, brown bark with a light round ring on its end.",
+      "misura": "1024x1024",
+      "trasparente": true
+    },
+    "pezzo-paglia": {
+      "prompt": "Pixel art game asset, 16-bit era style, clean and readable for a 4-year-old child. Side view, orthographic, no perspective. Thick dark outline (#2b2133) around every object. Flat shading with at most 3 tones per material, light coming from the top-left. Limited palette, no gradients, no dithering, no anti-aliasing, no blur, no glow, no text, no watermark. Friendly, rounded, cartoon shapes. Big chunky pixels on a coarse, perfectly regular pixel grid. One single tiny debris piece flying off a hit obstacle, drawn as if on an 8x8 pixel grid scaled up: one simple bold shape filling the image, centered, fully transparent background, nothing else. a small tuft of golden straw, three or four straws crossing.",
+      "misura": "1024x1024",
+      "trasparente": true
+    },
+    "pezzo-polvere": {
+      "prompt": "Pixel art game asset, 16-bit era style, clean and readable for a 4-year-old child. Side view, orthographic, no perspective. Thick dark outline (#2b2133) around every object. Flat shading with at most 3 tones per material, light coming from the top-left. Limited palette, no gradients, no dithering, no anti-aliasing, no blur, no glow, no text, no watermark. Friendly, rounded, cartoon shapes. Big chunky pixels on a coarse, perfectly regular pixel grid. ONLY the effect itself, floating alone in the middle of a fully transparent background. NO locomotive, no train, no vehicle, no machine, no chimney, no object producing it, no ground, nothing else at all. A single small soft puff of light beige dust, like a tiny cartoon cloud made of three round blobs, drawn as if on an 8x8 pixel grid scaled up. No rock, no stone, no debris. Outline in a darker beige-brown instead of dark purple.",
+      "misura": "1024x1024",
+      "trasparente": true
+    },
+    "pezzo-stella": {
+      "prompt": "Pixel art game asset, 16-bit era style, clean and readable for a 4-year-old child. Side view, orthographic, no perspective. Thick dark outline (#2b2133) around every object. Flat shading with at most 3 tones per material, light coming from the top-left. Limited palette, no gradients, no dithering, no anti-aliasing, no blur, no glow, no text, no watermark. Friendly, rounded, cartoon shapes. Big chunky pixels on a coarse, perfectly regular pixel grid. One single tiny debris piece flying off a hit obstacle, drawn as if on an 8x8 pixel grid scaled up: one simple bold shape filling the image, centered, fully transparent background, nothing else. a small bright yellow cartoon impact star with five points.",
+      "misura": "1024x1024",
+      "trasparente": true
+    },
+    "prato-3": {
+      "prompt": "Pixel art game background layer for a cheerful children's side-scrolling train game, late 16-bit / modern indie quality, painterly but crisp. Side view, orthographic. NO dark outlines: shapes are defined by light and colour. Light from the top-left, clear light side and shadow side on every volume. No text, no people, no vehicles, no railway. VERY FINE pixel art: draw it exactly as if the whole image were only 768 pixels wide and 512 pixels tall, then scaled up; every pixel is a tiny crisp square. No blur, no gradients, no dithering. A close strip of railway-side meadow: lush grass with many blades of different soft greens, a few small white daisies and tiny pale-yellow buttercups, low clover. NO red flowers, no blue flowers, no big flowers. Calm and even, medium saturation, slightly shaded. No fences, no hay, no rocks, no trees. The meadow is a thin strip filling only the bottom 12% of the image, with an irregular grassy top edge. Everything above the scenery is fully transparent: NO sky, no clouds. The scenery runs across the whole width, touching both left and right edges, at the same ground height on both edges.",
+      "misura": "1536x1024",
+      "trasparente": true
+    },
+    "prato-4": {
+      "prompt": "Pixel art game background layer for a cheerful children's side-scrolling train game, late 16-bit / modern indie quality, painterly but crisp. Side view, orthographic. NO dark outlines: shapes are defined by light and colour. Light from the top-left, clear light side and shadow side on every volume. No text, no people, no vehicles, no railway. VERY FINE pixel art: draw it exactly as if the whole image were only 768 pixels wide and 512 pixels tall, then scaled up; every pixel is a tiny crisp square. No blur, no gradients, no dithering. A close strip of railway-side meadow: lush grass with many blades of different soft greens, a few small white daisies and tiny pale-yellow buttercups, low clover. NO red flowers, no blue flowers, no big flowers. Calm and even, medium saturation, slightly shaded. No fences, no hay, no rocks, no trees. The meadow is a thin strip filling only the bottom 12% of the image, with an irregular grassy top edge. Everything above the scenery is fully transparent: NO sky, no clouds. The scenery runs across the whole width, touching both left and right edges, at the same ground height on both edges.",
+      "misura": "1536x1024",
+      "trasparente": true
+    },
+    "primopiano-3": {
+      "prompt": "Pixel art game background layer for a cheerful children's side-scrolling train game, late 16-bit / modern indie quality, painterly but crisp. Side view, orthographic. NO dark outlines: shapes are defined by light and colour. Light from the top-left, clear light side and shadow side on every volume. No text, no people, no vehicles, no railway. VERY FINE pixel art: draw it exactly as if the whole image were only 768 pixels wide and 512 pixels tall, then scaled up; every pixel is a tiny crisp square. No blur, no gradients, no dithering. Extreme foreground: tall grass blades, broad leaves, a few white daisies and pale bluebells very close to the viewer, in dark, cool, shadowed blue-greens, growing up from the bottom edge in separate clumps of different heights, with wide empty transparent gaps between the clumps. NO red, no poppies. It fills only the bottom 16% of the image. Everything above the scenery is fully transparent: NO sky, no clouds. The scenery runs across the whole width, touching both left and right edges, at the same ground height on both edges.",
+      "misura": "1536x1024",
+      "trasparente": true
+    },
+    "primopiano-4": {
+      "prompt": "Pixel art game background layer for a cheerful children's side-scrolling train game, late 16-bit / modern indie quality, painterly but crisp. Side view, orthographic. NO dark outlines: shapes are defined by light and colour. Light from the top-left, clear light side and shadow side on every volume. No text, no people, no vehicles, no railway. VERY FINE pixel art: draw it exactly as if the whole image were only 768 pixels wide and 512 pixels tall, then scaled up; every pixel is a tiny crisp square. No blur, no gradients, no dithering. Extreme foreground: tall grass blades, broad leaves, a few white daisies and pale bluebells very close to the viewer, in dark, cool, shadowed blue-greens, growing up from the bottom edge in separate clumps of different heights, with wide empty transparent gaps between the clumps. NO red, no poppies. It fills only the bottom 16% of the image. Everything above the scenery is fully transparent: NO sky, no clouds. The scenery runs across the whole width, touching both left and right edges, at the same ground height on both edges.",
+      "misura": "1536x1024",
+      "trasparente": true
+    },
+    "rottame-biella": {
+      "prompt": "Hand-placed pixel art sprite in the style of the best modern indie pixel art games: big crisp square pixels on ONE perfectly regular grid; the object is exactly 64 pixels wide and fills the image. Clean clusters of flat colour, smooth stepped curves, NO stray pixels, NO noise, NO dithering, no gradients, no anti-aliasing, no blur. 4-5 tones per material, light from the top-left. Dark outline #2b2133 around the outer silhouette. Friendly toy-like. One single loose part fallen off a cartoon toy locomotive: a connecting rod lying diagonally: long flat bright steel bar with a round eye at each end and a few bolts. Fully transparent background, no ground, no shadow, no text, nothing else.",
+      "misura": "1024x1024",
+      "trasparente": true
+    },
+    "rottame-bullone": {
+      "prompt": "Hand-placed pixel art sprite in the style of the best modern indie pixel art games: big crisp square pixels on ONE perfectly regular grid; the object is exactly 64 pixels wide and fills the image. Clean clusters of flat colour, smooth stepped curves, NO stray pixels, NO noise, NO dithering, no gradients, no anti-aliasing, no blur. 4-5 tones per material, light from the top-left. Dark outline #2b2133 around the outer silhouette. Friendly toy-like. One single loose part fallen off a cartoon toy locomotive: a big steel hexagonal nut seen straight from the front, bold hexagon with a round threaded hole, shiny light grey steel. Fully transparent background, no ground, no shadow, no text, nothing else.",
+      "misura": "1024x1024",
+      "trasparente": true
+    },
+    "rottame-campanella": {
+      "prompt": "Hand-placed pixel art sprite in the style of the best modern indie pixel art games: big crisp square pixels on ONE perfectly regular grid; the object is exactly 64 pixels wide and fills the image. Clean clusters of flat colour, smooth stepped curves, NO stray pixels, NO noise, NO dithering, no gradients, no anti-aliasing, no blur. 4-5 tones per material, light from the top-left. Dark outline #2b2133 around the outer silhouette. Friendly toy-like. One single loose part fallen off a cartoon toy locomotive: a shiny golden bell with its small steel yoke on top and the clapper below. Fully transparent background, no ground, no shadow, no text, nothing else.",
+      "misura": "1024x1024",
+      "trasparente": true
+    },
+    "rottame-fischio": {
+      "prompt": "Pixel art game asset, 16-bit era style, clean and readable for a 4-year-old child. Side view, orthographic, no perspective. Thick dark outline (#2b2133) around every object. Flat shading with at most 3 tones per material, light coming from the top-left. Limited palette, no gradients, no dithering, no anti-aliasing, no blur, no glow, no text, no watermark. Friendly, rounded, cartoon shapes. Big chunky pixels on a coarse, perfectly regular pixel grid. One single small loose part fallen off a cartoon toy locomotive after a crash, drawn as if on a 16x16 pixel grid scaled up: one simple bold readable shape filling most of the image, centered, fully transparent background, nothing else. The part is: a shiny brass steam whistle from a locomotive: a vertical bell-shaped brass tube with a small lever on the side and a little white steam puff at the top.",
+      "misura": "1024x1024",
+      "trasparente": true
+    },
+    "rottame-fumaiolo": {
+      "prompt": "Hand-placed pixel art sprite in the style of the best modern indie pixel art games: big crisp square pixels on ONE perfectly regular grid; the object is exactly 64 pixels wide and fills the image. Clean clusters of flat colour, smooth stepped curves, NO stray pixels, NO noise, NO dithering, no gradients, no anti-aliasing, no blur. 4-5 tones per material, light from the top-left. Dark outline #2b2133 around the outer silhouette. Friendly toy-like. One single loose part fallen off a cartoon toy locomotive: a short black steam locomotive smokestack standing upright, funnel wider at the top, one brass band. Fully transparent background, no ground, no shadow, no text, nothing else.",
+      "misura": "1024x1024",
+      "trasparente": true
+    },
+    "rottame-gancio": {
+      "prompt": "Pixel art game asset, 16-bit era style, clean and readable for a 4-year-old child. Side view, orthographic, no perspective. Thick dark outline (#2b2133) around every object. Flat shading with at most 3 tones per material, light coming from the top-left. Limited palette, no gradients, no dithering, no anti-aliasing, no blur, no glow, no text, no watermark. Friendly, rounded, cartoon shapes. Big chunky pixels on a coarse, perfectly regular pixel grid. One single small loose part fallen off a cartoon toy locomotive after a crash, drawn as if on a 16x16 pixel grid scaled up: one simple bold readable shape filling most of the image, centered, fully transparent background, nothing else. The part is: a railway coupling hook: a chunky dark steel hook shape attached to a short chain link.",
+      "misura": "1024x1024",
+      "trasparente": true
+    },
+    "rottame-manometro": {
+      "prompt": "Hand-placed pixel art sprite in the style of the best modern indie pixel art games: big crisp square pixels on ONE perfectly regular grid; the object is exactly 64 pixels wide and fills the image. Clean clusters of flat colour, smooth stepped curves, NO stray pixels, NO noise, NO dithering, no gradients, no anti-aliasing, no blur. 4-5 tones per material, light from the top-left. Dark outline #2b2133 around the outer silhouette. Friendly toy-like. One single loose part fallen off a cartoon toy locomotive: a round brass pressure gauge seen from the front: golden brass rim, white dial with tick marks, one red needle, short brass pipe stub at the bottom. Fully transparent background, no ground, no shadow, no text, nothing else.",
+      "misura": "1024x1024",
+      "trasparente": true
+    },
+    "rottame-pistone": {
+      "prompt": "Hand-placed pixel art sprite in the style of the best modern indie pixel art games: big crisp square pixels on ONE perfectly regular grid; the object is exactly 64 pixels wide and fills the image. Clean clusters of flat colour, smooth stepped curves, NO stray pixels, NO noise, NO dithering, no gradients, no anti-aliasing, no blur. 4-5 tones per material, light from the top-left. Dark outline #2b2133 around the outer silhouette. Friendly toy-like. One single loose part fallen off a cartoon toy locomotive: a steam piston: short shiny steel cylinder lying horizontally with a long thin steel rod sticking out of one end. Fully transparent background, no ground, no shadow, no text, nothing else.",
+      "misura": "1536x1024",
+      "trasparente": true
+    },
+    "rottame-portellone": {
+      "prompt": "Hand-placed pixel art sprite in the style of the best modern indie pixel art games: big crisp square pixels on ONE perfectly regular grid; the object is exactly 64 pixels wide and fills the image. Clean clusters of flat colour, smooth stepped curves, NO stray pixels, NO noise, NO dithering, no gradients, no anti-aliasing, no blur. 4-5 tones per material, light from the top-left. Dark outline #2b2133 around the outer silhouette. Friendly toy-like. One single loose part fallen off a cartoon toy locomotive: the round front smokebox door of a steam locomotive seen straight from the front, perfect circle: charcoal disc, lighter steel rim, central steel handwheel, rivets around the edge. Fully transparent background, no ground, no shadow, no text, nothing else.",
+      "misura": "1024x1024",
+      "trasparente": true
+    },
+    "rottame-respingente": {
+      "prompt": "Pixel art game asset, 16-bit era style, clean and readable for a 4-year-old child. Side view, orthographic, no perspective. Thick dark outline (#2b2133) around every object. Flat shading with at most 3 tones per material, light coming from the top-left. Limited palette, no gradients, no dithering, no anti-aliasing, no blur, no glow, no text, no watermark. Friendly, rounded, cartoon shapes. Big chunky pixels on a coarse, perfectly regular pixel grid. One single small loose part fallen off a cartoon toy locomotive after a crash, drawn as if on a 16x16 pixel grid scaled up: one simple bold readable shape filling most of the image, centered, fully transparent background, nothing else. The part is: a railway buffer seen from the side: a round flat black-and-steel buffer plate on a short thick cylindrical spring housing, mounted on a small red plate.",
+      "misura": "1024x1024",
+      "trasparente": true
+    },
+    "rottame-ruota": {
+      "prompt": "Hand-placed pixel art sprite in the style of the best modern indie pixel art games: big crisp square pixels on ONE perfectly regular grid; the object is exactly 64 pixels wide and fills the image. Clean clusters of flat colour, smooth stepped curves, NO stray pixels, NO noise, NO dithering, no gradients, no anti-aliasing, no blur. 4-5 tones per material, light from the top-left. Dark outline #2b2133 around the outer silhouette. Friendly toy-like. One single loose part fallen off a cartoon toy locomotive: a train wheel seen exactly from the side, perfect circle: dark grey wheel, light steel rim, six thick spokes, small red hub. Fully transparent background, no ground, no shadow, no text, nothing else.",
+      "misura": "1024x1024",
+      "trasparente": true
+    },
+    "rottame-ruota-motrice": {
+      "prompt": "Pixel art game asset, 16-bit era style, clean and readable for a 4-year-old child. Side view, orthographic, no perspective. Thick dark outline (#2b2133) around every object. Flat shading with at most 3 tones per material, light coming from the top-left. Limited palette, no gradients, no dithering, no anti-aliasing, no blur, no glow, no text, no watermark. Friendly, rounded, cartoon shapes. Big chunky pixels on a coarse, perfectly regular pixel grid. One single small loose part fallen off a cartoon toy locomotive after a crash, drawn as if on a 16x16 pixel grid scaled up: one simple bold readable shape filling most of the image, centered, fully transparent background, nothing else. The part is: a big steam locomotive driving wheel seen from the side, painted bright red with many thin spokes, a dark steel tyre rim around it and a crescent counterweight.",
+      "misura": "1024x1024",
+      "trasparente": true
+    },
+    "ruota-1": {
+      "prompt": "Pixel art game sprite: ONE steam locomotive driving wheel seen perfectly from the side, a perfect circle centered in the image and filling 90% of it, drawn as if it were 32 pixels wide then scaled up. Bright steel tyre rim, dark red-brown painted wheel, ten thick clearly separated spokes with dark gaps between them, a crescent counterweight on the left side, a round steel hub in the exact center, a small steel crank pin on the right side halfway to the rim. Dark outline #2b2133 outside only. Flat light, no cast shadow, fully transparent background, nothing else.",
+      "misura": "1024x1024",
+      "trasparente": true
+    },
+    "scarico": {
+      "prompt": "Pixel art game asset, 16-bit era style, clean and readable for a 4-year-old child. Side view, orthographic, no perspective. Thick dark outline (#2b2133) around every object. Flat shading with at most 3 tones per material, light coming from the top-left. Limited palette, no gradients, no dithering, no anti-aliasing, no blur, no glow, no text, no watermark. Friendly, rounded, cartoon shapes. Big chunky pixels on a coarse, perfectly regular pixel grid. ONLY the effect itself, floating alone in the middle of a fully transparent background. NO locomotive, no train, no vehicle, no machine, no chimney, no object producing it, no ground, nothing else at all. A single small round puff of dark grey exhaust smoke, made of three overlapping round blobs, like a small dark cartoon cloud.",
+      "misura": "1024x1024",
+      "trasparente": true
+    },
+    "stazione-2": {
+      "prompt": "Hand-placed pixel art sprite in the style of the best modern indie pixel art games: big crisp square pixels on ONE perfectly regular grid; the object is exactly 180 pixels wide and fills the image. Clean clusters of flat colour, smooth stepped curves, NO stray pixels, NO noise, NO dithering, no gradients, no anti-aliasing, no blur. 4-5 tones per material, light from the top-left. Only details that read clearly at this size. Thin outline in dark warm brown. Strict side view, friendly toy-like proportions. A small friendly railway station building for the finish line: a grey stone platform along the bottom with a yellow safety line, a cozy cream building with a pitched red tiled roof, a big round clock in the gable, two windows with flower boxes, a green door, a green flag on the roof, bunting of small coloured flags along the eaves, a hanging lamp. A blank sign board. 1.6 times wider than tall. Fully transparent background, no ground, no cast shadow, no text.",
+      "misura": "1536x1024",
+      "trasparente": true
+    },
+    "stazione-difficile": {
+      "prompt": "Redraw this EXACT same pixel art railway station: same design, same pixels, same size and position, nothing moved or added. ONLY the light changes: clear blue evening just after sunset, cool teal-blue shadows on walls and roof but still colourful and clearly readable, windows, clock face and hanging lamp brightly lit in warm yellow, warm light pooling on the platform under the lamp. Fully transparent background, no sky, no glow around the building.",
+      "misura": "1536x1024",
+      "trasparente": true,
+      "da": "stazione-grande-1"
+    },
+    "stazione-grande-1": {
+      "prompt": "Hand-placed pixel art of a small friendly railway station, the finish line of a children's train game, style of the best modern indie pixel art: crisp square pixels on one perfectly regular grid, drawn exactly as if the whole image were 384 pixels wide and then scaled up, every pixel 4 image pixels wide. Clean clusters of flat colour, rich but readable detail, no noise, no dithering, no gradients, no blur. Side view, strictly orthographic. The attached small sprite is only a sketch of the design: keep its design, parts and colours (cream walls, red tiled roof with central gable and big round clock, green door, two windows with flower boxes, open waiting area on wooden green posts with a hanging lamp and a bench at the left, blank hanging sign board at the right, bunting of coloured flags under the eaves, green flag on top, stone platform along the whole width with a yellow safety line), but draw it from scratch with real detail: roof tiles in rows, stone quoins, wooden door panels, flowers, clock numerals as ticks, gutter. Light from the top-left. Thin dark warm outline on the outer silhouette. It fills the image width, 1.6 times wider than tall. Fully transparent background, no ground, no text, no people.",
+      "misura": "1536x1024",
+      "trasparente": true,
+      "da": "stazione-schizzo",
+      "nota": "stazione-schizzo è stazione-2 portata alla sua griglia e ingrandita"
+    },
+    "stazione-medio": {
+      "prompt": "Redraw this EXACT same pixel art railway station: same design, same pixels, same size and position, nothing moved or added. ONLY the light changes: golden hour at sunset, warm orange light on walls and roof, soft violet shadows, the hanging lamp and the windows lit in warm yellow. Fully transparent background, no sky, no glow around the building.",
+      "misura": "1536x1024",
+      "trasparente": true,
+      "da": "stazione-grande-1"
+    },
+    "titolo-fine-1": {
+      "prompt": "Pixel art game logo that reads exactly \"Ciuf Ciuf\" (two words on ONE line, capital C then iuf, nothing else written, correct spelling). Drawn as if the whole image were only 208 pixels wide and then scaled up: big crisp square pixels on ONE perfectly regular grid. Chunky rounded letters, warm golden yellow face with a lighter cream highlight on top, orange lower part, a thin darker brown-orange depth below, dark outline #2b2133 around everything, slightly bouncy baseline. The dots of the two letters i are small white puffs of steam rising. Clean flat colours, no noise, no dithering, no blur. Wide and short, 2.8 times wider than tall, filling the image width. Fully transparent background.",
+      "misura": "1536x1024",
+      "trasparente": true
+    },
+    "veliero-1": {
+      "prompt": "Hand-placed pixel art sprite in the style of the best modern indie pixel art games: big crisp square pixels on ONE perfectly regular grid; the object is exactly 40 pixels wide and fills the image. Clean clusters of flat colour, smooth stepped curves, NO stray pixels, NO noise, NO dithering, no gradients, no anti-aliasing, no blur. 4-5 tones per material, light from the top-left. Only details that read clearly at this size. NO dark outline: edges in darker tones of the same colours, slightly soft colours, it belongs to the background. Strict side view, friendly toy-like proportions. A small moored sailing boat in the evening, side view: cream hull, tall mast with the sail furled, a tiny warm lantern. Fully transparent background, no ground, no cast shadow, no text.",
+      "misura": "1024x1536",
+      "trasparente": true
+    }
+  },
+  "animazioni": {
+    "farfalla": {
+      "prompt": "small orange butterfly flapping its wings in place, wings open and close, a seamless loop, no background",
+      "stile": "custom_action",
+      "fotogrammi": 8
+    },
+    "gabbiano": {
+      "prompt": "a small seagull standing, side view: it turns its head, opens its beak once and returns to the starting pose; body and feet stay still; seamless loop, no background",
+      "stile": "custom_action",
+      "fotogrammi": 8
+    },
+    "gabbiano-volo": {
+      "prompt": "white seagull flying in place, side view facing right: both wings flap down below the body and back up, body and head do not move, seamless loop, plain empty transparent background, nothing else",
+      "stile": "custom_action",
+      "fotogrammi": 8
+    },
+    "gatto": {
+      "prompt": "a cat sitting on a roof edge, seen from the side: ONLY its hanging tail swings slowly left and right like a pendulum, and it blinks once; head, body and paws stay perfectly still; seamless loop, plain empty background",
+      "stile": "custom_action",
+      "fotogrammi": 16
+    },
+    "mucca-1": {
+      "prompt": "friendly cow grazing, side view facing left: she slowly lifts her head from the grass and looks up, chews calmly, flicks her tail once, then lowers her head back to the grass exactly as in the first frame. The four legs and the body stay planted and still. Solid shapes, no background, no smoke",
+      "stile": "custom_action",
+      "fotogrammi": 16
+    },
+    "mulino": {
+      "prompt": "countryside windmill on a hill: ONLY the four windmill sails rotate slowly clockwise around their hub, a seamless loop; the tower, roof, fence, trees and hill stay perfectly still and unchanged, no camera movement",
+      "stile": "custom_action",
+      "fotogrammi": 16
+    },
+    "piccione": {
+      "prompt": "a small city pigeon standing and pecking the ground: it lowers its head to the ground, pecks twice and raises it again to the starting pose; feet stay still; seamless loop, no background",
+      "stile": "custom_action",
+      "fotogrammi": 8
+    },
+    "piccione-volo": {
+      "prompt": "a small city pigeon flying in place, side view: wings beat fully up and fully down, body stays in the same place, a seamless loop, no background, no motion lines",
+      "stile": "custom_action",
+      "fotogrammi": 8
+    }
+  }
+}

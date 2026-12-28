@@ -1,4 +1,5 @@
 import { Application, Container } from "pixi.js";
+import { alPixel } from "../config.ts";
 
 // Il mondo di gioco è un Container sullo stage: ciò che deve muoversi con la telecamera va nel mondo,
 // HUD e sfondi fissi direttamente sullo stage.
@@ -90,11 +91,11 @@ class Camera {
 
   private _applyTransform(): void {
     // Lo stato vero è (x, y, zoom): la trasformazione del Container si ricava sempre da lì, così cambiare
-    // zoom non sposta l'inquadratura. Math.round evita lo sfarfallio di sprite su mezzo pixel.
+    // zoom non sposta l'inquadratura. alPixel evita lo sfarfallio di sprite fra due pixel.
     const offsetX = this._shakeIntensity > 0 ? this._shakeOffsetX : 0;
     const offsetY = this._shakeIntensity > 0 ? this._shakeOffsetY : 0;
-    this._world.x = Math.round(-this._x * this._zoom + offsetX);
-    this._world.y = Math.round(-this._y * this._zoom + this._screenHeight + offsetY);
+    this._world.x = alPixel(-this._x * this._zoom + offsetX);
+    this._world.y = alPixel(-this._y * this._zoom + this._screenHeight + offsetY);
   }
 }
 

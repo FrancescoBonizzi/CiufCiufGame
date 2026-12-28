@@ -1,5 +1,5 @@
-// Misure degli ostacoli: strumenti/pulisci-immagini.py riporta ogni sprite a queste misure esatte (tabella
-// OSTACOLI), quindi chi ne cambia una rigenera lo sprite. validaConfigurazione deve restare verde.
+// Misure degli ostacoli in px di gioco: strumenti/pulisci-immagini.py porta ogni sprite a queste misure per GRANA
+// (tabella OSTACOLI), quindi chi ne cambia una rigenera lo sprite. validaConfigurazione deve restare verde.
 
 export type TipoOstacolo =
   | "legna"

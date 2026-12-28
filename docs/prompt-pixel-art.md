@@ -1,105 +1,88 @@
 # Pixel art: come si produce
 
-Le immagini del gioco si generano con l'API di OpenAI e si ripuliscono a codice. I prompt stanno in
-[`Web/strumenti/genera-immagini.py`](../Web/strumenti/genera-immagini.py), la pulizia in
-[`Web/strumenti/pulisci-immagini.py`](../Web/strumenti/pulisci-immagini.py): questo file tiene le regole che
-entrambi seguono.
+Le immagini si generano con due modelli e si riportano alla griglia del gioco a codice. Gli strumenti stanno in
+[`Web/strumenti/`](../Web/strumenti), ognuno con l'uso in testa; questo file tiene le regole che seguono.
 
-Risoluzione logica del gioco: **480×270**. Nessun generatore produce pixel perfetti: produce immagini grandi
-(1536×1024) disegnate su una griglia grossa ma irregolare, con decine di migliaia di colori. La pulizia è
-sempre prevista.
+| Cosa | Con cosa |
+| --- | --- |
+| Carrozzerie, ostacoli, stazione, strati degli scenari, titolo | OpenAI (`gpt-image-2.6-sunburst`), `genera-immagini.py` |
+| Animali e pale del mulino che si muovono | Retro Diffusion, `anima-dettagli.py` |
+| Ruote, bielle, fascio del faro, finestre accese, rondini, bottoni, icone, cornici | a codice: `treni.py`, `scenari.py`, `interfaccia.py` |
+| Griglia, palette, contorno, misure, giunte | a codice: `griglia.py`, `strati.py`, `pulisci-immagini.py` |
+
+Tutti i prompt sono in `prompt-immagini.json`.
+
+## Due misure
+
+- **px di gioco**, 480×270: velocità, salti, hitbox e ogni numero di `src/config/`.
+- **Pixel disegnati**, 960×540: ciò che si vede. Un px di gioco sono `GRANA` = 2 pixel disegnati (`src/config.ts`).
+
+I PNG sono in pixel disegnati. Le figure si muovono e si fermano su un pixel disegnato intero (`alPixel`), e si vedono
+sempre dritte e alla loro misura: una nuvola che si allarga o un'ala che batte è un disegno diverso, mai lo stesso scalato.
 
 ## Il giro
 
-Dalla cartella `Web/`, con Pillow installato e la chiave in `~/.config/ciufciuf/openai.key`:
+Dalla cartella `Web/`, con `pip install pillow numpy` e le chiavi in `~/.config/ciufciuf/openai.key` e
+`~/.config/retrodiffusion/api.key`:
 
-1. `python3 strumenti/genera-immagini.py <id> [quante]`: le grezze vanno in `strumenti/.grezze/<id>/`,
-   esclusa da git, e i token consumati in `strumenti/.grezze/consumi.jsonl`.
-2. Per gli sfondi: `python3 strumenti/genera-immagini.py ripetibile <id> <file>` per renderli ripetibili in
-   orizzontale.
-3. Si sceglie la grezza migliore in `strumenti/scelte-immagini.json`.
-4. `python3 strumenti/pulisci-immagini.py [id ...]` scrive i PNG in `public/assets/images/`, poi
-   `python3 strumenti/pulisci-immagini.py anteprima` dà un foglio ingrandito di tutto per controllarli.
+1. `python3 strumenti/genera-immagini.py <nome>`: la grezza va in `strumenti/.grezze/fine/`, esclusa da git.
+2. Per gli strati degli scenari, `python3 strumenti/genera-immagini.py giunta <a> <b> magenta|verde`.
+3. `python3 strumenti/pulisci-immagini.py [nome …]` scrive i PNG in `public/assets/images/`; `anteprima` ne fa un foglio.
 
-Modello: `gpt-image-2.6-sunburst`, qualità alta. Delle due varianti 2.6 è quella pensata per il dettaglio e
-per gli asset finali (Flare è quella veloce).
+## Dalla grezza alla griglia
 
-## Una grana sola
+Il modello non disegna pixel veri: fa immagini da 1536×1024 con una griglia sua, storta, di 5-23 pixel d'immagine.
 
-Ogni pixel dello schermo deve avere la stessa misura: sprite, sfondi e interfaccia.
+- **Si chiede la misura del gioco** («exactly N pixels wide») e non si riduce: uno sprite rimpicciolito perde i dettagli e
+  sembra sgranato. `nativa` ritrova la griglia dal profilo dei cambi di colore e prende un colore per cella.
+- **La misura esatta** si ottiene togliendo o ripetendo le righe più simili alla vicina (`adegua`), non riscalando. Se lo
+  scarto è grande si rifà la figura partendo da quella giusta stirata alla misura.
+- **Un disegno piatto uscito grosso il doppio** (titolo, stelle filanti) si raffina con `raffina`.
+- **I fondi che riempiono la tela** non hanno una griglia da ritrovare: colore prevalente per blocco (`prevalente`).
+- Il contorno scuro `#2b2133` di un pixel si rifà su locomotive, ostacoli e stazione. Gli sfondi non ne hanno.
 
-- Di suo il generatore disegna «pixel» di circa 16 px. Ridotti a 480 di larghezza diventerebbero 5 pixel di
-  gioco, cinque volte quelli degli sprite. Gli sfondi si chiedono quindi con `GRANA_FINE`, come se l'immagine
-  fosse larga 480 pixel, e i cieli con `GRANA_FINISSIMA`, perché coprono lo schermo a scala 1. Così ridotti a
-  qualunque scala fino a 1 ogni pixel resta un pixel di gioco; la scala degli strati (`SCALA` in
-  `pulisci-immagini.py`) la decide la misura dei loro oggetti accanto alla locomotiva.
-- Una sola istruzione di grana per prompt: `STILE` per gli sprite, `GRANA_FINE` o `GRANA_FINISSIMA` per gli
-  sfondi.
-- Le particelle pixel art non crescono né ruotano (`crescita: false`), e Pixi arrotonda le posizioni ai pixel
-  (`roundPixels`). Limite: su schermi con densità non intera (1,5×, 2,625×) nessun ingrandimento dà pixel tutti
-  uguali, partita compresa.
-- Il fondo di menu e pagine si ingrandisce del fattore intero più piccolo che copre la finestra, mai con
-  `cover`.
-- Uno sprite non si rimpicciolisce a metà per una seconda misura: salterebbe righe e colonne. Si disegna alla
-  misura in cui serve.
+## Strati ripetibili
 
-## Cosa fa la pulizia
+Le due immagini da unire si accostano su un **fondo di colore piatto** (magenta o verde, quello che la figura non
+contiene), si chiede al modello di togliere la giuntura, e si tiene solo il quinto centrale: il resto lo ridisegna un poco
+diverso. Sul trasparente il modello dipinge un alone sotto la giuntura. Ai bordi la luminosità si corregge riga per riga.
 
-- Riduce la palette a piena risoluzione raggruppando le tinte per distanza, poi riduce la misura dando a ogni
-  pixel il colore **prevalente** del suo blocco. Una media (ridimensionamento BOX) trasforma una campana dorata
-  piccola in una macchia beige.
-- Rifà il contorno scuro `#2b2133` di 1 px su locomotive e ostacoli. Gli sfondi restano senza contorno.
-- Riporta ogni ostacolo alla misura esatta di `src/config/ostacoli.ts`, da cui dipendono le hitbox. Lo script
-  ne tiene una copia (tabella `OSTACOLI`, più barili e container): chi cambia una misura aggiorna anche
-  quella e rigenera lo sprite. All'avvio il gioco confronta ogni PNG con `ostacoli.ts` e si ferma se non
-  coincidono.
+Una striscia è più lunga dello schermo di almeno la sua figura più grande, o la stessa casa si vede due volte.
 
 ## Locomotive
 
-Il generatore disegna **solo la carrozzeria, senza ruote né bielle**: non tiene ferma una biella fra un
-fotogramma e l'altro. Le parti in movimento le disegna `pulisci-immagini.py`: nel vapore ruote motrici,
-biella d'accoppiamento, cilindro e biella motrice; nella diesel due carrelli a due assi senza biella, come le
-diesel vere (con la biella sembrava una vapore); nell'elettrica, un treno ad alta velocità basso e affusolato, quattro ruote piccole sotto le gonne. Il
-tutto in un foglio di **8 fotogrammi da 64×40**. Tutte guardano a **destra**, con le ruote sull'ultima riga.
+Il modello disegna **solo la carrozzeria**: non tiene ferma una biella fra un fotogramma e l'altro. `treni.py` monta ruote,
+bielle e cilindro in un foglio di **16 fotogrammi da 136×92**, un giro di ruota, tutte rivolte a destra.
 
-La carrozzeria (il colore che il giocatore sceglie) usa **solo** la rampa magenta, che nient'altro può usare:
-il gioco la sostituisce col colore scelto. La pulizia porta su questa rampa ogni tinta magenta della
-carrozzeria e sposta di un'unità ogni altro pixel che ci cadesse sopra per caso.
+La carrozzeria usa solo la rampa magenta, che nient'altro può usare: il gioco la sostituisce col colore scelto. I sette
+toni, dalla luce all'ombra, stanno in `RAMPA_MAGENTA` (`src/grafica/palette.ts`) e in `treni.py`.
 
-Rampa magenta (dalla luce all'ombra): `#ff9cff`, `#ff3dff`, `#c400c4`, `#7a007a`.
+## Stile
 
-## Stile comune
+Leggibile da una bambina di 4 anni: vista laterale ortogonale, forme tonde da cartone, 4-5 toni per materiale, luce
+dall'alto a sinistra, niente retini o testo. Ogni scenario ha la sua ora: campagna al mattino, cittadina al tramonto, porto
+di sera, mai così buio da nascondere treno e ostacoli.
 
-16-bit, leggibile da una bambina di 4 anni: vista laterale ortogonale, forme tonde da cartone, al massimo 3
-toni per materiale, luce dall'alto a sinistra, niente sfumature, retini o testo.
-
-Le tre ambientazioni (campagna, cittadina con stazione, porto) si ispirano alle ferrovie dei cartoni per
-bambini, senza copiarle: nei prompt niente nomi di serie, personaggi o luoghi, niente facce sulle
-locomotive. Un generatore che legge un nome noto tende a riprodurne i personaggi.
+Le ambientazioni si ispirano alle ferrovie dei cartoni per bambini senza copiarle: nei prompt niente nomi di serie,
+personaggi o luoghi, niente facce sulle locomotive.
 
 ## Leggibilità: ostacoli contro sfondo
 
-- Il contorno scuro spetta solo a locomotiva e ostacoli. Gli strati di sfondo non ne hanno: ciò che si tocca
-  si stacca da ciò che si guarda.
-- Ogni strato di sfondo sfuma verso il colore dell'orizzonte, di più quanto è lontano; gli ostacoli restano
-  saturi.
-- Nello strato vicino al binario niente che somigli a un ostacolo dello stesso livello: niente staccionate o
-  balle di fieno in campagna, niente casse o segnali sul marciapiede in cittadina, nessun container né barile
-  sulla banchina al porto. Negli strati lontani ciò che gli somiglia (le pile di container dietro le gru) è
-  ammesso solo attenuato verso il cielo.
-- Il cavo che regge la trave è scenografia, disegnato a codice: acciaio grigio, senza contorno scuro.
+- Il contorno scuro spetta solo a ciò che si tocca, o quasi: treno, ostacoli, stazione.
+- Ogni strato prende un velo del colore dell'aria (`STRATI` in `scenari.py`), di più quanto è lontano. In
+  partita ci si aggiunge la foschia di `src/config/scenari.ts`, che si somma verso il fondo; binario e fiori davanti sono
+  spenti verso l'ombra. Treno e ostacoli restano le cose più accese e contrastate dello schermo.
+- Nello strato vicino al binario niente che somigli a un ostacolo dello stesso livello: niente staccionate o balle di fieno
+  in campagna, niente casse o segnali sul marciapiede, nessun container né barile sulla banchina. Lontano è ammesso,
+  velato.
+- Ciò che si muove nello sfondo (`src/gioco/vita/`) sta dietro il treno e non passa all'altezza degli ostacoli; le farfalle
+  passano davanti, ma sono larghe pochi pixel.
 
 ## Interfaccia
 
-Anche menu, bottoni e scritte sono pixel art, mai stili misti accanto agli sprite.
-
-- Tutta l'interfaccia si mostra a un ingrandimento intero, `--scala` in `styles.css`: ×3, ×2 su telefono.
-  Bottoni, cornici e campioni hanno la stessa grana.
-- Bottone e icona sono un'immagine sola, composta da `pulisci-immagini.py` (tabella `TASTI`) alla misura
-  nativa: 32, 24 o 16 px.
-- Sotto i 15 px un'icona ridotta dalla grezza diventa una macchia. Altoparlante, onde e X dell'audio sono
-  quindi disegnati a codice, pixel per pixel, coi colori delle icone generate. Lo stesso vale per le cornici
-  dei pannelli (12×12, usate come `border-image`).
-- I campioni di colore del menu si disegnano nel browser con i toni della stessa rampa che ricolora la
-  locomotiva.
+- Un'unità di `--pixel` (`styles.css`) sono due pixel dei PNG: `--scala` per la densità dello schermo dev'essere
+  pari. La calcola `src/ui/scala.ts`.
+- Bottoni, icone e cornici sono disegnati a codice alla misura esatta: ridotti da una grezza diventano macchie.
+- Le miniature degli scenari sono ritagli veri degli strati, alla loro grana.
+- I campioni di colore si disegnano nel browser coi toni della stessa rampa della locomotiva.
 - Font: Pixelify Sans (OFL), registrato da `main.ts`.

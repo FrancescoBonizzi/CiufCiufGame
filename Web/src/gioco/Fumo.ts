@@ -1,6 +1,6 @@
 import { Container } from "pixi.js";
 import type { Effetto as FileEffetto } from "../grafica/immagini.ts";
-import { textureEffetto } from "../grafica/textures.ts";
+import { texturesEffetto } from "../grafica/textures.ts";
 import ParticleSystem, { type ParticleSystemOptions } from "../particles/ParticleSystem.ts";
 import type { IdLocomotiva } from "../preferenze.ts";
 import Scintille from "./Scintille.ts";
@@ -11,14 +11,14 @@ interface Effetto {
   origine: { x: number; y: number };
   /** Ogni quanti px percorsi parte uno sbuffo: il ritmo segue la velocità, come il ciuf-ciuf. */
   ogniPx: number;
-  particelle: Omit<ParticleSystemOptions, "texture">;
+  particelle: Omit<ParticleSystemOptions, "fotogrammi">;
 }
 
-// Origini misurate sui fogli di public/assets/images/locomotive (64×40, base al centro = 32, 40).
+// Origini misurate sui fogli di public/assets/images/locomotive (136×92 pixel disegnati, base al centro = 68, 92).
 const EFFETTI: Record<Exclude<IdLocomotiva, "elettrica">, Effetto> = {
   vapore: {
     file: "fumo",
-    origine: { x: 14, y: -38 },
+    origine: { x: 15.5, y: -45 },
     ogniPx: 48,
     particelle: {
       density: 12,
@@ -34,7 +34,7 @@ const EFFETTI: Record<Exclude<IdLocomotiva, "elettrica">, Effetto> = {
   },
   diesel: {
     file: "scarico",
-    origine: { x: -8, y: -32 },
+    origine: { x: -3.5, y: -28 },
     ogniPx: 28,
     particelle: {
       density: 16,
@@ -78,7 +78,7 @@ class Fumo implements EffettoLocomotiva {
   constructor(parent: Container, tipo: Exclude<IdLocomotiva, "elettrica">) {
     this._effetto = EFFETTI[tipo];
     parent.addChild(this._scorre);
-    this._particelle = new ParticleSystem(this._scorre, { texture: textureEffetto(this._effetto.file), ...this._effetto.particelle });
+    this._particelle = new ParticleSystem(this._scorre, { fotogrammi: texturesEffetto(this._effetto.file), ...this._effetto.particelle });
   }
 
   /** Ogni frame, anche a locomotiva ferma: gli sbuffi già partiti finiscono di svanire. */

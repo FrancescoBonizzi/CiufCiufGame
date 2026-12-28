@@ -6,8 +6,13 @@
   --background: #2b2133;
   /* Lo stesso di GAME.fontFamily; il FontFace lo registra main.ts. */
   --font: "Pixelify Sans", system-ui, sans-serif;
-  /* Ingrandimento di tutta l'interfaccia pixel art: bottoni, cornici, icone e figure hanno la stessa grana. */
-  --scala: 3;
+  /* Ingrandimento di tutta l'interfaccia pixel art: bottoni, cornici, icone e figure hanno la stessa grana.
+     WARNING: un'unità sono due pixel dei PNG, quindi --scala per la densità dello schermo dev'essere pari, o metà
+     dei pixel esce più larga dell'altra metà. La calcola src/ui/scala.ts; questi valori valgono solo finché lo script
+     non arriva. --scala-grande è per i bottoni di fine partita e per l'icona che gira. */
+  --scala: 2;
+  --scala-grande: 3;
+  --lato-pausa: 48;
   --pixel: calc(var(--scala) * 1px);
   /* --img-menu-sfondo, --img-cornice, --img-cornice-scelta: li imposta main.ts da ASSETS_ROOT. */
 }
@@ -65,24 +70,14 @@ button {
   image-rendering: pixelated;
 }
 
-/* Telefono in orizzontale, finestre basse o strette: tutto a ×2, ancora a pixel interi. Sotto i 1057 px di
-   larghezza le tre figure di una riga del menu a ×3 non starebbero accanto al titolo: 2×16 di margine,
-   312 di titolo, 36 di spazio, 3×216 di pannelli, 2×6 fra i pannelli e fino a 17 per la barra di
-   scorrimento, il cui spazio il menu tiene riservato, fanno 1057. */
-@media (max-height: 680px), (max-width: 1057px) {
-  :root {
-    --scala: 2;
-  }
-}
-
-/* Menu e fine partita stanno nello stesso paesaggio pixel art, 480×270 come il canvas della partita. */
-/* Ingrandito di un fattore intero (--scala-sfondo, da main.ts), il più piccolo che copre la finestra: un
-   "cover" lo stirerebbe di un fattore qualunque, con pixel di misure diverse. */
+/* Menu e fine partita stanno nello stesso paesaggio pixel art, 960×540 come il canvas della partita. */
+/* Ingrandito del fattore più piccolo che copre la finestra a pixel interi del dispositivo (--scala-sfondo, da
+   scala.ts): un "cover" lo stirerebbe di un fattore qualunque, con pixel di misure diverse. */
 .page,
 .menu,
 #orientation-overlay {
   background: var(--background) var(--img-menu-sfondo) center bottom no-repeat;
-  background-size: calc(480px * var(--scala-sfondo, 3)) calc(270px * var(--scala-sfondo, 3));
+  background-size: calc(960px * var(--scala-sfondo, 2)) calc(540px * var(--scala-sfondo, 2));
   /* Fermo sulla finestra, su cui è calcolato: una pagina più alta scorre sopra il paesaggio, che la copre. */
   background-attachment: fixed;
   image-rendering: pixelated;
@@ -99,7 +94,7 @@ button {
   text-align: center;
 }
 
-/* Scritte in pixel art: contorno scuro a gradini di un pixel d'interfaccia, come gli sprite. */
+/* Scritte in pixel art: contorno scuro a gradini di un'unità d'interfaccia, come gli sprite. */
 .titolo {
   font-size: clamp(2rem, 7vw, 3.4rem);
   font-weight: 700;
@@ -119,7 +114,7 @@ button {
   height: auto;
 }
 
-/* Bottone e icona sono un'immagine sola (tasti/*.png): le misure sono quelle native × --pixel. */
+/* Bottone e icona sono un'immagine sola (tasti/*.png): le misure sono metà di quelle native, × --pixel. */
 .tasto-grande,
 .tasto-medio {
   display: grid;
@@ -172,7 +167,7 @@ button {
     var(--img-menu-sfondo);
   background-size:
     100% 100%,
-    calc(480px * var(--scala-sfondo, 3)) calc(270px * var(--scala-sfondo, 3));
+    calc(960px * var(--scala-sfondo, 2)) calc(540px * var(--scala-sfondo, 2));
 }
 
 .menu {
@@ -232,6 +227,40 @@ button {
   position: relative;
 }
 
+/* Dove si è coi tasti: un filo bianco di un pixel d'interfaccia attorno al disegno, qualunque forma abbia. Il fuoco
+   dopo un clic o un tocco non si segna (data-tasti, da tastiMenu.ts). */
+:focus {
+  outline: none;
+}
+
+[data-tasti] :is(.scelta, .tasto-grande, .tasto-medio, .tasto-pausa):focus {
+  filter: drop-shadow(var(--pixel) 0 0 var(--ink)) drop-shadow(calc(-1 * var(--pixel)) 0 0 var(--ink))
+    drop-shadow(0 var(--pixel) 0 var(--ink)) drop-shadow(0 calc(-1 * var(--pixel)) 0 var(--ink));
+}
+
+[data-tasti] .crediti a:focus {
+  outline: 1px solid var(--ink);
+}
+
+.aiuto-tasti {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  margin: 0;
+  padding: 2px 10px;
+  font-size: 0.9rem;
+  color: var(--ink);
+  /* Sui fiori del paesaggio il testo da solo non si legge. */
+  background: rgb(43 33 51 / 75%);
+}
+
+/* Senza una tastiera non dice niente; in una finestra stretta o bassa coprirebbe i crediti o le figure. */
+@media (hover: none), (pointer: coarse), (max-width: 745px), (max-height: 420px) {
+  .aiuto-tasti {
+    display: none;
+  }
+}
+
 .crediti {
   position: absolute;
   right: 8px;
@@ -258,8 +287,8 @@ button {
   flex: none;
 }
 
-/* Schermo verticale: titolo, righe e ▶ uno sotto l'altro. */
-@media (orientation: portrait) {
+/* Schermo verticale, o finestra troppo stretta per le due colonne: titolo, righe e ▶ uno sotto l'altro. */
+@media (orientation: portrait), (max-width: 745px) and (max-resolution: 1.4dppx) {
   .menu {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
@@ -274,7 +303,7 @@ button {
   }
 }
 
-/* Pannelli con la cornice pixel art (interfaccia/cornice*.png, 12×12 con 4 px di bordo). */
+/* Pannelli con la cornice pixel art (interfaccia/cornice*.png, 24×24 con 8 px di bordo). */
 .scelta {
   display: flex;
   flex-direction: column;
@@ -282,7 +311,7 @@ button {
   gap: 2px;
   border-style: solid;
   border-width: calc(4 * var(--pixel));
-  border-image: var(--img-cornice) 4 fill / calc(4 * var(--pixel)) round;
+  border-image: var(--img-cornice) 8 fill / calc(4 * var(--pixel)) round;
   image-rendering: pixelated;
 }
 
@@ -290,10 +319,10 @@ button {
   border-image-source: var(--img-cornice-scelta);
 }
 
-/* Locomotive (64×40) e miniature degli scenari (64×36) allo stesso ingrandimento dei bottoni. */
+/* Locomotive (136×92) e miniature degli scenari (136×76) allo stesso ingrandimento dei bottoni. */
 .scelta canvas {
   display: block;
-  width: calc(64 * var(--pixel));
+  width: calc(68 * var(--pixel));
   height: auto;
 }
 
@@ -320,8 +349,8 @@ button {
 }
 
 .didascalia {
-  /* Nei pannelli più rimpiccioliti anche il testo scende, finché «Campagna» sta nei 64 pixel della figura. */
-  font-size: clamp(0.6rem, calc(var(--pixel) * 11), 0.8rem);
+  /* Nei pannelli più rimpiccioliti anche il testo scende, finché «Campagna» sta nella figura. */
+  font-size: clamp(0.6rem, calc(var(--pixel) * 11), max(0.8rem, calc(var(--pixel) * 4.6)));
   line-height: 1.2;
   /* Larga quanto la figura, senza allargare il pannello: la riga misura solo i disegni (menu.ts), e una
      didascalia lunga in un pannello rimpicciolito va su due righe. */
@@ -345,7 +374,7 @@ button {
 
 /* I bottoni sono un passo più grandi: misure, ombra e pressione seguono tutte quel pixel. */
 .esito .azioni {
-  --pixel: calc((var(--scala) + 1) * 1px);
+  --pixel: calc(var(--scala-grande) * 1px);
   position: relative;
   gap: calc(6 * var(--pixel));
 }
@@ -371,7 +400,7 @@ button {
 /* Parte sopra il bordo alto e scende oltre quello basso; durata, ritardo e colonna li sceglie esito.ts. */
 .caduta {
   position: absolute;
-  top: calc(-36 * var(--pixel));
+  top: calc(-40 * var(--pixel));
   animation: esito-cade linear infinite;
 }
 
@@ -387,8 +416,8 @@ button {
 }
 
 .caduta canvas {
-  width: calc(32 * var(--pixel));
-  height: calc(32 * var(--pixel));
+  width: calc(36 * var(--pixel));
+  height: calc(36 * var(--pixel));
 }
 
 .coriandolo {
@@ -399,7 +428,7 @@ button {
 
 @keyframes esito-cade {
   to {
-    transform: translateY(calc(100svh + 72 * var(--pixel)));
+    transform: translateY(calc(100svh + 80 * var(--pixel)));
   }
 }
 
@@ -455,16 +484,18 @@ button {
 }
 
 #game-container {
+  position: relative;
   width: 100%;
   height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 canvas {
   display: block;
-  /* Larghezza e altezza le decide resize() in gamebootstrap.ts. */
+}
+
+/* Misura, posizione e image-rendering li decide src/world/Schermo.ts. */
+#game-container > canvas {
+  position: absolute;
 }
 
 /* Nella partita nessun gesto del browser, bande del letterbox comprese: ogni tocco è del gioco. Solo qui e
@@ -474,20 +505,16 @@ canvas {
   touch-action: none;
 }
 
-canvas.pixel-art {
-  image-rendering: pixelated;
-}
 
 /* Pausa: il bottone sta sopra la partita, in alto a destra; il suo tocco non fa saltare. */
-/* Sempre ×3 (48 px), anche dove il resto è ×2: sotto i 44 px un dito di bambino lo manca e il tocco
-   arriva al canvas, che fa saltare. */
+/* La misura la calcola scala.ts: più grande del resto dove il resto è sotto i 44 px. */
 .tasto-pausa {
   position: absolute;
   top: max(10px, env(safe-area-inset-top));
   right: max(10px, env(safe-area-inset-right));
   z-index: 10;
-  width: 48px;
-  height: 48px;
+  width: calc(var(--lato-pausa) * 1px);
+  height: calc(var(--lato-pausa) * 1px);
 }
 
 .overlay-pausa {
@@ -529,7 +556,7 @@ canvas.pixel-art {
   padding: calc(2 * var(--pixel)) calc(4 * var(--pixel));
   border-style: solid;
   border-width: calc(4 * var(--pixel));
-  border-image: var(--img-cornice) 4 fill / calc(4 * var(--pixel)) round;
+  border-image: var(--img-cornice) 8 fill / calc(4 * var(--pixel)) round;
 }
 
 #orientation-overlay.visible {
@@ -539,9 +566,8 @@ canvas.pixel-art {
 /* A scatti di 90°: una rotazione continua storcerebbe i pixel dell'icona. */
 .rotate-icon {
   display: block;
-  /* Un passo più grande del resto, sempre a multipli interi dei 24 px dell'icona. */
-  width: calc(24px * (var(--scala) + 1));
-  height: calc(24px * (var(--scala) + 1));
+  width: calc(24px * var(--scala-grande));
+  height: calc(24px * var(--scala-grande));
   animation: rotate-hint 2s steps(4) infinite;
 }
 
@@ -559,6 +585,8 @@ canvas.pixel-art {
 
 /* Caricamento iniziale (markup in index.html): una figura e una barra, senza parole, come il menu. */
 .avvio {
+  /* Fissa: lo script che calcola la scala arriva a caricamento già sullo schermo, che cambierebbe misura. */
+  --pixel: 2px;
   position: fixed;
   inset: 0;
   display: flex;
@@ -569,8 +597,8 @@ canvas.pixel-art {
 }
 
 .avvio__locomotiva {
-  width: calc(64 * var(--pixel));
-  height: calc(64 * var(--pixel));
+  width: calc(68 * var(--pixel));
+  height: calc(68 * var(--pixel));
   animation: avvio-sbuffo 0.6s steps(1, end) infinite;
 }
 

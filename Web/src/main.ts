@@ -7,6 +7,8 @@ import { leggiPreferenze } from "./preferenze.ts";
 import { wireAudioUnlockOnce } from "./services/AudioUnlocker.ts";
 import { SoundManagerInstance } from "./services/SoundInstance.ts";
 import { TESTI } from "./testi.ts";
+import { seguiScala } from "./ui/scala.ts";
+import { ascoltaTasti } from "./ui/tastiMenu.ts";
 
 // Niente zoom col pinch in Safari (iOS e trackpad del Mac), che ignora user-scalable=no del viewport: touch-action:
 // manipulation, in styles.css, toglie solo il doppio tocco.
@@ -37,13 +39,8 @@ if (errori.length > 0) {
   for (const nome of ["menu-sfondo", "interfaccia/cornice", "interfaccia/cornice-scelta"]) {
     radice.setProperty(`--img-${nome.replace("interfaccia/", "")}`, `url("${ASSETS_ROOT}images/${nome}.png")`);
   }
-  // Il fondo di menu e pagine (480×270) si ingrandisce del fattore intero più piccolo che copre la finestra.
-  const scalaSfondo = () =>
-    radice.setProperty("--scala-sfondo", String(Math.ceil(Math.max(innerWidth / 480, innerHeight / 270))));
-  scalaSfondo();
-  addEventListener("resize", scalaSfondo);
-  // Su mobile la barra degli indirizzi che compare e scompare non sempre emette resize sulla finestra.
-  visualViewport?.addEventListener("resize", scalaSfondo);
+  seguiScala();
+  ascoltaTasti();
   const font = new FontFace("Pixelify Sans", `url("${ASSETS_ROOT}fonts/pixelify-sans-latin.woff2")`, { weight: "400 700" });
   document.fonts.add(font);
 

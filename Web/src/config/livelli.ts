@@ -60,18 +60,20 @@ export const COMUNE = {
   /** Sotto questa distanza dal punto d'arrivo la locomotiva è ferma. */
   tolleranzaArrivoPx: 0.5,
   attesaDopoArrivoSecondi: 1.4,
-  /** Abbastanza da vedere i pezzi della locomotiva volare e ricadere; i più alti sono ancora in aria. */
-  attesaDopoSchiantoSecondi: 1.8,
+  /** Abbastanza da vedere i pezzi della locomotiva volare, ricadere e fermarsi. */
+  attesaDopoSchiantoSecondi: 2.4,
   /** Primo ostacolo: lo schermo resta vuoto quanto fra due sequenze, più questo. */
   attesaInizialeSecondi: 1,
   /** px/s e px/s² dell'ostacolo sbalzato via nel facile. */
   sbalzo: { velocitaX: 140, velocitaY: -260, gravita: 700, rotazione: 9 },
   /**
-   * La locomotiva che va in pezzi nel medio e nel difficile. px/s e px/s²; spintaVerso alza tutti i pezzi,
-   * così anche quelli di sotto saltano invece di schiacciarsi subito sul binario; rimbalzo e attrito sono le
-   * frazioni di velocità che restano a ogni tocco del binario.
+   * La locomotiva che va in pezzi nel medio e nel difficile. px/s e px/s²: `lato` apre i pezzi dal centro, `slancio`
+   * li porta avanti come andava il treno, `su` li alza tutti, anche quelli di sotto. Rimbalzo e attrito sono le
+   * frazioni di velocità che restano a ogni tocco del binario; `giri` è al secondo.
    */
-  esplosione: { velocita: { min: 90, max: 260 }, spintaVerso: 120, gravita: 520, rimbalzo: 0.45, attrito: 0.7 },
+  esplosione: {
+    lato: 75, slancio: 45, su: { min: 150, max: 290 }, gravita: 620, rimbalzo: 0.42, attrito: 0.6, giri: { min: 0.5, max: 1.6 },
+  },
 };
 
 export const LIVELLI: Record<IdLivello, Livello> = {

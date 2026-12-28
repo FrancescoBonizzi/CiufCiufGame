@@ -8,7 +8,7 @@ import Generatore from "./gioco/Generatore.ts";
 import Pezzi from "./gioco/Pezzi.ts";
 import Locomotiva from "./gioco/Locomotiva.ts";
 import Scenario from "./gioco/Scenario.ts";
-import { altezzaSagoma, pxPerFotogramma } from "./grafica/locomotive.ts";
+import { ALTEZZA_HITBOX, pxPerFotogramma } from "./grafica/locomotive.ts";
 import { texturePezzo, texturesLocomotiva, textureStazione } from "./grafica/textures.ts";
 import Controller from "./interaction/Controller.ts";
 import ParticleSystem from "./particles/ParticleSystem.ts";
@@ -63,11 +63,12 @@ class Game {
     this._camera = new Camera(app);
     this._camera.y = BINARIO_DAL_BASSO;
     const mondo = this._camera.world;
-    const { width, height } = app.screen;
+    const { width } = app.screen;
 
-    this._scenario = new Scenario(app.stage, mondo, preferenze.livello, width, height);
+    const davanti = new Container();
+    this._scenario = new Scenario(app.stage, mondo, davanti, preferenze.livello);
 
-    this._stazione = new Sprite(textureStazione());
+    this._stazione = new Sprite(textureStazione(preferenze.livello));
     this._stazione.anchor.set(0, 1);
     this._stazione.visible = false;
     mondo.addChild(this._stazione);
@@ -85,7 +86,7 @@ class Game {
       fotogrammi,
       this._livello,
       pxPerFotogramma(preferenze.locomotiva),
-      altezzaSagoma(preferenze.locomotiva),
+      ALTEZZA_HITBOX[preferenze.locomotiva],
     );
 
     // Container proprio: lo zIndex della prospettiva riordinerebbe tutto il mondo (vedi Particle).
@@ -93,7 +94,7 @@ class Game {
     mondo.addChild(particelle);
     this._fumo = creaEffettoLocomotiva(fumo, particelle, preferenze.locomotiva);
     this._polvere = new ParticleSystem(particelle, {
-      texture: texturePezzo("polvere"),
+      fotogrammi: [texturePezzo("polvere")],
       density: 2,
       numParticles: { min: 4, max: 6 },
       speed: { min: 20, max: 60 },
@@ -106,7 +107,8 @@ class Game {
     });
 
     this._pezzi = new Pezzi(particelle);
-    this._esplosione = new Esplosione(particelle);
+    this._esplosione = new Esplosione(particelle, preferenze);
+    mondo.addChild(davanti);
     this._audio = new AudioPartita(_sounds, preferenze.locomotiva, preferenze.livello);
 
     // Solo in sviluppo (Vite lo toglie dal build): lo stato che legge il bot della prova automatica.
@@ -142,6 +144,7 @@ class Game {
     this._fumo.update(dt);
     this._pezzi.update(dt);
     this._esplosione.update(dt);
+    this._scenario.anima(dt, this._locomotiva.sprite);
     if (this._stato === "finita") return;
     this._tempo += dt;
 
@@ -182,7 +185,7 @@ class Game {
     this.muoviLocomotiva(dt, velocita, this._controller.consumePress());
     const generazioneAttiva = this._tempo < durataSecondi - chiusuraSecondi;
     this._generatore.update(dt, this._tempo, velocita, this.velocitaCurva, this.progressoCurva, generazioneAttiva);
-    this._scenario.update(dt, velocita);
+    this._scenario.scorri(velocita * dt);
     this._audio.aggiorna(this._tempo, velocita, generazioneAttiva);
     this.controllaUrti();
 
@@ -206,7 +209,7 @@ class Game {
     this._locomotiva.dimenticaPressioneInVolo();
     this.muoviLocomotiva(dt, velocita, false);
     this._generatore.update(dt, this._tempo, velocita, velocita, 1, false);
-    this._scenario.update(dt, velocita);
+    this._scenario.scorri(velocita * dt);
     this._audio.aggiorna(this._tempo, velocita, false);
 
     if (distanza - passo <= COMUNE.tolleranzaArrivoPx && this._locomotiva.aTerra) {
@@ -244,7 +247,7 @@ class Game {
         this._audio.schianto();
         this._camera.shake(8);
         const { sprite } = this._locomotiva;
-        this._esplosione.scoppia(sprite.texture, sprite.x, sprite.y);
+        this._esplosione.scoppia(sprite.x, sprite.y);
         sprite.visible = false;
         this._fumo.spegni();
         return;
@@ -268,6 +271,7 @@ class Game {
     this._fumo.destroy();
     this._pezzi.destroy();
     this._esplosione.destroy();
+    this._scenario.destroy();
   }
 }
 

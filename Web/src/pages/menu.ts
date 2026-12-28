@@ -1,8 +1,9 @@
+import { GRANA } from "../config.ts";
 import { MUSICA_SCENARIO, SUONI_LOCOMOTIVA } from "../config/audio.ts";
 import type { IdLivello } from "../config/livelli.ts";
-import { FOTOGRAMMA_LOCOMOTIVA, foglioLocomotiva } from "../grafica/locomotive.ts";
+import { foglioLocomotiva } from "../grafica/locomotive.ts";
 import { rampaDa } from "../grafica/palette.ts";
-import { canvasDa } from "../grafica/immagini.ts";
+import { canvasDa, FOTOGRAMMA_LOCOMOTIVA } from "../grafica/immagini.ts";
 import {
   COLORI,
   LIVELLI_IN_ORDINE,
@@ -17,39 +18,37 @@ import { unlockHowler } from "../services/AudioUnlocker.ts";
 import { SoundManagerInstance } from "../services/SoundInstance.ts";
 import { TESTI } from "../testi.ts";
 import { ICONE } from "../ui/icone.ts";
+import { apriMenu } from "../ui/tastiMenu.ts";
 import router from "./router.ts";
 
-/** Campione di colore 12×12 disegnato a pixel, coi toni della stessa rampa che ricolora la locomotiva. */
+/** Campione di colore disegnato a pixel, coi toni della stessa rampa che ricolora la locomotiva: una pallina lucida. */
 const campione = (colore: string): HTMLCanvasElement => {
+  const lato = 24;
   const canvas = document.createElement("canvas");
-  canvas.width = 12;
-  canvas.height = 12;
+  canvas.width = lato;
+  canvas.height = lato;
   canvas.className = "pixel campione";
   const ctx = canvas.getContext("2d")!;
-  const [luce, pieno, ombra] = rampaDa(colore).map(([r, g, b]) => `rgb(${r} ${g} ${b})`);
-  // Righe del disco: c contorno, l luce, p pieno, o ombra.
-  const disco = [
-    "....cccc....",
-    "..ccllllcc..",
-    ".clllpppppc.",
-    ".cllppppppc.",
-    "cllppppppppc",
-    "clpppppppppc",
-    "cppppppppooc",
-    "cppppppppooc",
-    ".cppppppoooc",
-    ".cppppooooc.",
-    "..ccooooocc.",
-    "....cccc....",
-  ];
-  const tinte: Record<string, string> = { c: "#2b2133", l: luce!, p: pieno!, o: ombra! };
-  disco.forEach((riga, y) =>
-    [...riga].forEach((k, x) => {
-      if (k === ".") return;
-      ctx.fillStyle = tinte[k]!;
+  const [riflesso, luce, chiaro, pieno, ombra, scuro] = rampaDa(colore).map(([r, g, b]) => `rgb(${r} ${g} ${b})`);
+  const centro = lato / 2;
+  for (let y = 0; y < lato; y++) {
+    for (let x = 0; x < lato; x++) {
+      const [dx, dy] = [x + 0.5 - centro, y + 0.5 - centro];
+      const raggio = Math.hypot(dx, dy);
+      if (raggio > centro) continue;
+      // Luce dall'alto a sinistra, come negli sprite: le tinte sono dischi sempre più piccoli verso quel lato.
+      const dallaLuce = Math.hypot(dx + 3.5, dy + 4);
+      ctx.fillStyle =
+        raggio > centro - 2 ? "#2b2133"
+        : dallaLuce < 2 ? riflesso!
+        : dallaLuce < 3.6 ? luce!
+        : dallaLuce < 5.6 ? chiaro!
+        : dallaLuce < 10.4 ? pieno!
+        : dallaLuce < 13 ? ombra!
+        : scuro!;
       ctx.fillRect(x, y, 1, 1);
-    }),
-  );
+    }
+  }
   return canvas;
 };
 
@@ -71,26 +70,27 @@ export function renderMenuPage(container: HTMLElement): void {
     <main class="menu">
       <h1 class="titolo-logo" aria-label="${TESTI.titolo}">${ICONE.titolo}</h1>
       <section class="menu__scelte">
-        <div class="riga" role="group" aria-label="${TESTI.menu.locomotive}">
+        <div class="riga" role="group" data-fila aria-label="${TESTI.menu.locomotive}">
           ${LOCOMOTIVE.map((id) =>
             scelta("locomotiva", id, TESTI.locomotive[id], `<canvas class="pixel figura-locomotiva" data-locomotiva="${id}" width="${larghezza}" height="${altezza}"></canvas>`, id === preferenze.locomotiva),
           ).join("")}
         </div>
-        <div class="riga riga--colori" role="group" aria-label="${TESTI.menu.colori}">
+        <div class="riga riga--colori" role="group" data-fila aria-label="${TESTI.menu.colori}">
           ${(Object.keys(COLORI) as IdColore[]).map((id) =>
             scelta("colore", id, TESTI.colori[id], `<span class="segnaposto-campione" data-colore="${id}"></span>`, id === preferenze.colore),
           ).join("")}
         </div>
-        <div class="riga" role="group" aria-label="${TESTI.menu.scenari}">
+        <div class="riga" role="group" data-fila aria-label="${TESTI.menu.scenari}">
           ${LIVELLI_IN_ORDINE.map((id) =>
             scelta("livello", id, `${TESTI.scenari[id]} · ${TESTI.livelli[id]}`, `<span class="figura-scenario" data-scenario="${id}"></span>`, id === preferenze.livello),
           ).join("")}
         </div>
       </section>
-      <div class="azioni menu__avvio">
-        <button id="btn-gioca" class="tasto-grande" aria-label="${TESTI.menu.gioca}">${ICONE.gioca}</button>
+      <div class="azioni menu__avvio" data-fila>
+        <button id="btn-gioca" data-avanti class="tasto-grande" aria-label="${TESTI.menu.gioca}">${ICONE.gioca}</button>
         <button id="btn-audio" class="tasto-medio" aria-pressed="${preferenze.audio}"></button>
       </div>
+      <p class="aiuto-tasti" aria-hidden="true">${TESTI.menu.tasti}</p>
       <p class="crediti">${TESTI.menu.creditiMusiche}, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
     </main>
   `;
@@ -100,15 +100,15 @@ export function renderMenuPage(container: HTMLElement): void {
   }
 
   for (const segnaposto of container.querySelectorAll<HTMLElement>(".figura-scenario")) {
-    const miniatura = canvasDa(`scenari/${segnaposto.dataset["scenario"] as IdLivello}-miniatura`);
+    const miniatura = canvasDa(`scenari/${segnaposto.dataset["scenario"] as IdLivello}/miniatura`);
     miniatura.classList.add("pixel");
     segnaposto.replaceWith(miniatura);
   }
 
   // Locomotive, colori e scenari stanno sempre su una riga: dove all'ingrandimento dell'interfaccia non ci
-  // starebbero (telefoni, finestre strette), le figure si rimpiccioliscono. Il nuovo ingrandimento è intero in
-  // pixel del dispositivo (×4 su un iPhone a densità 3 è 4/3 di px CSS), così ogni pixel del disegno resta un
-  // quadrato netto. Il ResizeObserver scatta alla prima disposizione e a ogni rotazione o ridimensionamento.
+  // starebbero (telefoni, finestre strette), le figure si rimpiccioliscono. Il nuovo ingrandimento è un numero pari di
+  // pixel del dispositivo (4 su un iPhone a densità 3 sono 4/3 di px CSS): un'unità sono due pixel del disegno, e ognuno
+  // resta un quadrato netto. Il ResizeObserver scatta alla prima disposizione e a ogni rotazione o ridimensionamento.
   const menu = container.querySelector<HTMLElement>(".menu")!;
   const scelte = container.querySelector<HTMLElement>(".menu__scelte")!;
   const titolo = container.querySelector<HTMLElement>(".titolo-logo")!;
@@ -123,7 +123,7 @@ export function renderMenuPage(container: HTMLElement): void {
     const scala = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--scala"));
     // Una volta sola, alla prima disposizione, quando --pixel è ancora la scala intera dell'interfaccia: ogni
     // misura delle righe ne è un multiplo, e la riga più larga (dal bordo del primo pannello a quello
-    // dell'ultimo) divisa per --pixel dà la sua larghezza in pixel del disegno. Più tardi, con un --pixel
+    // dell'ultimo) divisa per --pixel dà la sua larghezza in unità. Più tardi, con un --pixel
     // frazionario, i browser arrotondano i bordi e la divisione non tornerebbe. Le didascalie non contano
     // (styles.css).
     if (larghezzaDisegno === 0) {
@@ -136,7 +136,7 @@ export function renderMenuPage(container: HTMLElement): void {
     if (stile.gridTemplateColumns.split(" ").length > 1) {
       disponibile -= parseFloat(stile.columnGap) + Math.max(titolo.offsetWidth, avvio.offsetWidth);
     }
-    const passi = Math.max(1, Math.floor((disponibile * devicePixelRatio) / larghezzaDisegno));
+    const passi = Math.max(2, Math.floor((disponibile * devicePixelRatio) / larghezzaDisegno / GRANA) * GRANA);
     scelte.style.setProperty("--pixel", `${Math.min(scala, passi / devicePixelRatio)}px`);
   });
   adattaScelte.observe(menu);
@@ -188,4 +188,7 @@ export function renderMenuPage(container: HTMLElement): void {
       void unlockHowler().then(() => SoundManagerInstance.play(SUONI_LOCOMOTIVA[preferenze.locomotiva].fischi[0]!));
     }
   });
+
+  // Dal ▶: chi vuole solo rigiocare preme Invio, le scelte sono quelle dell'ultima volta.
+  apriMenu(menu, container.querySelector<HTMLElement>("#btn-gioca"));
 }

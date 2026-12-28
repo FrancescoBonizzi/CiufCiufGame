@@ -23,7 +23,7 @@ class Pezzi {
       this._schegge.set(
         pezzo,
         new ParticleSystem(this._scorre, {
-          texture: texturePezzo(pezzo),
+          fotogrammi: [texturePezzo(pezzo)],
           density: 2,
           numParticles: { min: 4, max: 6 },
           speed: { min: 70, max: 140 },
@@ -37,7 +37,7 @@ class Pezzi {
       );
     }
     this._stelle = new ParticleSystem(this._scorre, {
-      texture: texturePezzo("stella"),
+      fotogrammi: [texturePezzo("stella")],
       density: 2,
       numParticles: { min: 2, max: 3 },
       speed: { min: 30, max: 60 },
