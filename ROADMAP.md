@@ -15,13 +15,13 @@ aperto. Ogni fase si chiude con le sue voci spuntate e una partita giocata davve
 | Tema | Decisione | Perché |
 | --- | --- | --- |
 | Nome | **Ciuf Ciuf**: repo `CiufCiufGame`, URL `imaginesoftware.it/ciufciuf-play/`, prefisso `ciufciuf.` in `localStorage` | L'onomatopea che una bambina sa dire da sola. Cambiarlo dopo il rilascio rompe link e preferenze salvate. |
-| Comandi | **Spazio** su PC, **tocco ovunque** su tablet e telefono. Nient'altro. | Il comando resta uno, ma una bambina di 4 anni gioca su tablet. |
+| Comandi | **Spazio** su PC, **tocco ovunque** su tablet e telefono. In partita nient'altro. | Il comando resta uno, ma una bambina di 4 anni gioca su tablet. |
 | Salto | **Durata e altezza fisse** per livello: più velocità, più terreno coperto | Il ritmo della pressione non cambia mai e ogni ostacolo resta saltabile a ogni velocità (come Chrome Dino). |
 | Treno | **Solo la locomotiva**, nessun vagone | Una hitbox corta e leggibile; i vagoni allungherebbero salti e distanze contro l'obiettivo del facile. |
 | Urto nel facile | L'ostacolo **viene sbalzato via** (parabola, rotazione, suono buffo); il treno frena e riprende velocità in circa 2 s | L'urto si capisce e non spaventa; la partita non si interrompe. |
 | HUD | **Nessuno**: solo il bottone di pausa; la stazione si scopre all'arrivo | La barra del percorso, con la locomotiva in miniatura sospesa sopra il cielo, sembrava un treno che vola (tolta in fase 6). Niente timer né punteggi. |
 | Menu | **Illustrato, usabile da chi non legge**: tre righe di figure (locomotive, colori, scenari) e un grande bottone ▶; parole solo come didascalia; le locomotive si ricolorano dal vivo col colore scelto; il ▶ dopo le scelte e, su telefono, tutto in una schermata; si usa anche da tastiera (frecce, Invio, Esc), come pausa e fine partita | La bambina sceglie e parte da sola. |
-| Pausa | Esc o bottone in alto a destra; pausa automatica a scheda nascosta (già nello starter) | Il tocco sul bottone di pausa non fa saltare. |
+| Pausa | Esc o bottone in alto a destra; pausa automatica quando si lascia la finestra o la scheda, che si toglie solo a mano | Il tocco sul bottone di pausa non fa saltare. |
 | Scenari | **Campagna**, **cittadina con stazione**, **porto** con gru, navi e container, ispirati alle ferrovie dei cartoni per bambini senza nomi né personaggi | Ambienti che un bambino riconosce, sempre più fitti mentre il gioco accelera. Il porto rende colorato il livello difficile, che l'industria faceva grigio. |
 | Grafica | **Pixel art** generata con AI e ripulita a codice ([`docs/prompt-pixel-art.md`](docs/prompt-pixel-art.md)); ruote e bielle disegnate a codice | Un generatore non tiene ferma una biella fra un fotogramma e l'altro. |
 | Audio | Effetti e una musica per scenario, in una fase a parte; bottone audio nel menu | Il fischio del treno è metà del divertimento. |
@@ -153,7 +153,7 @@ in `try/catch`; un valore illeggibile torna ai default senza errori.
 - [x] Sostituzione di palette sulla carrozzeria
 - [x] Preferenze salvate e ripristinate
 - [x] Barra del percorso (tolta in fase 6: sembrava un treno che vola)
-- [x] Pausa (Esc, bottone, scheda nascosta)
+- [x] Pausa (Esc, bottone, finestra lasciata)
 - [x] Tocco, overlay di rotazione e letterbox provati su iPhone 13 emulato in Chrome
 
 Come sono state provate le fasi 1–4: in sviluppo `Game` espone il suo stato in `window.__ciufciuf`

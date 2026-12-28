@@ -17,7 +17,9 @@ un solo comando, partite brevi con un traguardo, nessun punteggio. La storia com
 - **Spazio** sul computer, **un tocco ovunque** su tablet e telefono: la locomotiva salta.
 - Nel menu si scelgono la locomotiva (a vapore, diesel, elettrica), il colore e lo scenario, senza bisogno
   di saper leggere: tutto è a figure, le parole sono solo didascalie.
-- La partita finisce in stazione con «Hai vinto!». Esc o il bottone in alto a destra la mettono in pausa.
+- La partita finisce in stazione con «Hai vinto!». Esc o il bottone in alto a destra la mettono in pausa;
+  ci va da sola quando si lascia la finestra.
+- Menu, pausa e fine partita si usano anche da tastiera: frecce, Invio, Esc.
 
 | Scenario | Livello | Durata | Cosa succede |
 | --- | --- | --- | --- |
@@ -27,9 +29,9 @@ un solo comando, partite brevi con un traguardo, nessun punteggio. La storia com
 
 ![Il menu: locomotive, colori e scenari a figure](docs/screenshot/menu.png)
 
-![La locomotiva diesel gialla nella cittadina](docs/screenshot/partita-cittadina.png)
+![La locomotiva diesel gialla salta una sbarra nella cittadina](docs/screenshot/partita-cittadina.png)
 
-![La locomotiva elettrica azzurra al porto, davanti a un container](docs/screenshot/partita-porto.png)
+![La locomotiva elettrica azzurra al porto, davanti ai container](docs/screenshot/partita-porto.png)
 
 ## Dietro le quinte
 
