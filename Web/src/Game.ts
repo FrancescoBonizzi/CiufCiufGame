@@ -8,7 +8,7 @@ import Generatore from "./gioco/Generatore.ts";
 import Pezzi from "./gioco/Pezzi.ts";
 import Locomotiva from "./gioco/Locomotiva.ts";
 import Scenario from "./gioco/Scenario.ts";
-import { altezzaSagoma, pxPerFotogramma } from "./grafica/locomotive.ts";
+import { ALTEZZA_HITBOX, pxPerFotogramma } from "./grafica/locomotive.ts";
 import { texturePezzo, texturesLocomotiva, textureStazione } from "./grafica/textures.ts";
 import Controller from "./interaction/Controller.ts";
 import ParticleSystem from "./particles/ParticleSystem.ts";
@@ -85,7 +85,7 @@ class Game {
       fotogrammi,
       this._livello,
       pxPerFotogramma(preferenze.locomotiva),
-      altezzaSagoma(preferenze.locomotiva),
+      ALTEZZA_HITBOX[preferenze.locomotiva],
     );
 
     // Container proprio: lo zIndex della prospettiva riordinerebbe tutto il mondo (vedi Particle).

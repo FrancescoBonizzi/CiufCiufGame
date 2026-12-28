@@ -6,3 +6,4 @@ dist
 strumenti/.grezze/
 # Registrazioni originali scaricate da strumenti/prepara-suoni.py
 strumenti/.sorgenti-audio/
+__pycache__/

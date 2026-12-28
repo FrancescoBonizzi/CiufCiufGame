@@ -3,8 +3,8 @@
 export const GAME = {
   // Prefisso delle chiavi di localStorage: due giochi sullo stesso dominio non devono pestarsi le preferenze.
   storagePrefix: "ciufciuf",
-  // Risoluzione logica: il mondo di gioco non cambia mai, a schermo si scala solo il canvas.
-  // 480×270 inchioda la misura di tutti gli asset prodotti da strumenti/pulisci-immagini.py.
+  // Schermo in px di gioco, l'unità di velocità, salti e hitbox: cambiarlo cambia la difficoltà.
+  // La finezza del disegno è GRANA, che si può toccare senza toccare il gioco.
   width: 480,
   height: 270,
   orientation: "landscape" as "landscape" | "portrait",
@@ -16,3 +16,9 @@ export const GAME = {
   // che comincia con una cifra, senza virgolette document.fonts.load lancia e la partita non parte.
   fontFamily: '"Pixelify Sans", system-ui, sans-serif',
 };
+
+/** Pixel disegnati per px di gioco: lo schermo mostra 960×540 pixel, e ogni PNG del mondo ne segue la misura. */
+export const GRANA = 2;
+
+/** Il pixel disegnato più vicino, in px di gioco: ciò che si muove da solo ci si aggancia, o trema fuori griglia. */
+export const alPixel = (v: number): number => Math.round(v * GRANA) / GRANA;

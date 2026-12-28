@@ -1,17 +1,19 @@
 import { Application, TextureSource } from "pixi.js";
 import { loadAssets } from "../assets/AssetsLoader.ts";
-import { GAME } from "../config.ts";
+import { GAME, GRANA } from "../config.ts";
 import Game from "../Game.ts";
 import { leggiPreferenze } from "../preferenze.ts";
 import { SoundManagerInstance } from "../services/SoundInstance.ts";
 import { TESTI } from "../testi.ts";
 import { ICONE } from "../ui/icone.ts";
 import LoadingText from "../ui/LoadingText.ts";
+import Schermo from "../world/Schermo.ts";
 import router from "./router.ts";
 
 // Ogni ingresso in /game crea un'Application nuova e ogni uscita la distrugge: niente stato che passa
 // da una partita all'altra. Le texture restano nella cache di Assets, quindi la seconda partita non ricarica.
 let app: Application | null = null;
+let schermo: Schermo | null = null;
 let game: Game | null = null;
 let gameContainer: HTMLDivElement | null = null;
 let orientationOverlay: HTMLDivElement | null = null;
@@ -83,20 +85,18 @@ export async function initGame(container: HTMLElement) {
       height: GAME.height,
       background: GAME.background,
       antialias: !GAME.pixelArt,
-      // Sprite e particelle a coordinate intere: a risoluzione 2 una posizione frazionaria li metterebbe a
-      // mezzo pixel di gioco, fuori dalla griglia degli altri.
+      // Ogni vertice sul pixel disegnato più vicino: una posizione frazionaria finirebbe fuori griglia.
       roundPixels: GAME.pixelArt,
       autoDensity: true,
-      // Oltre 2x la memoria del canvas cresce col quadrato senza differenza visibile.
-      resolution: Math.min(window.devicePixelRatio || 1, 2),
+      resolution: GRANA,
     });
     if (mySession !== session) {
       newApp.destroy(true, { children: true });
       return;
     }
     app = newApp;
-    app.canvas.classList.toggle("pixel-art", GAME.pixelArt);
     gameContainer.appendChild(app.canvas);
+    schermo = new Schermo(app, gameContainer);
 
     // Esiste su Android Chrome; iOS Safari non la implementa, e lì resta l'overlay. Prima della 16.4 Safari
     // non ha nemmeno screen.orientation: senza il ?. la lettura lancia e la partita non parte. Non si attende:
@@ -146,6 +146,8 @@ export function destroyGame() {
   SoundManagerInstance.fermaPartita();
   game?.destroy();
   game = null;
+  schermo?.destroy();
+  schermo = null;
   // children: true distrugge l'albero della scena; le texture no, perché restano in cache per la prossima partita.
   app?.destroy(true, { children: true });
   app = null;
@@ -173,11 +175,7 @@ function resize() {
   pausedByOrientation = wrongOrientation;
   applyPause();
 
-  // Letterbox: il renderer resta alla risoluzione logica, si scala solo la misura CSS del canvas.
-  let scale = Math.min(containerW / GAME.width, containerH / GAME.height);
-  if (GAME.pixelArt && scale >= 2) scale = Math.floor(scale);
-  app.canvas.style.width = `${Math.floor(GAME.width * scale)}px`;
-  app.canvas.style.height = `${Math.floor(GAME.height * scale)}px`;
+  schermo?.adatta();
 }
 
 function onVisibilityChange() {

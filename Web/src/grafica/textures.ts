@@ -2,6 +2,7 @@ import { Rectangle, Texture } from "pixi.js";
 import type { IdLivello } from "../config/livelli.ts";
 import type { TipoOstacolo } from "../config/ostacoli.ts";
 import type { IdColore, IdLocomotiva } from "../preferenze.ts";
+import { GRANA } from "../config.ts";
 import { canvasDa, type Effetto, type Pezzo } from "./immagini.ts";
 import { FOTOGRAMMA_LOCOMOTIVA, foglioLocomotiva } from "./locomotive.ts";
 import { disegnaCavo } from "./cavo.ts";
@@ -13,17 +14,19 @@ const cache = new Map<string, Texture>();
 const daCanvas = (chiave: string, crea: () => HTMLCanvasElement): Texture => {
   let texture = cache.get(chiave);
   if (!texture) {
-    texture = Texture.from(crea());
+    // WARNING: la risoluzione va data qui. Impostata sulla sorgente a texture creata lascia il frame vecchio,
+    // e lo sprite compare grande il doppio.
+    texture = Texture.from({ resource: crea(), resolution: GRANA });
     cache.set(chiave, texture);
   }
   return texture;
 };
 
-const fotogrammi = (foglio: Texture, larghezza: number, altezza: number, numero: number): Texture[] =>
-  Array.from(
-    { length: numero },
-    (_, i) => new Texture({ source: foglio.source, frame: new Rectangle(i * larghezza, 0, larghezza, altezza) }),
-  );
+/** Misure in pixel del PNG; Pixi vuole i frame in px di gioco. */
+const fotogrammi = (foglio: Texture, larghezza: number, altezza: number, numero: number): Texture[] => {
+  const [w, h] = [larghezza / GRANA, altezza / GRANA];
+  return Array.from({ length: numero }, (_, i) => new Texture({ source: foglio.source, frame: new Rectangle(i * w, 0, w, h) }));
+};
 
 const cacheFotogrammi = new Map<string, Texture[]>();
 

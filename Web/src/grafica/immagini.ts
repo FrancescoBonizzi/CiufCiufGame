@@ -1,4 +1,5 @@
 import { ASSETS_ROOT } from "../assets/paths.ts";
+import { GRANA } from "../config.ts";
 import type { IdLivello } from "../config/livelli.ts";
 import { OSTACOLI, type TipoOstacolo } from "../config/ostacoli.ts";
 import { LIVELLI_IN_ORDINE, LOCOMOTIVE, type IdLocomotiva } from "../preferenze.ts";
@@ -72,9 +73,10 @@ export const caricaImmagini = async (avanzamento?: (fatte: number, totale: numbe
   const sbagliate = (Object.keys(OSTACOLI) as TipoOstacolo[]).flatMap((tipo) =>
     OSTACOLI[tipo].flatMap(({ larghezza, altezza }, i) => {
       const img = caricate.get(`ostacoli/${tipo}-${i}`)!;
-      return img.width === larghezza && img.height === altezza
+      const [w, h] = [larghezza * GRANA, altezza * GRANA];
+      return img.width === w && img.height === h
         ? []
-        : [`ostacoli/${tipo}-${i}: ${img.width}×${img.height} invece di ${larghezza}×${altezza}`];
+        : [`ostacoli/${tipo}-${i}: ${img.width}×${img.height} invece di ${w}×${h}`];
     }),
   );
   if (sbagliate.length > 0) throw new Error(`Sprite fuori misura: ${sbagliate.join("; ")}`);

@@ -1,11 +1,11 @@
 import { Container, Rectangle, Sprite, Texture } from "pixi.js";
 import { COMUNE } from "../config/livelli.ts";
+import { alPixel, GRANA } from "../config.ts";
 import Numbers from "../services/Numbers.ts";
 
 interface Frammento {
   sprite: Sprite;
-  /** Posizione esatta; lo sprite ne prende l'arrotondamento, come le scintille: con resolution 2 roundPixels
-   * metterebbe una posizione frazionaria a mezzo pixel di gioco, fuori dalla griglia di binario e ostacoli. */
+  /** Posizione esatta; lo sprite ne prende l'arrotondamento al pixel disegnato, come le scintille. */
   x: number;
   y: number;
   vx: number;
@@ -66,8 +66,8 @@ class Esplosione {
     // I pixel dello stesso foglio da cui si ritagliano i pezzi, per scartare quelli vuoti.
     const foglio = fotogramma.source.resource as HTMLCanvasElement;
     const alfa = foglio.getContext("2d")!.getImageData(0, 0, foglio.width, foglio.height);
-    x = Math.round(x);
-    y = Math.round(y);
+    x = alPixel(x);
+    y = alPixel(y);
     const rettangoli: Rectangle[] = [];
     taglia(0, 0, frame.width, frame.height, rettangoli);
     const sinistra = x - frame.width / 2;
@@ -146,8 +146,8 @@ class Esplosione {
           if (f.y + this.mezzaAltezza(f) > 0) f.y = -this.mezzaAltezza(f);
         }
       }
-      s.x = Math.round(f.x);
-      s.y = Math.round(f.y);
+      s.x = alPixel(f.x);
+      s.y = alPixel(f.y);
     }
   }
 
@@ -166,8 +166,9 @@ class Esplosione {
   // Si scartano solo i rettangoli vuoti: la locomotiva sparisce tutta, e un pezzo quasi trasparente scartato
   // farebbe svanire pantografo e bielle invece di farli volare.
   private haPixel(alfa: ImageData, x0: number, y0: number, w: number, h: number): boolean {
-    for (let y = y0; y < y0 + h; y++) {
-      for (let x = x0; x < x0 + w; x++) if (alfa.data[(y * alfa.width + x) * 4 + 3]! > 0) return true;
+    // Il rettangolo è in px di gioco, il foglio in pixel disegnati.
+    for (let y = y0 * GRANA; y < (y0 + h) * GRANA; y++) {
+      for (let x = x0 * GRANA; x < (x0 + w) * GRANA; x++) if (alfa.data[(y * alfa.width + x) * 4 + 3]! > 0) return true;
     }
     return false;
   }

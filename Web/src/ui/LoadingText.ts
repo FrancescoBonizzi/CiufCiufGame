@@ -1,5 +1,5 @@
 import { Application, Text } from "pixi.js";
-import { GAME } from "../config.ts";
+import { GAME, GRANA } from "../config.ts";
 
 // Mostrato sul canvas mentre gli atlas si caricano. Oggi non ce ne sono (la pixel art si carica prima del
 // menu, grafica/immagini.ts): resta a schermo un frame, e servirà se un giorno arriveranno atlas pesanti.
@@ -10,11 +10,11 @@ class LoadingText {
     private readonly _app: Application,
     text: string,
   ) {
-    // Risoluzione 1: il testo si disegna sulla griglia del gioco e si ingrandisce coi suoi pixel, col contorno
-    // scuro come le scritte delle pagine HTML.
+    // Alla grana del gioco: il testo si ingrandisce coi suoi pixel, col contorno scuro come le scritte delle
+    // pagine HTML.
     this._text = new Text({
       text,
-      resolution: 1,
+      resolution: GRANA,
       style: {
         fontFamily: GAME.fontFamily,
         fontSize: 24,

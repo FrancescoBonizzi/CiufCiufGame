@@ -455,16 +455,18 @@ button {
 }
 
 #game-container {
+  position: relative;
   width: 100%;
   height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 canvas {
   display: block;
-  /* Larghezza e altezza le decide resize() in gamebootstrap.ts. */
+}
+
+/* Misura, posizione e image-rendering li decide src/world/Schermo.ts. */
+#game-container > canvas {
+  position: absolute;
 }
 
 /* Nella partita nessun gesto del browser, bande del letterbox comprese: ogni tocco è del gioco. Solo qui e
@@ -474,9 +476,6 @@ canvas {
   touch-action: none;
 }
 
-canvas.pixel-art {
-  image-rendering: pixelated;
-}
 
 /* Pausa: il bottone sta sopra la partita, in alto a destra; il suo tocco non fa saltare. */
 /* Sempre ×3 (48 px), anche dove il resto è ×2: sotto i 44 px un dito di bambino lo manca e il tocco
