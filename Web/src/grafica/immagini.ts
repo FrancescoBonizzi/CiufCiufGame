@@ -1,6 +1,7 @@
 import { ASSETS_ROOT } from "../assets/paths.ts";
 import { GRANA } from "../config.ts";
 import type { IdLivello } from "../config/livelli.ts";
+import { SCENARI } from "../config/scenari.ts";
 import { OSTACOLI, type TipoOstacolo } from "../config/ostacoli.ts";
 import { LIVELLI_IN_ORDINE, LOCOMOTIVE, type IdLocomotiva } from "../preferenze.ts";
 
@@ -9,8 +10,13 @@ import { LIVELLI_IN_ORDINE, LOCOMOTIVE, type IdLocomotiva } from "../preferenze.
 
 export type Effetto = "fumo" | "scarico";
 const EFFETTI: Effetto[] = ["fumo", "scarico"];
-type StratoScenario = "cielo" | "lontano" | "vicino" | "binario" | "miniatura";
-const STRATI: StratoScenario[] = ["cielo", "lontano", "vicino", "binario", "miniatura"];
+/** Le figure che si muovono nello sfondo, coi loro fotogrammi. WARNING: li decide strumenti/scenari.py. */
+export const VITA = {
+  mulino: 9, mucca: 16, farfalle: 24, rondini: 3, mongolfiera: 1,
+  finestre: 1, gatto: 16, falena: 2, piccione: 8, "piccione-volo": 8,
+  costa: 1, isola: 1, fascio: 7, nave: 1, barca: 1, veliero: 1, gru: 1, container: 1, gabbiano: 8, "gabbiano-volo": 8,
+} as const;
+export type FiguraViva = keyof typeof VITA;
 export type Pezzo = "legna" | "paglia" | "asse" | "stella" | "polvere";
 const PEZZI: Pezzo[] = ["legna", "paglia", "asse", "stella", "polvere"];
 // Fine partita: cadono dall'alto stelle filanti quando si vince, pezzi del treno quando si perde.
@@ -31,11 +37,12 @@ export type NomeImmagine =
   | `locomotive/${IdLocomotiva}`
   | `ostacoli/${TipoOstacolo}-${number}`
   | `effetti/${Effetto}`
-  | `scenari/${IdLivello}-${StratoScenario}`
+  | `scenari/${IdLivello}/${string}`
+  | `vita/${FiguraViva}`
   | `pezzi/${Pezzo}`
   | `esito/${Caduta}`
   | (typeof INTERFACCIA)[number]
-  | "stazione";
+  | `stazione/${IdLivello}`;
 
 // Un file per variante di ostacolo: ostacoli/<tipo>-<indice>, come le varianti di OSTACOLI.
 const NOMI: NomeImmagine[] = [
@@ -43,13 +50,23 @@ const NOMI: NomeImmagine[] = [
   ...(Object.keys(OSTACOLI) as TipoOstacolo[]).flatMap((tipo) =>
     OSTACOLI[tipo].map((_, i) => `ostacoli/${tipo}-${i}` as const),
   ),
-  "stazione",
+  ...LIVELLI_IN_ORDINE.map((livello) => `stazione/${livello}` as const),
   ...EFFETTI.map((nome) => `effetti/${nome}` as const),
   ...PEZZI.map((nome) => `pezzi/${nome}` as const),
   ...[...CADUTE_VITTORIA, ...CADUTE_SCONFITTA].map((nome) => `esito/${nome}` as const),
   ...INTERFACCIA,
-  ...LIVELLI_IN_ORDINE.flatMap((livello) => STRATI.map((quale) => `scenari/${livello}-${quale}` as const)),
+  ...LIVELLI_IN_ORDINE.flatMap((livello) => [
+    ...["cielo", "miniatura"].map((nome) => `scenari/${livello}/${nome}` as const),
+    ...SCENARI[livello].filter((strato) => !strato.periodo).map((strato) => `scenari/${livello}/${strato.nome}` as const),
+  ]),
+  ...(Object.keys(VITA) as FiguraViva[]).map((nome) => `vita/${nome}` as const),
 ];
+
+/**
+ * Fotogrammi del foglio, in pixel disegnati: le ruote fanno un giro in 16 passi. WARNING: copia di TELA e FOTOGRAMMI
+ * in strumenti/treni.py, che monta ruote e bielle sulla carrozzeria generata.
+ */
+export const FOTOGRAMMA_LOCOMOTIVA = { larghezza: 136, altezza: 92, numero: 16 };
 
 const caricate = new Map<NomeImmagine, HTMLImageElement>();
 
@@ -79,6 +96,11 @@ export const caricaImmagini = async (avanzamento?: (fatte: number, totale: numbe
         : [`ostacoli/${tipo}-${i}: ${img.width}×${img.height} invece di ${w}×${h}`];
     }),
   );
+  for (const tipo of LOCOMOTIVE) {
+    const img = caricate.get(`locomotive/${tipo}`)!;
+    const [w, h] = [FOTOGRAMMA_LOCOMOTIVA.larghezza * FOTOGRAMMA_LOCOMOTIVA.numero, FOTOGRAMMA_LOCOMOTIVA.altezza];
+    if (img.width !== w || img.height !== h) sbagliate.push(`locomotive/${tipo}: ${img.width}×${img.height} invece di ${w}×${h}`);
+  }
   if (sbagliate.length > 0) throw new Error(`Sprite fuori misura: ${sbagliate.join("; ")}`);
 };
 

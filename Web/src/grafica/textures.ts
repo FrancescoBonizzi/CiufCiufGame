@@ -3,8 +3,8 @@ import type { IdLivello } from "../config/livelli.ts";
 import type { TipoOstacolo } from "../config/ostacoli.ts";
 import type { IdColore, IdLocomotiva } from "../preferenze.ts";
 import { GRANA } from "../config.ts";
-import { canvasDa, type Effetto, type Pezzo } from "./immagini.ts";
-import { FOTOGRAMMA_LOCOMOTIVA, foglioLocomotiva } from "./locomotive.ts";
+import { canvasDa, type Effetto, type FiguraViva, type Pezzo, VITA, FOTOGRAMMA_LOCOMOTIVA } from "./immagini.ts";
+import { foglioLocomotiva } from "./locomotive.ts";
 import { disegnaCavo } from "./cavo.ts";
 
 // Le texture si creano una volta e restano per le partite successive, come quelle nella cache di Assets:
@@ -47,13 +47,29 @@ export const textureOstacolo = (tipo: TipoOstacolo, indice: number): Texture =>
 
 export const textureCavo = () => daCanvas("cavo", disegnaCavo);
 // Il cielo è fermo e largo quanto lo schermo; strati e binario si ripetono in orizzontale (TilingSprite).
-export const textureCielo = (livello: IdLivello) => daCanvas(`cielo:${livello}`, () => canvasDa(`scenari/${livello}-cielo`));
-export const textureStrato = (livello: IdLivello, quale: "lontano" | "vicino") =>
-  daCanvas(`strato:${livello}:${quale}`, () => canvasDa(`scenari/${livello}-${quale}`));
-/** La cima delle rotaie è la riga 0, dove poggiano le ruote. */
-export const textureBinario = (livello: IdLivello) =>
-  daCanvas(`binario:${livello}`, () => canvasDa(`scenari/${livello}-binario`));
-export const textureStazione = () => daCanvas("stazione", () => canvasDa("stazione"));
-export const textureEffetto = (nome: Effetto) =>
-  daCanvas(`effetto:${nome}`, () => canvasDa(`effetti/${nome}`));
+export const textureCielo = (livello: IdLivello) => textureStrato(livello, "cielo");
+export const textureStrato = (livello: IdLivello, nome: string) =>
+  daCanvas(`strato:${livello}:${nome}`, () => canvasDa(`scenari/${livello}/${nome}`));
+export const textureStazione = (livello: IdLivello) => daCanvas(`stazione:${livello}`, () => canvasDa(`stazione/${livello}`));
+/** Una figura dello sfondo che si muove, coi suoi fotogrammi in fila (VITA in immagini.ts dice quanti). */
+export const texturesVita = (nome: FiguraViva): Texture[] => {
+  let frames = cacheFotogrammi.get(`vita:${nome}`);
+  if (!frames) {
+    const foglio = daCanvas(`vita:${nome}`, () => canvasDa(`vita/${nome}`));
+    frames = fotogrammi(foglio, foglio.source.pixelWidth / VITA[nome], foglio.source.pixelHeight, VITA[nome]);
+    cacheFotogrammi.set(`vita:${nome}`, frames);
+  }
+  return frames;
+};
+/** Fogli in fila, un disegno quadrato per misura della nuvola. */
+export const texturesEffetto = (nome: Effetto): Texture[] => {
+  let frames = cacheFotogrammi.get(`effetto:${nome}`);
+  if (!frames) {
+    const foglio = daCanvas(`effetto:${nome}`, () => canvasDa(`effetti/${nome}`));
+    const lato = foglio.source.pixelHeight;
+    frames = fotogrammi(foglio, lato, lato, foglio.source.pixelWidth / lato);
+    cacheFotogrammi.set(`effetto:${nome}`, frames);
+  }
+  return frames;
+};
 export const texturePezzo = (nome: Pezzo) => daCanvas(`pezzo:${nome}`, () => canvasDa(`pezzi/${nome}`));

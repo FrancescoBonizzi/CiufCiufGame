@@ -1,8 +1,8 @@
 import { MUSICA_SCENARIO, SUONI_LOCOMOTIVA } from "../config/audio.ts";
 import type { IdLivello } from "../config/livelli.ts";
-import { FOTOGRAMMA_LOCOMOTIVA, foglioLocomotiva } from "../grafica/locomotive.ts";
+import { foglioLocomotiva } from "../grafica/locomotive.ts";
 import { rampaDa } from "../grafica/palette.ts";
-import { canvasDa } from "../grafica/immagini.ts";
+import { canvasDa, FOTOGRAMMA_LOCOMOTIVA } from "../grafica/immagini.ts";
 import {
   COLORI,
   LIVELLI_IN_ORDINE,
@@ -26,7 +26,7 @@ const campione = (colore: string): HTMLCanvasElement => {
   canvas.height = 12;
   canvas.className = "pixel campione";
   const ctx = canvas.getContext("2d")!;
-  const [luce, pieno, ombra] = rampaDa(colore).map(([r, g, b]) => `rgb(${r} ${g} ${b})`);
+  const [, luce, , pieno, , ombra] = rampaDa(colore).map(([r, g, b]) => `rgb(${r} ${g} ${b})`);
   // Righe del disco: c contorno, l luce, p pieno, o ombra.
   const disco = [
     "....cccc....",
@@ -100,7 +100,7 @@ export function renderMenuPage(container: HTMLElement): void {
   }
 
   for (const segnaposto of container.querySelectorAll<HTMLElement>(".figura-scenario")) {
-    const miniatura = canvasDa(`scenari/${segnaposto.dataset["scenario"] as IdLivello}-miniatura`);
+    const miniatura = canvasDa(`scenari/${segnaposto.dataset["scenario"] as IdLivello}/miniatura`);
     miniatura.classList.add("pixel");
     segnaposto.replaceWith(miniatura);
   }

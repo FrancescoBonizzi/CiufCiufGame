@@ -15,6 +15,8 @@ export interface ParticleLaunch {
   randomizedSpawnAngle: boolean;
   /** Da 0,75 a 1 della scala lungo la vita. */
   crescita: boolean;
+  /** Disegni in ordine di età; uno solo: la texture non cambia. */
+  fotogrammi: Texture[];
   /** 0 = nessuna prospettiva */
   focalLength: number;
   z0: number;
@@ -33,6 +35,7 @@ class Particle {
   private _lifetimeSeconds = 0;
   private _initialScale = 1;
   private _crescita = true;
+  private _fotogrammi: Texture[] = [];
   private _focalLength = 0;
   private _z = 0;
   private _vz = 0;
@@ -59,6 +62,8 @@ class Particle {
     this._ageSeconds = 0;
     this._initialScale = launch.scale;
     this._crescita = launch.crescita;
+    this._fotogrammi = launch.fotogrammi;
+    this._sprite.texture = launch.fotogrammi[0]!;
     this._focalLength = launch.focalLength;
     this._z = launch.z0;
     this._vz = launch.vz;
@@ -80,6 +85,9 @@ class Particle {
     this._ageSeconds += dtSeconds;
 
     const t = Math.min(1, this._ageSeconds / this._lifetimeSeconds);
+    if (this._fotogrammi.length > 1) {
+      this._sprite.texture = this._fotogrammi[Math.min(this._fotogrammi.length - 1, Math.floor(t * this._fotogrammi.length))]!;
+    }
     // Parabola 4t(1-t): compare e svanisce senza scatti, al massimo a metà vita.
     this._sprite.alpha = 4 * t * (1 - t);
     let scale = this._crescita ? this._initialScale * (0.75 + 0.25 * t) : this._initialScale;

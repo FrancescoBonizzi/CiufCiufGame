@@ -4,7 +4,8 @@ import Numbers from "../services/Numbers.ts";
 import Particle, { type ParticleLaunch } from "./Particle.ts";
 
 export interface ParticleSystemOptions {
-  texture: Texture;
+  /** Uno o più disegni, scambiati lungo la vita: una nuvola che si allarga cambia disegno, non scala. */
+  fotogrammi: Texture[];
   /** Quante esplosioni contemporanee servire senza allocare: il pool vale density × numParticles.max. */
   density: number;
   numParticles: Interval;
@@ -34,7 +35,7 @@ class ParticleSystem {
   private readonly _free: Particle[];
   private readonly _launch: ParticleLaunch = {
     x: 0, y: 0, speedX: 0, speedY: 0, accelerationX: 0, accelerationY: 0, rotationSpeed: 0,
-    color: 0xffffff, scale: 1, lifetimeSeconds: 0, randomizedSpawnAngle: false, crescita: true, focalLength: 0, z0: 0, vz: 0,
+    color: 0xffffff, scale: 1, lifetimeSeconds: 0, randomizedSpawnAngle: false, crescita: true, fotogrammi: [], focalLength: 0, z0: 0, vz: 0,
   };
 
   constructor(
@@ -44,7 +45,7 @@ class ParticleSystem {
     const poolSize = _options.density * _options.numParticles.max;
     this._particles = Array.from(
       { length: poolSize },
-      () => new Particle(_options.texture, parent, _options.blendMode ?? "normal"),
+      () => new Particle(_options.fotogrammi[0]!, parent, _options.blendMode ?? "normal"),
     );
     this._free = [...this._particles];
   }
@@ -101,6 +102,7 @@ class ParticleSystem {
     l.lifetimeSeconds = Numbers.randomBetweenInterval(o.lifetimeSeconds);
     l.randomizedSpawnAngle = o.randomizedSpawnAngle ?? false;
     l.crescita = o.crescita ?? true;
+    l.fotogrammi = o.fotogrammi;
 
     if (o.perspective) {
       const towardsCamera = o.perspective.towardsCamera ?? Numbers.headOrTail();

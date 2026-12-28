@@ -2,8 +2,8 @@
 // rampa di magenta, che nient'altro usa. Al caricamento quei pixel prendono la rampa del colore scelto,
 // con la stessa luminosità gradino per gradino. Un'immagine per locomotiva, nessuno strato separato.
 
-/** Dalla luce all'ombra. Le stesse tinte di RAMPA in strumenti/pulisci-immagini.py e dei suoi prompt. */
-export const RAMPA_MAGENTA = ["#ff9cff", "#ff3dff", "#c400c4", "#7a007a"] as const;
+/** Dalla luce all'ombra. Le stesse tinte di RAMPA in strumenti/treni.py. */
+export const RAMPA_MAGENTA = ["#ffb8ff", "#ff7aff", "#ff3dff", "#ff00ff", "#cc00cc", "#9e009e", "#700070"] as const;
 
 type Rgb = [number, number, number];
 
@@ -45,7 +45,7 @@ const daHsl = (h: number, s: number, l: number): Rgb => {
 const LUMINOSITA_SCURO = 0.3;
 const OMBRA_MINIMA = 0.22;
 
-/** Quattro tinte del colore scelto, con la luminosità dei quattro gradini magenta. */
+/** Le tinte del colore scelto, con la luminosità dei gradini magenta. */
 export const rampaDa = (coloreBase: string): Rgb[] => {
   const [h, s, l] = aHsl(daHex(coloreBase));
   const luminosita = RAMPA_MAGENTA.map((m) => aHsl(daHex(m))[2]);

@@ -1,42 +1,58 @@
-import { Container, Sprite, TilingSprite } from "pixi.js";
+import { Container, Sprite } from "pixi.js";
 import type { IdLivello } from "../config/livelli.ts";
-import { textureBinario, textureCielo, textureStrato } from "../grafica/textures.ts";
+import { SCENARI } from "../config/scenari.ts";
+import { textureCielo, textureStrato } from "../grafica/textures.ts";
+import Strato from "./Strato.ts";
+import { creaCampagna } from "./vita/campagna.ts";
+import { creaCittadina } from "./vita/cittadina.ts";
+import { creaPorto } from "./vita/porto.ts";
+import type { CreaVita, Treno, Vita } from "./vita/Vita.ts";
 
-/** Frazione della velocità del terreno con cui scorre ogni strato: più lontano, più lento. */
-const PARALLASSE = { lontano: 0.15, vicino: 0.5 };
+const VITA: Record<IdLivello, CreaVita> = { facile: creaCampagna, medio: creaCittadina, difficile: creaPorto };
 
-// Cielo fermo sullo stage, strati e binario nel mondo con la base sul binario (y = 0). Gli strati sono
-// ripetibili in orizzontale: scorre solo la posizione della texture, nessun oggetto da riciclare.
+// Il cielo e ciò che ci sta dentro (mongolfiera, stelle, nave) sullo stage, fermi; gli strati nel mondo, con lo
+// scossone. Quelli davanti al treno in un contenitore a parte, che Game mette sopra a tutto.
 class Scenario {
-  private readonly _lontano: TilingSprite;
-  private readonly _vicino: TilingSprite;
-  private readonly _binario: TilingSprite;
+  private readonly _strati: Strato[] = [];
+  private readonly _vita: Vita;
 
-  constructor(stage: Container, mondo: Container, livello: IdLivello, larghezza: number, altezza: number) {
-    // Il cielo è largo quanto la risoluzione logica (480×270): resta fermo e la copre tutta.
-    const cielo = new Sprite(textureCielo(livello));
-    cielo.y = altezza - cielo.height;
+  constructor(stage: Container, mondo: Container, davanti: Container, livello: IdLivello) {
+    const cielo = new Container();
+    cielo.addChild(new Sprite(textureCielo(livello)));
     stage.addChildAt(cielo, 0);
+    // Fra le colline e il resto: qui volano le rondini.
+    const volo = new Container();
 
-    const strato = (texture: ReturnType<typeof textureStrato>, y: number) => {
-      const t = new TilingSprite({ texture, width: larghezza, height: texture.height });
-      t.y = y;
-      mondo.addChild(t);
-      return t;
-    };
-    const lontano = textureStrato(livello, "lontano");
-    const vicino = textureStrato(livello, "vicino");
-    this._lontano = strato(lontano, -lontano.height);
-    this._vicino = strato(vicino, -vicino.height);
-    // Il binario scende sotto lo schermo: la cima delle rotaie è la riga 0 della texture.
-    this._binario = strato(textureBinario(livello), 0);
+    const perNome = new Map<string, Strato>();
+    for (const [i, config] of SCENARI[livello].entries()) {
+      const strato = new Strato(config.davanti ? davanti : mondo, config, config.periodo ? null : textureStrato(livello, config.nome));
+      this._strati.push(strato);
+      perNome.set(config.nome, strato);
+      if (i === 0) mondo.addChild(volo);
+    }
+    this._vita = VITA[livello]({
+      cielo,
+      volo,
+      strato: (nome) => {
+        const strato = perNome.get(nome);
+        if (!strato) throw new Error(`Strato "${nome}" assente in ${livello}`);
+        return strato;
+      },
+    });
   }
 
-  update(dt: number, velocita: number): void {
-    const passo = velocita * dt;
-    this._lontano.tilePosition.x -= passo * PARALLASSE.lontano;
-    this._vicino.tilePosition.x -= passo * PARALLASSE.vicino;
-    this._binario.tilePosition.x -= passo;
+  /** px percorsi dal terreno in questo frame. */
+  scorri(passo: number): void {
+    for (const strato of this._strati) strato.scorri(passo);
+  }
+
+  /** Ogni frame, anche a treno fermo: il mulino gira lo stesso. */
+  anima(dt: number, treno: Treno): void {
+    this._vita.update(dt, treno);
+  }
+
+  destroy(): void {
+    this._vita.destroy?.();
   }
 }
 
