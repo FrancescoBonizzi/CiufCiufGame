@@ -119,7 +119,7 @@ export async function initGame(container: HTMLElement) {
       onSconfitta: () => router.navigate("/gameover", { historyAPIMethod: "replaceState" }),
     });
     app.ticker.add((ticker) => game?.update(ticker));
-    // Chi se n'è andato durante il caricamento non manda nessuno dei due eventi.
+    // Chi se n'è andato prima che i due eventi fossero ascoltati non li manda più.
     if (document.hidden || !document.hasFocus()) setPausedByPlayer(true);
   } catch (e) {
     console.error(e);

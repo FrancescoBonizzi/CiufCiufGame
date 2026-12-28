@@ -254,8 +254,8 @@ button {
   background: rgb(43 33 51 / 75%);
 }
 
-/* Senza una tastiera non dice niente. */
-@media (hover: none), (pointer: coarse) {
+/* Senza una tastiera non dice niente; in una finestra stretta o bassa coprirebbe i crediti o le figure. */
+@media (hover: none), (pointer: coarse), (max-width: 745px), (max-height: 420px) {
   .aiuto-tasti {
     display: none;
   }

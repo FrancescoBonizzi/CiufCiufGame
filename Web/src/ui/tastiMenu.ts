@@ -44,8 +44,9 @@ export const apriMenu = (pagina: HTMLElement, voce: HTMLElement | null, sordaMs 
 
 export const chiudiMenu = (pagina: HTMLElement): void => {
   delete pagina.dataset["menu"];
-  // Col fuoco rimasto su un suo bottone, lo spazio premerebbe lui invece di far saltare.
-  if (pagina.contains(document.activeElement)) (document.activeElement as HTMLElement).blur();
+  // Col fuoco rimasto su un bottone, anche fuori dalla pagina (col Tab si arriva a quello di pausa), lo spazio
+  // premerebbe lui invece di far saltare.
+  (document.activeElement as HTMLElement | null)?.blur();
 };
 
 /** Una volta sola, all'avvio: i tasti valgono per la pagina aperta in quel momento. */
