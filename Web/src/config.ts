@@ -8,7 +8,7 @@ export const GAME = {
   width: 480,
   height: 270,
   orientation: "landscape" as "landscape" | "portrait",
-  // true: texture in "nearest", niente antialias e scala intera quando lo spazio basta per 2x o più.
+  // true: texture in "nearest" e niente antialias. Quanto si ingrandisce lo decide src/world/Schermo.ts.
   pixelArt: true,
   background: "#2b2133",
   // Lo stesso font serve il DOM (styles.css) e i Text di Pixi: va dichiarato in @font-face o caricato da index.html.

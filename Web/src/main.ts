@@ -1,4 +1,3 @@
-import { GAME, GRANA } from "./config.ts";
 import { LIVELLI } from "./config/livelli.ts";
 import { validaConfigurazione } from "./config/validaConfigurazione.ts";
 import { ASSETS_ROOT } from "./assets/paths.ts";
@@ -8,6 +7,7 @@ import { leggiPreferenze } from "./preferenze.ts";
 import { wireAudioUnlockOnce } from "./services/AudioUnlocker.ts";
 import { SoundManagerInstance } from "./services/SoundInstance.ts";
 import { TESTI } from "./testi.ts";
+import { seguiScala } from "./ui/scala.ts";
 
 // Niente zoom col pinch in Safari (iOS e trackpad del Mac), che ignora user-scalable=no del viewport: touch-action:
 // manipulation, in styles.css, toglie solo il doppio tocco.
@@ -38,17 +38,7 @@ if (errori.length > 0) {
   for (const nome of ["menu-sfondo", "interfaccia/cornice", "interfaccia/cornice-scelta"]) {
     radice.setProperty(`--img-${nome.replace("interfaccia/", "")}`, `url("${ASSETS_ROOT}images/${nome}.png")`);
   }
-  // Il fondo di menu e pagine (960×540) si ingrandisce del fattore più piccolo che copre la finestra e resta intero in
-  // pixel del dispositivo.
-  const scalaSfondo = () => {
-    const pixel = devicePixelRatio || 1;
-    const passi = Math.ceil(Math.max((innerWidth * pixel) / GAME.width, (innerHeight * pixel) / GAME.height) / GRANA);
-    radice.setProperty("--scala-sfondo", String(passi / pixel));
-  };
-  scalaSfondo();
-  addEventListener("resize", scalaSfondo);
-  // Su mobile la barra degli indirizzi che compare e scompare non sempre emette resize sulla finestra.
-  visualViewport?.addEventListener("resize", scalaSfondo);
+  seguiScala();
   const font = new FontFace("Pixelify Sans", `url("${ASSETS_ROOT}fonts/pixelify-sans-latin.woff2")`, { weight: "400 700" });
   document.fonts.add(font);
 

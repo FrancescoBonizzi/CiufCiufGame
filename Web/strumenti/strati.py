@@ -9,7 +9,7 @@ from __future__ import annotations
 import numpy as np
 from PIL import Image
 
-from griglia import prevalente, raggruppa
+from griglia import prevalente
 
 MAGENTA, VERDE = "magenta", "verde"
 ALTEZZA = 1024
@@ -92,13 +92,12 @@ def cuci(pezzi: list[Image.Image], giunte: list[Image.Image], fondo: str) -> Ima
     return Image.fromarray(out)
 
 
-def riduci(striscia: Image.Image, larghezza: int, colori: int, distanza: float = 0) -> Image.Image:
+def riduci(striscia: Image.Image, larghezza: int, colori: int) -> Image.Image:
     """Alla larghezza del gioco, tagliata sul contenuto."""
     pieni = np.array(striscia)[..., 3] >= 128
     alto = int(np.where(pieni.mean(1) > 0.004)[0][0])
     im = striscia.crop((0, alto, striscia.width, striscia.height))
-    out = prevalente(im, larghezza, round(im.height * larghezza / im.width), colori)
-    return raggruppa(out, distanza) if distanza else out
+    return prevalente(im, larghezza, round(im.height * larghezza / im.width), colori)
 
 
 def in_fila(pezzi: list[Image.Image], vuoto: int) -> Image.Image:

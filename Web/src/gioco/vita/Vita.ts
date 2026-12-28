@@ -1,5 +1,5 @@
 import { type Container, Sprite, type Texture } from "pixi.js";
-import { alPixel } from "../../config.ts";
+import { alPixel, GAME } from "../../config.ts";
 import type Strato from "../Strato.ts";
 
 // Ciò che si muove nello sfondo da solo. Regole comuni: tutto dipende da dt e mai da timer, così la pausa ferma
@@ -90,8 +90,8 @@ export class Stormo implements Vita {
       u.sprite.scale.x = 1;
       // Avanti e in alto, sempre più in fretta: supera il treno dall'alto senza passargli davanti.
       u.sprite.position.set(alPixel(t * 70 + t * t * 45), alPixel(-t * 75 - t * t * 40));
-      // Tornato a destra dello schermo, il suo posto è di nuovo pieno.
-      if (t > 3 && u.posto.x > treno.x + 150) u.volo = null;
+      // Il suo posto ha fatto il giro ed è oltre il bordo destro: lì si riposa senza che lo si veda comparire.
+      if (u.posto.x > GAME.width + 20) u.volo = null;
     }
   }
 }

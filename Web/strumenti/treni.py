@@ -12,8 +12,8 @@ from PIL import Image, ImageDraw
 
 from griglia import CONTORNO, Rgb, contorno, luminanza, nativa, prevalente, raggruppa, ritaglia
 
-# WARNING: tela e numero di fotogrammi sono copiati in FOTOGRAMMA_LOCOMOTIVA di src/grafica/locomotive.ts, i diametri
-# delle ruote in DIAMETRO_RUOTE: di là si ricava la velocità di rotolamento, e se non tornano le ruote slittano.
+# WARNING: tela e numero di fotogrammi sono copiati in FOTOGRAMMA_LOCOMOTIVA di src/grafica/immagini.ts, i diametri
+# delle ruote in DIAMETRO_RUOTE di locomotive.ts: di là si ricava la velocità di rotolamento, e se non tornano le ruote slittano.
 TELA = (136, 92)
 FOTOGRAMMI = 16
 

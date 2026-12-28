@@ -78,7 +78,8 @@ personaggi o luoghi, niente facce sulle locomotive.
 
 ## Interfaccia
 
-- Un'unità di `--pixel` (`styles.css`) sono due pixel dei PNG: `--scala` per la densità dello schermo dev'essere pari.
+- Un'unità di `--pixel` (`styles.css`) sono due pixel dei PNG: `--scala` per la densità dello schermo dev'essere
+  pari. La calcola `src/ui/scala.ts`.
 - Bottoni, icone e cornici sono disegnati a codice alla misura esatta: ridotti da una grezza diventano macchie.
 - Le miniature degli scenari sono ritagli veri degli strati, alla loro grana.
 - I campioni di colore si disegnano nel browser coi toni della stessa rampa della locomotiva.
