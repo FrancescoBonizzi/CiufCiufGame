@@ -7,7 +7,7 @@ from __future__ import annotations
 import numpy as np
 from PIL import Image, ImageDraw
 
-from griglia import Rgb, adegua, nativa, prevalente, raggruppa, ritaglia, velo
+from griglia import Rgb, adegua, nativa, prevalente, raffina, raggruppa, ritaglia, velo
 from strati import MAGENTA, VERDE, base, cuci, in_fila, riduci
 
 SCHERMO = (960, 540)
@@ -270,7 +270,7 @@ def fascio() -> Image.Image:
 
 
 def nave(grezza) -> Image.Image:
-    return velo(raggruppa(nativa(grezza("nave-1")), 14), (90, 120, 160), 0.35)
+    return velo(raggruppa(raffina(nativa(grezza("nave-1"))), 14), SERA, 0.18)
 
 
 def barche(grezza) -> dict[str, Image.Image]:

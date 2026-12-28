@@ -10,7 +10,7 @@ import type { CreaVita, Treno, Vita } from "./vita/Vita.ts";
 
 const VITA: Record<IdLivello, CreaVita> = { facile: creaCampagna, medio: creaCittadina, difficile: creaPorto };
 
-// Il cielo e ciò che ci sta dentro (mongolfiera, stelle, nave) sullo stage, fermi; gli strati nel mondo, con lo
+// Il cielo e ciò che ci sta dentro (mongolfiera, stelle) sullo stage, fermi; gli strati nel mondo, con lo
 // scossone. Quelli davanti al treno in un contenitore a parte, che Game mette sopra a tutto.
 class Scenario {
   private readonly _strati: Strato[] = [];

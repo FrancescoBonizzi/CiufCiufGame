@@ -37,6 +37,8 @@ export const SCENARI: Record<IdLivello, ConfigStrato[]> = {
   difficile: [
     { nome: "costa", parallasse: 0.06, cima: 0, periodo: 1560 },
     { nome: "porto", parallasse: 0.25, cima: -302 },
+    // Più lenta del molo che ha dietro: rispetto all'acqua va avanti, nel verso del treno.
+    { nome: "nave", parallasse: 0.18, cima: 0, periodo: 2600 },
     { nome: "acqua", parallasse: 0.42, cima: 0, periodo: 1700 },
     { nome: "banchina", parallasse: 0.75, cima: -69 },
     { nome: "binario", parallasse: 1, cima: 0 },

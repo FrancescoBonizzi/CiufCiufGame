@@ -117,10 +117,6 @@ const muoviGru = (tempo: number): { x: number; y: number } => {
 
 export const creaPorto: CreaVita = ({ cielo, strato }) => {
   const animaStelle = stelle(cielo);
-  const nave = new Sprite(texturesVita("nave")[0]);
-  nave.anchor.set(0, 1);
-  nave.y = ORIZZONTE + 4;
-  cielo.addChild(nave);
 
   const costa = strato("costa");
   const basso = (ORIZZONTE + 5 - ROTAIA) * GRANA;
@@ -163,6 +159,20 @@ export const creaPorto: CreaVita = ({ cielo, strato }) => {
     return r;
   });
 
+  const rotta = new Container();
+  const nave = new Sprite(texturesVita("nave")[0]);
+  nave.anchor.set(0.5, 1);
+  // Il disegno ha la prua a sinistra, la nave va verso destra.
+  nave.scale.x = -1;
+  for (const x of [-44, -30]) {
+    const luce = riflesso(4, 6, 0xffd98a);
+    luce.nodo.position.set(x, 1);
+    rotta.addChild(luce.nodo);
+    riflessi.push(luce);
+  }
+  rotta.addChild(nave);
+  strato("nave").aggiungi(rotta, 820, -92, { margine: 270 });
+
   const acqua = strato("acqua");
   const barche = ([["barca", 210, -76], ["veliero", 760, -74], ["barca", 1290, -70]] as const).map(([nome, x, y], i) => {
     const posto = new Container();
@@ -196,7 +206,7 @@ export const creaPorto: CreaVita = ({ cielo, strato }) => {
     update(dt, treno) {
       tempo += dt;
       animaStelle(dt, tempo);
-      nave.x = alPixel(GAME.width + 10 - ((tempo * 3.5 + 120) % (GAME.width + 90)));
+      nave.y = alPixel(Math.sin(tempo * 0.8) * 0.7);
 
       // Il giro si legge da lunghezza e verso: sette disegni da faccia a di lato, specchiati per l'altra metà.
       const giro = Math.cos(tempo * 0.9);
