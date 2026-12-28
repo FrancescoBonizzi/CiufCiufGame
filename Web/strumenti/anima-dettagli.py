@@ -61,7 +61,10 @@ def anima(nome: str) -> None:
     if risultato.get("base64_images"):
         foglio = base64.b64decode(risultato["base64_images"][0])
     elif risultato.get("output_urls"):
-        with urllib.request.urlopen(urllib.request.Request(risultato["output_urls"][0], headers=AGENTE), timeout=300) as r:
+        indirizzo = risultato["output_urls"][0]
+        if not indirizzo.startswith("https://"):  # urllib aprirebbe anche file://
+            sys.exit(f"{nome}: indirizzo inatteso {indirizzo}")
+        with urllib.request.urlopen(urllib.request.Request(indirizzo, headers=AGENTE), timeout=300) as r:
             foglio = r.read()
     else:
         sys.exit(f"{nome}: nessuna immagine, stato {lavoro.get('status')}")

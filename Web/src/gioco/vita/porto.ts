@@ -26,7 +26,7 @@ const quadrato = (lato: number, colore: number): Sprite => {
 
 const stelle = (cielo: Container) => {
   const fisse = Array.from({ length: 42 }, () => {
-    const s = quadrato(Math.random() < 0.2 ? PIXEL * 2 : PIXEL, Math.random() < 0.3 ? 0xffe9c0 : 0xffffff);
+    const s = quadrato(Math.random() < 0.4 ? PIXEL * 2 : PIXEL, Math.random() < 0.3 ? 0xffe9c0 : 0xffffff);
     // Più fitte in alto, dove il cielo è già scuro.
     const y = Math.random() ** 1.6 * 92;
     s.position.set(alPixel(Math.random() * GAME.width), alPixel(y));
@@ -34,15 +34,18 @@ const stelle = (cielo: Container) => {
     return { s, forza: 0.9 - (y / 92) * 0.6, fase: Math.random() * 7, ritmo: Numbers.randomBetween(0.8, 2.2) };
   });
   const cadente = new Container();
-  for (let i = 0; i < 9; i++) {
-    const p = quadrato(i < 2 ? PIXEL * 2 : PIXEL, 0xffffff);
-    p.position.set(i * PIXEL * 3, -i * PIXEL * 1.5);
-    p.alpha = 1 - i / 9;
+  const SCIA = 24;
+  for (let i = SCIA - 1; i >= 0; i--) {
+    // La testa si vede anche contro un cielo ancora chiaro, la scia si assottiglia.
+    const p = quadrato(PIXEL * (i < 3 ? 3 : i < 12 ? 2 : 1), i < 3 ? 0xffffff : 0xfff3cf);
+    p.position.set(i * PIXEL * 2, -i * PIXEL);
+    p.alpha = 1 - i / SCIA;
     cadente.addChild(p);
   }
   cadente.visible = false;
   cielo.addChild(cadente);
   let attesa = Numbers.randomBetween(4, 8);
+  const DURATA = 1.1;
   let volo = 0;
   let da = { x: 0, y: 0 };
   return (dt: number, tempo: number) => {
@@ -53,8 +56,8 @@ const stelle = (cielo: Container) => {
     if (cadente.visible) {
       volo += dt;
       cadente.position.set(alPixel(da.x - volo * 190), alPixel(da.y + volo * 95));
-      cadente.alpha = Math.min(1, (0.75 - volo) * 4);
-      if (volo > 0.75) cadente.visible = false;
+      cadente.alpha = Math.min(1, (DURATA - volo) * 4);
+      if (volo > DURATA) cadente.visible = false;
       return;
     }
     attesa -= dt;
