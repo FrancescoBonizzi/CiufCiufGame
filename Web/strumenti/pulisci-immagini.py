@@ -8,15 +8,18 @@ Serve `pip install pillow numpy`. Un pixel del PNG è mezzo px di gioco (GRANA i
 """
 from __future__ import annotations
 
+import colorsys
 import json
 import sys
 from pathlib import Path
 
+import numpy as np
 from PIL import Image
 
+import interfaccia
 import scenari
 import treni
-from griglia import adegua, contorno, nativa, prevalente, raggruppa, ritaglia, tinta
+from griglia import CONTORNO, adegua, contorno, luminanza, nativa, prevalente, raffina, raggruppa, ritaglia, tinta
 
 QUI = Path(__file__).parent
 GREZZE = QUI / ".grezze"
@@ -129,8 +132,6 @@ def stazione(livello: str) -> None:
 
 # --- Scenari ------------------------------------------------------------------------------------------------------
 
-
-
 def scenario(livello: str) -> None:
     fatti = scenari.strati(livello, grezza)
     vive = scenari.figure_vive(livello, fatti, grezza)
@@ -144,6 +145,105 @@ def scenario(livello: str) -> None:
         (QUI.parent / "src" / "grafica" / "finestre.json").write_text(json.dumps(riquadri) + "\n")
 
 
+# --- Interfaccia --------------------------------------------------------------------------------------------------
+
+def titolo() -> None:
+    """La scritta esce larga la metà e coi due nomi attaccati: si raffina e si scosta il secondo."""
+    im = raffina(raggruppa(nativa(grezza("titolo-fine-1")), 18))
+    a = np.array(im)
+    scuro = np.array([[luminanza(c) < 70 for c in riga] for riga in a[..., :3]])
+    lettere = (a[..., 3] > 0) & ~scuro
+    spazio, meta = 12, a.shape[1] // 2
+    seconda = np.zeros_like(lettere)
+    da_vedere = lettere.copy()
+    while da_vedere.any():
+        pila, forma = [tuple(np.argwhere(da_vedere)[0])], []
+        da_vedere[pila[0]] = False
+        while pila:
+            y, x = pila.pop()
+            forma.append((y, x))
+            for v in ((y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1)):
+                if 0 <= v[0] < a.shape[0] and 0 <= v[1] < a.shape[1] and da_vedere[v]:
+                    da_vedere[v] = False
+                    pila.append(v)
+        if np.mean([x for _, x in forma]) > meta:
+            seconda[tuple(np.array(forma).T)] = True
+    out = np.zeros((a.shape[0] + 4, a.shape[1] + spazio, 4), np.uint8)
+    out[:a.shape[0], :a.shape[1]][lettere & ~seconda] = a[lettere & ~seconda]
+    out[:a.shape[0], spazio:][seconda] = a[seconda]
+    # Il contorno si rifà attorno alle lettere scostate, più spesso sotto: dà corpo alla scritta.
+    pieni = out[..., 3] > 0
+    attorno = np.zeros_like(pieni)
+    for dy in range(-2, 5):
+        for dx in range(-2, 3):
+            if abs(dx) + max(0, abs(dy) - (2 if dy > 0 else 0)) <= 3:
+                attorno |= np.roll(pieni, (dy, dx), (0, 1))
+    out[attorno & ~pieni] = (*CONTORNO, 255)
+    salva(Image.fromarray(out), "titolo.png")
+
+
+# Fine partita: chi è uscito grosso il doppio si raffina. Il numero è il passo massimo della griglia nella grezza.
+CADUTE_LATO = 72
+FILANTI = ("rossa", "gialla", "azzurra")
+ROTTAMI = {n: 23 for n in ("ruota", "bullone", "fumaiolo", "campanella", "portellone", "manometro", "pistone", "biella")} | {
+    n: 60 for n in ("ruota-motrice", "respingente", "gancio", "fischio")}
+
+
+def caduta(nome: str, passo: int, doppia: bool) -> None:
+    im = raggruppa(nativa(grezza(nome), passo), 14)
+    if doppia:
+        im = raffina(im)
+    if max(im.size) > CADUTE_LATO:  # il pistone: si accorcia lo stelo, che è tutto uguale
+        im = adegua(im, min(im.width, CADUTE_LATO), min(im.height, CADUTE_LATO))
+    out = Image.new("RGBA", (CADUTE_LATO, CADUTE_LATO))
+    out.alpha_composite(im, ((CADUTE_LATO - im.width) // 2, (CADUTE_LATO - im.height) // 2))
+    salva(out, f"esito/{nome}.png")
+
+
+def menu_sfondo() -> None:
+    im = prevalente(grezza("menu-sfondo-2"), 960, 640, 64)
+    salva(im.crop((0, 56, 960, 596)), "menu-sfondo.png")
+
+
+def _disegno(percorso: str) -> Image.Image:
+    return Image.open(IMMAGINI / f"{percorso}.png").convert("RGBA")
+
+
+def miniatura(livello: str) -> None:
+    """Un ritaglio vero dello scenario, alla sua grana: il gioco intero, ridotto a una figurina, non si leggerebbe."""
+    tela = _disegno(f"scenari/{livello}/cielo")
+    if livello == "facile":
+        colle = _disegno("scenari/facile/fattoria")
+        tela.alpha_composite(_disegno("scenari/facile/colline").crop((0, 0, 960, 270)), (0, 190))
+        tela.alpha_composite(colle.crop((0, 0, 960, 270)), (0, 176))
+        tela.alpha_composite(_disegno("vita/mulino").crop((0, 0, 112, 112)), (626, 174))
+        x, y = 612, 180
+    elif livello == "medio":
+        tela.alpha_composite(_disegno("scenari/medio/case").crop((0, 0, 960, 338)), (0, 92))
+        x, y = 534, 184
+    else:
+        tela.alpha_composite(_disegno("vita/costa"), (60, 200))
+        tela.alpha_composite(_disegno("vita/isola"), (620, 252))
+        x, y = 600, 250
+    salva(tela.crop((x, y, x + 136, y + 76)), f"scenari/{livello}/miniatura.png")
+
+
+def favicon() -> None:
+    """La locomotiva a vapore rossa: la scheda del browser la riconosce, e index.html la mostra mentre carica."""
+    loco = np.array(_disegno("locomotive/vapore").crop((0, 0, *treni.TELA)))
+    # Come rampaDa in src/grafica/palette.ts: tinta del rosso, luminosità della rampa.
+    h, _, s = colorsys.rgb_to_hls(0xE8 / 255, 0x3B / 255, 0x3B / 255)
+    for magenta in treni.RAMPA:
+        l = colorsys.rgb_to_hls(*(v / 255 for v in magenta))[1]
+        rosso = [round(c * 255) for c in colorsys.hls_to_rgb(h, l, s)]
+        loco[(loco[..., 3] > 0) & (loco[..., :3] == magenta).all(-1), :3] = rosso
+    lato = treni.TELA[0]
+    out = Image.new("RGBA", (lato, lato))
+    out.alpha_composite(Image.fromarray(loco), (0, (lato - treni.TELA[1]) // 2))
+    out.save(QUI.parent / "public" / "favicon.png", optimize=True)
+    print(f"favicon.png: {lato}×{lato}")
+
+
 PULITORI = {
     **{f"scenario-{l}": (lambda l=l: scenario(l)) for l in LIVELLI},
     **{t: (lambda t=t: salva(treni.foglio(t, grezza), f"locomotive/{t}.png")) for t in treni.TRENI},
@@ -152,6 +252,15 @@ PULITORI = {
     **{e: (lambda e=e: effetto(e)) for e in EFFETTI},
     **{f"pezzo-{p}": (lambda p=p: pezzo(p)) for p in PEZZI},
     **{f"stazione-{l}": (lambda l=l: stazione(l)) for l in LIVELLI},
+    **{f"tasto-{t}": (lambda t=t: salva(interfaccia.tasto(t), f"tasti/{t}.png")) for t in interfaccia.TASTI},
+    "icona-ruota": lambda: salva(interfaccia.ruota(), "icone/ruota.png"),
+    **{c: (lambda c=c: salva(interfaccia.cornice(c), f"interfaccia/{c}.png")) for c in interfaccia.CORNICI},
+    "titolo": titolo, "menu-sfondo": menu_sfondo,
+    **{f"festa-filante-{c}": (lambda c=c: caduta(f"festa-filante-{c}", 60, True)) for c in FILANTI},
+    **{f"rottame-{n}": (lambda n=n, p=p: caduta(f"rottame-{n}", p, n == "gancio")) for n, p in ROTTAMI.items()},
+    # Dopo gli scenari, dai cui disegni si ritagliano.
+    **{f"miniatura-{l}": (lambda l=l: miniatura(l)) for l in LIVELLI},
+    "favicon": favicon,
 }
 
 

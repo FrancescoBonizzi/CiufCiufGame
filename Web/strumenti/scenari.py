@@ -144,6 +144,8 @@ def mulino(fattoria: Image.Image, animazione: Image.Image, dove: tuple[int, int]
     x, y = dove
     da = max(0, -y)
     a[y + da:y + MULINO_TELA, x:x + MULINO_TELA][pale[da:]] = 0
+    # La punta di una pala sporge dal cerchio e resterebbe appesa in cielo: lassù non c'è altro.
+    a[:y + 30, x:x + MULINO_TELA] = 0
     return Image.fromarray(a), _foglio(out, stringi=False)
 
 

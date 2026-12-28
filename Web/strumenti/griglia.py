@@ -145,6 +145,27 @@ def adegua(im: Image.Image, larghezza: int, altezza: int, allarga: bool = True) 
     return out
 
 
+def raffina(im: Image.Image, simili: int = 40) -> Image.Image:
+    """Il doppio dei pixel, coi gradini ridisegnati a metà (Scale2x), per i disegni usciti grossi il doppio del gioco.
+    Regge solo su tinte piatte: su un disegno già fitto arrotonda i dettagli."""
+    a = np.array(im.convert("RGBA"))
+    pieni = a[..., 3] >= 128
+    a[~pieni] = 0
+    a[pieni, 3] = 255
+    p = np.pad(a, ((1, 1), (1, 1), (0, 0)), mode="edge").astype(int)
+    su, dx, sx, giu = p[:-2, 1:-1], p[1:-1, 2:], p[1:-1, :-2], p[2:, 1:-1]
+    uguali = lambda u, v: np.abs(u - v).sum(-1) < simili
+    out = np.repeat(np.repeat(a, 2, 0), 2, 1)
+    for (y, x), m, colore in (
+        ((0, 0), uguali(sx, su) & ~uguali(sx, giu) & ~uguali(su, dx), su),
+        ((0, 1), uguali(su, dx) & ~uguali(su, sx) & ~uguali(dx, giu), dx),
+        ((1, 0), uguali(giu, sx) & ~uguali(giu, dx) & ~uguali(sx, su), sx),
+        ((1, 1), uguali(dx, giu) & ~uguali(dx, su) & ~uguali(giu, sx), giu),
+    ):
+        out[y::2, x::2][m] = colore[m]
+    return Image.fromarray(out)
+
+
 def prevalente(im: Image.Image, larghezza: int, altezza: int, colori: int = 48) -> Image.Image:
     """Riduzione per ciò che non ha una griglia da ritrovare (fondi a tutta tela, ruote girate): ogni pixel prende il
     colore prevalente del suo blocco, da una palette ridotta prima. Una media fra pixel sfocherebbe i bordi."""

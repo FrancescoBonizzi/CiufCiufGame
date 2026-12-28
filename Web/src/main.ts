@@ -1,3 +1,4 @@
+import { GAME, GRANA } from "./config.ts";
 import { LIVELLI } from "./config/livelli.ts";
 import { validaConfigurazione } from "./config/validaConfigurazione.ts";
 import { ASSETS_ROOT } from "./assets/paths.ts";
@@ -37,9 +38,13 @@ if (errori.length > 0) {
   for (const nome of ["menu-sfondo", "interfaccia/cornice", "interfaccia/cornice-scelta"]) {
     radice.setProperty(`--img-${nome.replace("interfaccia/", "")}`, `url("${ASSETS_ROOT}images/${nome}.png")`);
   }
-  // Il fondo di menu e pagine (480×270) si ingrandisce del fattore intero più piccolo che copre la finestra.
-  const scalaSfondo = () =>
-    radice.setProperty("--scala-sfondo", String(Math.ceil(Math.max(innerWidth / 480, innerHeight / 270))));
+  // Il fondo di menu e pagine (960×540) si ingrandisce del fattore più piccolo che copre la finestra e resta intero in
+  // pixel del dispositivo.
+  const scalaSfondo = () => {
+    const pixel = devicePixelRatio || 1;
+    const passi = Math.ceil(Math.max((innerWidth * pixel) / GAME.width, (innerHeight * pixel) / GAME.height) / GRANA);
+    radice.setProperty("--scala-sfondo", String(passi / pixel));
+  };
   scalaSfondo();
   addEventListener("resize", scalaSfondo);
   // Su mobile la barra degli indirizzi che compare e scompare non sempre emette resize sulla finestra.
