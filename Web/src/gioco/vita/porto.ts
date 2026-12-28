@@ -15,6 +15,8 @@ const FARI_DEL_MOLO = [235, 602, 981, 1366] as const;
 const GRU = { x: 876, y: 151, prende: { x: 1034, y: 94 }, posa: { x: 1112, y: 150 }, braccio: 72 } as const;
 
 const FASI_FASCIO = 7;
+/** Il centro del vetro del faro, in pixel disegnati dall'angolo in alto a sinistra di vita/isola.png. */
+const LANTERNA = { x: 55, y: 18 } as const;
 
 const quadrato = (lato: number, colore: number): Sprite => {
   const s = new Sprite(Texture.WHITE);
@@ -131,11 +133,10 @@ export const creaPorto: CreaVita = ({ cielo, strato }) => {
   fascio.anchor.set(0, 0.5);
   fascio.blendMode = "add";
   costa.aggiungi(figura("costa"), 60, basso, { margine: 520 });
-  // Il faro è la prima cosa del suo isolotto: la lanterna sta a LANTERNA pixel dal suo angolo.
-  const LANTERNA = { x: 38, y: 0 };
   costa.aggiungi(isola, 700, basso, { margine: 400 });
-  LANTERNA.y = -isola.height * GRANA + 13;
-  costa.aggiungi(fascio, 700 + LANTERNA.x, basso + LANTERNA.y, { margine: 362 });
+  // Il fascio si specchia attorno al centro del vetro: da un altro punto, a ogni mezzo giro la luce uscirebbe da
+  // fuori la torre. Il margine è quello dell'isolotto visto da lì, così ricompaiono insieme.
+  costa.aggiungi(fascio, 700 + LANTERNA.x, basso - isola.height * GRANA + LANTERNA.y, { margine: 400 - LANTERNA.x });
 
   const porto = strato("porto");
   const gru = new Container();
