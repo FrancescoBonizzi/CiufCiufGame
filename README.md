@@ -6,7 +6,7 @@
 
 Gratis, nel browser, su smartphone, tablet e PC. Nessuna installazione, nessuna pubblicità, nessun tracciamento.
 
-![Una locomotiva a vapore rossa salta una staccionata nella campagna](docs/screenshot/partita-campagna.png)
+![Una locomotiva a vapore rossa salta una balla di fieno nella campagna, davanti al mulino](docs/screenshot/partita-campagna.png)
 
 Gioco web 2D per tutti, pensato perché il livello facile sia giocabile anche da una bambina di quattro anni:
 un solo comando, partite brevi con un traguardo, nessun punteggio. La storia completa è sulla
@@ -34,9 +34,11 @@ un solo comando, partite brevi con un traguardo, nessun punteggio. La storia com
 ## Dietro le quinte
 
 - **Menu in HTML, corsa in PixiJS**: menu e fine partita sono pagine HTML, Pixi disegna solo la corsa.
-- **Pixel art a 480×270**, ingrandita di un fattore intero dove lo schermo arriva almeno al doppio. Sprite e sfondi sono generati con AI e ripuliti a
-  codice ([`docs/prompt-pixel-art.md`](docs/prompt-pixel-art.md)); ruote, bielle e scintille del pantografo
-  sono disegnate a codice. Il colore della locomotiva si cambia sostituendo la palette della carrozzeria.
+- **Pixel art a 960×540**, che riempie la finestra. Sprite e sfondi sono generati con AI e riportati alla griglia a
+  codice ([`docs/prompt-pixel-art.md`](docs/prompt-pixel-art.md)); ruote, bielle, scintille e interfaccia sono disegnate a
+  codice. Il colore della locomotiva si cambia sostituendo la palette della carrozzeria.
+- **Sfondi vivi**: il mulino gira, le mucche guardano passare il treno, le finestre si accendono una alla volta, i piccioni
+  si alzano in volo, il faro spazza il porto. Ogni scenario ha la sua ora: mattina, tramonto, sera.
 - **Suoni veri**: registrazioni di treni (sbuffi, motori, fischi) e una musica per scenario, con la marcia
   che accelera e rallenta insieme al treno.
 - **Ogni ostacolo è superabile per costruzione**: `validaConfigurazione` verifica a ogni avvio in sviluppo, e
@@ -67,10 +69,10 @@ Il bilanciamento dei tre livelli sta in [`Web/src/config/livelli.ts`](Web/src/co
 ## Crediti
 
 - Codice: Francesco Bonizzi
-- Pixel art: generata con AI e ripulita a codice
+- Pixel art: generata con AI (OpenAI; animali e mulino animati con Retro Diffusion) e ripulita a codice
 - Musiche: Kevin MacLeod (CC BY 4.0)
 - Effetti sonori: registrazioni CC0 da Freesound
 
 ## Licenza
 
-Codice e pixel art sono rilasciati sotto [licenza MIT](LICENSE). Musiche, effetti sonori e il font Pixelify Sans restano sotto le loro licenze, elencate in [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
+Codice e pixel art sono rilasciati sotto [licenza MIT](LICENSE), tranne gli animali e il mulino animati con Retro Diffusion, che non si possono usare per addestrare modelli di AI. Musiche, effetti sonori e il font Pixelify Sans restano sotto le loro licenze. L'elenco è in [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).

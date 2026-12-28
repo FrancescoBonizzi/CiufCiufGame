@@ -40,6 +40,8 @@ def nella_rampa(c: Rgb) -> Rgb:
     r, g, b = c
     if r > 70 and b > 70 and g < min(r, b) - 40 and abs(r - b) < 90:
         return min(RAMPA, key=lambda m: abs(luminanza(m) - luminanza(c)))
+    if r > g + 50 and b > g + 50:  # troppo scuro per la rampa: resterebbe viola anche sul treno giallo
+        return CONTORNO
     return c
 
 

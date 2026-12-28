@@ -31,10 +31,22 @@ def grezza(nome: str) -> Image.Image:
     return Image.open(GREZZE / "fine" / f"{nome}.png").convert("RGBA")
 
 
-def salva(im: Image.Image, percorso: str) -> None:
-    file = IMMAGINI / percorso
+def scrivi(im: Image.Image, file: Path) -> None:
+    """PNG con tavolozza: gli stessi pixel in circa un terzo dei byte. Oltre 256 colori resta com'è."""
+    a = np.array(im.convert("RGBA"))
+    a[a[..., 3] == 0] = 0
+    colori, indici = np.unique(a.reshape(-1, 4), axis=0, return_inverse=True)
     file.parent.mkdir(parents=True, exist_ok=True)
-    im.save(file, optimize=True)
+    if len(colori) > 256:
+        im.save(file, optimize=True)
+        return
+    con_tavolozza = Image.fromarray(indici.reshape(a.shape[:2]).astype(np.uint8), "P")
+    con_tavolozza.putpalette(colori[:, :3].astype(np.uint8).tobytes())
+    con_tavolozza.save(file, optimize=True, transparency=bytes(colori[:, 3].astype(np.uint8)))
+
+
+def salva(im: Image.Image, percorso: str) -> None:
+    scrivi(im, IMMAGINI / percorso)
     print(f"{percorso}: {im.width}×{im.height}")
 
 
@@ -240,7 +252,7 @@ def favicon() -> None:
     lato = treni.TELA[0]
     out = Image.new("RGBA", (lato, lato))
     out.alpha_composite(Image.fromarray(loco), (0, (lato - treni.TELA[1]) // 2))
-    out.save(QUI.parent / "public" / "favicon.png", optimize=True)
+    scrivi(out, QUI.parent / "public" / "favicon.png")
     print(f"favicon.png: {lato}×{lato}")
 
 

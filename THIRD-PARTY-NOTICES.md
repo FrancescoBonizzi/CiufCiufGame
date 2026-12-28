@@ -3,11 +3,18 @@
 Ciò che il gioco pubblicato contiene e non è prodotto in questo repository. La pixel art
 (`Web/public/assets/images`, bottoni e icone compresi) è generata con l'API di OpenAI
 (`gpt-image-2.6-sunburst`) e ripulita qui da `Web/strumenti/pulisci-immagini.py`, che disegna anche
-ruote, bielle, cornici e le icone dell'audio: la pubblichiamo sotto la licenza del repository. I
+ruote, bielle, bottoni, icone e cornici: la pubblichiamo sotto la licenza del repository. I
 [termini d'uso di OpenAI](https://openai.com/policies/terms-of-use/) (versione europea del 16 gennaio 2026)
 cedono l'output a chi lo genera («you own the Output») e vietano di presentarlo come opera umana: per
 questo il README e la pagina del progetto dicono che la pixel art è generata con AI. Se e quanto
 un'immagine generata sia tutelata dal diritto d'autore dipende dalla legge del paese, non dai termini.
+
+**Fanno eccezione**, e non sono sotto la licenza MIT, le figure animate con
+[Retro Diffusion](https://www.retrodiffusion.ai/): in `Web/public/assets/images/vita/` i file `mulino.png`, `mucca.png`,
+`farfalle.png`, `gatto.png`, `piccione.png`, `piccione-volo.png`, `gabbiano.png` e `gabbiano-volo.png`, più
+`scenari/facile/miniatura.png`, che contiene le pale del mulino. I suoi termini (22 dicembre 2026) cedono gli output a chi li
+genera, senza obbligo di attribuzione, ma vietano di usarli per addestrare modelli di AI: chi riusa questi file deve
+rispettare lo stesso divieto, che la MIT non può contenere.
 
 | Componente | Uso | Licenza |
 | --- | --- | --- |

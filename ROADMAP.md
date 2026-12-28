@@ -31,9 +31,9 @@ aperto. Ogni fase si chiude con le sue voci spuntate e una partita giocata davve
 
 - **Base**: lo starter della skill `giochi-pixijs` (PixiJS 8, Vite, TypeScript, Howler, Navigo in modalità hash),
   copiato in `Web/` come negli altri giochi. Menu, vittoria e game over in HTML; Pixi solo in `#/game`.
-- **Risoluzione logica 480×270**, ingrandita di un fattore intero da ×2 in su (sotto, come su un telefono
-  in orizzontale, il fattore resta frazionario) (`nearest`, `image-rendering: pixelated`),
-  letterbox in CSS. Inchioda la misura di tutti gli asset.
+- **Risoluzione logica 480×270, disegnata a 960×540**: bilanciamento e hitbox in px di gioco, due pixel disegnati per
+  ognuno (`GRANA`). Il mondo si disegna in una texture a 960×540 che `src/world/Schermo.ts` ingrandisce fino a riempire
+  la finestra.
 - **Tempo solo da `ticker.deltaMS`**: velocità in px/s, durate in secondi.
 - **Mondo con origine sul binario**, salire è y negativa. Locomotiva ferma a x ≈ 80; scorrono scenario e ostacoli.
 - **Distanze fra ostacoli in secondi di percorrenza**, non in pixel: con la velocità che sale la giocabilità
@@ -224,6 +224,16 @@ registrazione si cambia la sua riga e si rilancia.
 - [x] Pagina del progetto sul sito (`/open-source-projects/ciufciuf`), screenshot nel README
 - [x] Termini d'uso di OpenAI sulle immagini generate: l'output è ceduto a chi lo genera, con il divieto di
       presentarlo come fatto a mano (riassunto in `THIRD-PARTY-NOTICES.md`)
+
+### 9. Grana fine e sfondi vivi
+
+Dove questa fase contraddice la 6, vale questa: come si produce la grafica è in `docs/prompt-pixel-art.md`.
+
+- [x] Schermo a 960×540 pixel disegnati, che riempiono la finestra; velocità, salti e hitbox restano quelli di prima
+- [x] Locomotive ridisegnate da zero in 16 fotogrammi, ostacoli, stazione e interfaccia alla stessa grana
+- [x] Scenari a 5-6 strati di parallasse, ognuno con la sua ora: campagna al mattino, cittadina al tramonto, porto di sera
+- [x] Sfondi vivi (`src/gioco/vita/`): mulino, mucche, farfalle, rondini e mongolfiera; finestre, gatto, piccioni, falene e
+      comignoli; faro, gru, barche, nave, gabbiani e stelle
 
 ## Fuori dallo scopo
 

@@ -149,6 +149,24 @@ def mulino(fattoria: Image.Image, animazione: Image.Image, dove: tuple[int, int]
     return Image.fromarray(a), _foglio(out, stringi=False)
 
 
+def farfalle() -> Image.Image:
+    """La farfalla arancione animata, poi azzurra e bianca: ali fuori, ali dentro, corpo."""
+    quadri = _in_riga(_animazione("farfalla-19565a"), 4, (32, 32))
+    tinte = [((0xC2, 0x5A, 0x10), (0xFF, 0xC8, 0x3A), (0x3A, 0x22, 0x1A)), ((0x10, 0x5A, 0xC2), (0x3A, 0xC8, 0xFF), (0x1A, 0x22, 0x3A)),
+             ((0xE9, 0xE9, 0xE9), (0xFF, 0xFF, 0xFF), (0x3A, 0x22, 0x1A))]
+    fatti = []
+    for nuove in tinte:
+        for q in quadri:
+            a = np.array(q)
+            pieni = a[..., 3] > 0
+            distanze = [np.abs(a[..., :3].astype(int) - v).sum(-1) for v in tinte[0]]
+            quale = np.argmin(distanze, axis=0)
+            for i, colore in enumerate(nuove):
+                a[pieni & (quale == i), :3] = colore
+            fatti.append(Image.fromarray(a))
+    return _foglio(fatti)
+
+
 def rondini() -> Image.Image:
     tinte = {"a": (0x3B, 0x48, 0x6E), "b": (0x2C, 0x35, 0x55)}
     return _foglio([_a_mano(q, tinte) for q in (
@@ -232,7 +250,7 @@ def container_appeso() -> Image.Image:
 def fascio() -> Image.Image:
     """Il fascio del faro da quasi di faccia a tutto di lato, verso destra: l'altra metà del giro è lo specchio.
 
-    A gradini di alfa e non sfumato: una sfumatura continua non è della stessa grana del resto.
+    La luce si spegne con continuità: a gradini, contro il cielo chiaro, si vedevano i bordi verticali.
     """
     lungo, alto, passi = 280, 44, 7
     yy, xx = np.mgrid[-alto:alto, 0:lungo]
@@ -241,11 +259,11 @@ def fascio() -> Image.Image:
         fin_qui = ((f + 0.5) / passi) ** 0.8 * lungo
         apertura = 2 + xx * (0.13 + 0.12 * (1 - f / passi))
         dentro = (xx > 2) & (xx < fin_qui) & (np.abs(yy + 0.5) <= apertura)
-        gradino = np.ceil((1 - xx / fin_qui).clip(0, 1) * 5) / 5
+        resta = (1 - np.hypot(xx, yy) / fin_qui).clip(0, 1) ** 1.6
         cuore = np.abs(yy + 0.5) <= apertura * 0.45
         im = np.zeros((alto * 2, lungo, 4), np.uint8)
         im[..., :3] = (255, 240, 190)
-        im[..., 3] = np.where(dentro, gradino * np.where(cuore, 120, 62), 0)
+        im[..., 3] = np.where(dentro, resta * np.where(cuore, 170, 95), 0)
         im[im[..., 3] == 0] = 0
         quadri.append(Image.fromarray(im))
     return _foglio(quadri, stringi=False)
@@ -285,7 +303,7 @@ def figure_vive(livello: str, fatti: dict[str, Image.Image], grezza) -> dict[str
     if livello == "facile":
         fatti["fattoria"], pale = mulino(fatti["fattoria"], _animazione("mulino-4decd2"), (626, -2))
         mucca = [velo(q, (176, 206, 214), 0.14) for q in _in_riga(_animazione("mucca-1-04eb09"), 4, (96, 64))]
-        return {"mulino": pale, "mucca": _foglio(mucca), "farfalle": _animazione("farfalle-colori"), "rondini": rondini(),
+        return {"mulino": pale, "mucca": _foglio(mucca), "farfalle": farfalle(), "rondini": rondini(),
                 "mongolfiera": velo(raggruppa(nativa(grezza("mongolfiera-1")), 10), (196, 214, 240), 0.25)}
     if livello == "medio":
         gatto = _in_riga(_animazione("gatto-0bb056"), 4, (48, 64))
