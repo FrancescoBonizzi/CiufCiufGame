@@ -20,7 +20,7 @@ export const ALTEZZA_HITBOX: Record<IdLocomotiva, number> = { vapore: 39, diesel
 // Unico punto da cui partita e menu prendono il foglio della locomotiva colorata.
 const colorati = new Map<string, HTMLCanvasElement>();
 
-const colorata = (nome: `locomotive/${IdLocomotiva}`, colore: IdColore) => {
+const colorata = (nome: `locomotive/${IdLocomotiva}` | `locomotive/${IdLocomotiva}-pezzi`, colore: IdColore) => {
   const chiave = `${nome}:${colore}`;
   let canvas = colorati.get(chiave);
   if (!canvas) {
@@ -33,3 +33,7 @@ const colorata = (nome: `locomotive/${IdLocomotiva}`, colore: IdColore) => {
 /** Il foglio dei fotogrammi con la carrozzeria nel colore scelto. Non va modificato. */
 export const foglioLocomotiva = (tipo: IdLocomotiva, colore: IdColore): HTMLCanvasElement =>
   colorata(`locomotive/${tipo}`, colore);
+
+/** I pezzi in cui si rompe, nello stesso colore: SMONTAGGIO dice dove sta ognuno. Non va modificato. */
+export const foglioPezzi = (tipo: IdLocomotiva, colore: IdColore): HTMLCanvasElement =>
+  colorata(`locomotive/${tipo}-pezzi`, colore);

@@ -107,7 +107,7 @@ class Game {
     });
 
     this._pezzi = new Pezzi(particelle);
-    this._esplosione = new Esplosione(particelle);
+    this._esplosione = new Esplosione(particelle, preferenze);
     mondo.addChild(davanti);
     this._audio = new AudioPartita(_sounds, preferenze.locomotiva, preferenze.livello);
 
@@ -247,7 +247,7 @@ class Game {
         this._audio.schianto();
         this._camera.shake(8);
         const { sprite } = this._locomotiva;
-        this._esplosione.scoppia(sprite.texture, sprite.x, sprite.y);
+        this._esplosione.scoppia(sprite.x, sprite.y);
         sprite.visible = false;
         this._fumo.spegni();
         return;

@@ -256,9 +256,20 @@ def favicon() -> None:
     print(f"favicon.png: {lato}×{lato}")
 
 
+def treno(tipo: str) -> None:
+    salva(treni.foglio(tipo, grezza), f"locomotive/{tipo}.png")
+    pezzi, dati = treni.smontato(tipo, grezza)
+    salva(pezzi, f"locomotive/{tipo}-pezzi.png")
+    # Un file solo per i tre treni: chi se ne rigenera uno lascia gli altri.
+    file = QUI.parent / "src" / "grafica" / "smontaggio.json"
+    tutti = json.loads(file.read_text()) if file.exists() else {}
+    tutti[tipo] = dati
+    file.write_text(json.dumps({t: tutti[t] for t in treni.TRENI if t in tutti}) + "\n")
+
+
 PULITORI = {
     **{f"scenario-{l}": (lambda l=l: scenario(l)) for l in LIVELLI},
-    **{t: (lambda t=t: salva(treni.foglio(t, grezza), f"locomotive/{t}.png")) for t in treni.TRENI},
+    **{t: (lambda t=t: treno(t)) for t in treni.TRENI},
     **{t: (lambda t=t: ostacolo(t)) for t in OSTACOLI},
     "barili": barili, "container": container,
     **{e: (lambda e=e: effetto(e)) for e in EFFETTI},

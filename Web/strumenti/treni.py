@@ -8,9 +8,10 @@ from __future__ import annotations
 import colorsys
 import math
 
+import numpy as np
 from PIL import Image, ImageDraw
 
-from griglia import CONTORNO, Rgb, contorno, luminanza, nativa, prevalente, raggruppa, ritaglia
+from griglia import CONTORNO, Rgb, contorno, luminanza, nativa, prevalente, raffina, raggruppa, ritaglia
 
 # WARNING: tela e numero di fotogrammi sono copiati in FOTOGRAMMA_LOCOMOTIVA di src/grafica/immagini.ts, i diametri
 # delle ruote in DIAMETRO_RUOTE di locomotive.ts: di là si ricava la velocità di rotolamento, e se non tornano le ruote slittano.
@@ -33,6 +34,48 @@ TRENI = {
     "elettrica": {"corpo": "nuovo-elettrica-1", "diametro": 15, "assi": (20, 36, 78, 94),
                   "rialzo": 7},
 }
+# Come si smonta la carrozzeria allo schianto: riquadri sulla tela (x0, y0, x1, y1, estremi esclusi), lungo le giunture
+# del disegno. Un pixel va al primo pezzo che lo contiene.
+SMONTAGGIO: dict[str, dict[str, list[tuple[int, int, int, int]]]] = {
+    "vapore": {
+        "pianale": [(0, 69, 105, 92)],
+        "tetto": [(0, 0, 54, 29)],
+        "campana": [(62, 19, 79, 36)],
+        "arco": [(54, 0, 85, 37)],
+        "fumaiolo": [(85, 0, 116, 33)],
+        "faro": [(113, 40, 126, 58)],
+        "cacciapietre": [(105, 59, 136, 92)],
+        "cabina": [(0, 29, 44, 92), (44, 29, 48, 37)],
+        "caldaia": [(44, 29, 82, 92)],
+        "muso": [(82, 29, 136, 92)],
+    },
+    "diesel": {
+        "respingente-sinistro": [(0, 70, 8, 80)],
+        "respingente-destro": [(128, 70, 136, 80)],
+        "tromba": [(74, 0, 87, 45)],
+        "cappa": [(50, 0, 73, 45)],
+        "tetto": [(40, 0, 94, 51)],
+        "grata": [(53, 51, 81, 92)],
+        "muso-sinistro": [(0, 0, 28, 92)],
+        "porta-sinistra": [(28, 0, 41, 92)],
+        "porta-destra": [(93, 0, 106, 92)],
+        "muso-destro": [(106, 0, 136, 92)],
+        "fianco-sinistro": [(41, 0, 53, 92)],
+        "fianco-destro": [(81, 0, 93, 92)],
+    },
+    "elettrica": {
+        "pantografo": [(20, 0, 49, 50), (25, 50, 45, 53)],
+        "tetto": [(21, 0, 91, 60)],
+        "muso": [(91, 0, 136, 92)],
+        "coda": [(0, 0, 21, 92)],
+        "carrozza-1": [(21, 0, 46, 92)],
+        "carrozza-2": [(46, 0, 70, 92)],
+        "carrozza-3": [(70, 0, 91, 92)],
+    },
+}
+# Un giro di un pezzo in 16 pose: se ne disegnano 4, le altre sono queste girate di un quarto, che resta in griglia.
+POSE, DISEGNATE = 16, 4
+
 PERNO, BIELLA = 8, 20  # raggio del perno di manovella e lunghezza della biella motrice
 
 
@@ -111,11 +154,7 @@ class Tela:
             self.linea(x0, y0 + scarto, x1, y1 + scarto, c)
 
 
-def _bielle(tela: Tela, assi: list[int], asse: int, cilindro: int, angolo: float) -> None:
-    """Testa a croce, cilindro e bielle: il perno gira, la biella di lunghezza fissa trascina la testa a croce."""
-    dx, dy = math.cos(angolo) * PERNO, math.sin(angolo) * PERNO
-    croce = assi[1] + dx + math.sqrt(BIELLA ** 2 - dy ** 2)
-    tela.asta(croce, asse, cilindro, asse)
+def _cilindro(tela: Tela, cilindro: int, asse: int) -> None:
     for y in range(asse - 7, asse + 7):
         for x in range(cilindro, cilindro + 17):
             riga, bordo_y, bordo_x = y - asse + 7, y in (asse - 7, asse + 6), x in (cilindro, cilindro + 16)
@@ -123,6 +162,14 @@ def _bielle(tela: Tela, assi: list[int], asse: int, cilindro: int, angolo: float
                 continue
             tela.pixel(x, y, CONTORNO if bordo_x or bordo_y else FERRO_LUCE if riga in (2, 3)
                        else FERRO_OMBRA if riga > 9 or x in (cilindro + 3, cilindro + 13) else FERRO)
+
+
+def _bielle(tela: Tela, assi: list[int], asse: int, cilindro: int, angolo: float) -> None:
+    """Testa a croce, cilindro e bielle: il perno gira, la biella di lunghezza fissa trascina la testa a croce."""
+    dx, dy = math.cos(angolo) * PERNO, math.sin(angolo) * PERNO
+    croce = assi[1] + dx + math.sqrt(BIELLA ** 2 - dy ** 2)
+    tela.asta(croce, asse, cilindro, asse)
+    _cilindro(tela, cilindro, asse)
     tela.asta(assi[1] + dx, asse + dy, croce, asse)
     tela.asta(assi[0] + dx, asse + dy, assi[1] + dx, asse + dy)
     for x in assi:
@@ -138,11 +185,15 @@ def _telaio(tela: Tela, x0: int, x1: int, asse: int) -> None:
                        else (0x5B, 0x54, 0x66))
 
 
+def _carrozzeria(tipo: str, grezza) -> Image.Image:
+    # La nativa finisce su un pixel intero: niente riduzione, o finestrini e rivetti si impastano.
+    return contorno(raggruppa(nativa(grezza(TRENI[tipo]["corpo"])), 20, nella_rampa))
+
+
 def foglio(tipo: str, grezza) -> Image.Image:
     """`grezza(nome)` apre un'immagine del generatore."""
     t = TRENI[tipo]
-    # La nativa finisce su un pixel intero: niente riduzione, o finestrini e rivetti si impastano.
-    corpo = contorno(raggruppa(nativa(grezza(t["corpo"])), 20, nella_rampa))
+    corpo = _carrozzeria(tipo, grezza)
     ox = (TELA[0] - corpo.width) // 2
     diametro, vapore = t["diametro"], "cilindro" in t
     raggio = diametro // 2
@@ -169,3 +220,73 @@ def foglio(tipo: str, grezza) -> Image.Image:
             tela.im.alpha_composite(corpo, dove)  # le gonne coprono la cima delle ruote
         out.alpha_composite(tela.im, (f * TELA[0], 0))
     return out
+
+
+def _girato(im: Image.Image, posa: int) -> Image.Image:
+    """Il pezzo girato in senso orario di `posa` sedicesimi: ingrandito coi gradini ridisegnati, girato e riletto un
+    pixel ogni otto. Girato alla sua misura, righe e contorno si spezzerebbero."""
+    if posa == 0:
+        return im
+    grande = raffina(raffina(raffina(im))).rotate(-posa * 360 / POSE, Image.NEAREST)
+    return contorno(Image.fromarray(np.array(grande)[4::8, 4::8]))
+
+
+def smontato(tipo: str, grezza) -> tuple[Image.Image, dict]:
+    """I pezzi in cui il treno si rompe, uno per riga e una posa per colonna, e per ognuno: il centro sulla tela, e per
+    ogni posa quanto scende sotto il centro, che è dove tocca il binario."""
+    t = TRENI[tipo]
+    corpo = _carrozzeria(tipo, grezza)
+    ox, vapore = (TELA[0] - corpo.width) // 2, "cilindro" in t
+    intero = Tela()
+    intero.im.alpha_composite(corpo, (ox, TELA[1] - t["rialzo"] - corpo.height))
+    resta = np.array(intero.im)
+    diametro = t["diametro"]
+    raggio = diametro // 2
+    asse = TELA[1] - raggio - 1
+
+    pezzi: list[tuple[str, tuple[int, int], list[Image.Image]]] = []
+
+    def aggiungi(nome: str, im: Image.Image) -> None:
+        x0, y0, x1, y1 = im.getbbox()
+        lato = math.ceil(math.hypot(x1 - x0, y1 - y0) / 2) * 2 + 2
+        quadro = Image.new("RGBA", (lato, lato))
+        dx, dy = (lato - x1 + x0) // 2, (lato - y1 + y0) // 2
+        quadro.alpha_composite(im.crop((x0, y0, x1, y1)), (dx, dy))
+        pezzi.append((nome, (x0 - dx + lato // 2, y0 - dy + lato // 2), [_girato(quadro, p) for p in range(DISEGNATE)]))
+
+    for nome, riquadri in SMONTAGGIO[tipo].items():
+        pezzo = np.zeros_like(resta)
+        for x0, y0, x1, y1 in riquadri:
+            pezzo[y0:y1, x0:x1] = resta[y0:y1, x0:x1]
+            resta[y0:y1, x0:x1] = 0
+        aggiungi(nome, contorno(Image.fromarray(pezzo)))
+    assert not resta[..., 3].any(), f"{tipo}: pixel fuori da ogni pezzo"
+
+    if vapore:
+        for nome, disegna in (("biella", lambda b: b.asta(38, asse, 100, asse)),
+                              ("cilindro", lambda b: _cilindro(b, ox + t["cilindro"], asse))):
+            tela = Tela()
+            disegna(tela)
+            aggiungi(nome, contorno(tela.im))
+    disegno = _quadra(grezza("ruota-1"))
+    for i, x in enumerate(t["assi"]):
+        angoli = [p * 2 * math.pi / POSE for p in range(DISEGNATE)]
+        giri = [ruota(disegno, diametro, a) if vapore else ruota_piena(diametro, a) for a in angoli]
+        lato = diametro + 1
+        pose = [Image.new("RGBA", (lato, lato)) for _ in giri]
+        for quadro, giro in zip(pose, giri):
+            quadro.alpha_composite(giro, (0, 0))
+        pezzi.append((f"ruota-{i + 1}", (ox + x - raggio + lato // 2, asse - raggio + lato // 2), pose))
+
+    lato = max(pose[0].width for _, _, pose in pezzi)
+    out = Image.new("RGBA", (lato * DISEGNATE, lato * len(pezzi)))
+    dati = []
+    for riga, (nome, (cx, cy), pose) in enumerate(pezzi):
+        fondo = []
+        for p in range(POSE):
+            giri = pose[p % DISEGNATE].rotate(-90 * (p // DISEGNATE))
+            fondo.append(giri.getbbox()[3] - giri.height // 2)
+        for p, im in enumerate(pose):
+            out.alpha_composite(im, (p * lato + (lato - im.width) // 2, riga * lato + (lato - im.height) // 2))
+        dati.append({"nome": nome, "x": cx, "y": cy, "fondo": fondo})
+    return out, {"lato": lato, "pezzi": dati}

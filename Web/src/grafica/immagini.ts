@@ -35,6 +35,7 @@ const INTERFACCIA = [
 
 export type NomeImmagine =
   | `locomotive/${IdLocomotiva}`
+  | `locomotive/${IdLocomotiva}-pezzi`
   | `ostacoli/${TipoOstacolo}-${number}`
   | `effetti/${Effetto}`
   | `scenari/${IdLivello}/${string}`
@@ -46,7 +47,7 @@ export type NomeImmagine =
 
 // Un file per variante di ostacolo: ostacoli/<tipo>-<indice>, come le varianti di OSTACOLI.
 const NOMI: NomeImmagine[] = [
-  ...LOCOMOTIVE.map((tipo) => `locomotive/${tipo}` as const),
+  ...LOCOMOTIVE.flatMap((tipo) => [`locomotive/${tipo}`, `locomotive/${tipo}-pezzi`] as const),
   ...(Object.keys(OSTACOLI) as TipoOstacolo[]).flatMap((tipo) =>
     OSTACOLI[tipo].map((_, i) => `ostacoli/${tipo}-${i}` as const),
   ),

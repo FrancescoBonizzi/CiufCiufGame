@@ -4,7 +4,8 @@ import type { TipoOstacolo } from "../config/ostacoli.ts";
 import type { IdColore, IdLocomotiva } from "../preferenze.ts";
 import { GRANA } from "../config.ts";
 import { canvasDa, type Effetto, type FiguraViva, type Pezzo, VITA, FOTOGRAMMA_LOCOMOTIVA } from "./immagini.ts";
-import { foglioLocomotiva } from "./locomotive.ts";
+import { foglioLocomotiva, foglioPezzi } from "./locomotive.ts";
+import SMONTAGGIO from "./smontaggio.json";
 import { disegnaCavo } from "./cavo.ts";
 
 // Le texture si creano una volta e restano per le partite successive, come quelle nella cache di Assets:
@@ -40,6 +41,41 @@ export const texturesLocomotiva = (tipo: IdLocomotiva, colore: IdColore): Textur
     cacheFotogrammi.set(chiave, frames);
   }
   return frames;
+};
+
+/** Un pezzo della locomotiva rotta. Misure in px di gioco. */
+export interface PezzoLocomotiva {
+  nome: string;
+  /** Il centro nel treno intero, dalla sua base al centro. */
+  x: number;
+  y: number;
+  /** I primi quattro sedicesimi di giro; gli altri sono questi, girati di un quarto. */
+  pose: Texture[];
+  /** Quanto scende sotto il centro in ognuna delle sedici pose. */
+  fondo: number[];
+}
+
+const cachePezzi = new Map<string, PezzoLocomotiva[]>();
+
+export const pezziLocomotiva = (tipo: IdLocomotiva, colore: IdColore): PezzoLocomotiva[] => {
+  const chiave = `pezzi:${tipo}:${colore}`;
+  let pezzi = cachePezzi.get(chiave);
+  if (!pezzi) {
+    const foglio = daCanvas(chiave, () => foglioPezzi(tipo, colore));
+    const lato = SMONTAGGIO[tipo].lato / GRANA;
+    pezzi = SMONTAGGIO[tipo].pezzi.map((p, riga) => ({
+      nome: p.nome,
+      x: (p.x - FOTOGRAMMA_LOCOMOTIVA.larghezza / 2) / GRANA,
+      y: (p.y - FOTOGRAMMA_LOCOMOTIVA.altezza) / GRANA,
+      pose: Array.from(
+        { length: 4 },
+        (_, i) => new Texture({ source: foglio.source, frame: new Rectangle(i * lato, riga * lato, lato, lato) }),
+      ),
+      fondo: p.fondo.map((v) => v / GRANA),
+    }));
+    cachePezzi.set(chiave, pezzi);
+  }
+  return pezzi;
 };
 
 export const textureOstacolo = (tipo: TipoOstacolo, indice: number): Texture =>

@@ -7,7 +7,7 @@ import { Animato, type CreaVita, Stormo } from "./Vita.ts";
 
 // Punti misurati su scenari/medio/case.png e banchina.png, in pixel disegnati.
 const COMIGNOLI = [[95, 62], [305, 64], [676, 54], [1027, 20], [1201, 55]] as const;
-const GATTO = [354, 99] as const;
+const GATTO = [354, 108] as const;
 const LAMPIONI = [16, 232] as const;
 const LAMPIONE_Y = 18;
 /** Cime delle panchine e bordo della banchina su cui stanno i piccioni: ripetizione della banchina, x, y. */
