@@ -44,11 +44,22 @@ const daHsl = (h: number, s: number, l: number): Rgb => {
 // contorno (#2b2133, luminosità 0,16).
 const LUMINOSITA_SCURO = 0.3;
 const OMBRA_MINIMA = 0.22;
+// Sopra questa la schiarisce: il grigio chiaro con le luminosità del magenta, che nel pieno è a metà, sarebbe un grigio
+// medio. Il rosa, il più chiaro degli altri, resta sotto.
+const LUMINOSITA_CHIARO = 0.75;
+const OMBRA_DEL_CHIARO = 0.42;
 
 /** Le tinte del colore scelto, con la luminosità dei gradini magenta. */
 export const rampaDa = (coloreBase: string): Rgb[] => {
   const [h, s, l] = aHsl(daHex(coloreBase));
   const luminosita = RAMPA_MAGENTA.map((m) => aHsl(daHex(m))[2]);
+  if (l > LUMINOSITA_CHIARO) {
+    const pieno = aHsl(daHex(RAMPA_MAGENTA[3]))[2];
+    const [luce, ombra] = [Math.max(...luminosita), Math.min(...luminosita)];
+    return luminosita.map((lm) =>
+      daHsl(h, s, lm > pieno ? l + ((lm - pieno) / (luce - pieno)) * (0.97 - l) : OMBRA_DEL_CHIARO + ((lm - ombra) / (pieno - ombra)) * (l - OMBRA_DEL_CHIARO)),
+    );
+  }
   if (l >= LUMINOSITA_SCURO) return luminosita.map((lm) => daHsl(h, s, lm));
   // Colore scuro: la luce scende in proporzione, l'ombra si ferma a OMBRA_MINIMA, i gradini in mezzo seguono.
   const [luce, ombra] = [Math.max(...luminosita), Math.min(...luminosita)];

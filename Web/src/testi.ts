@@ -14,6 +14,7 @@ export const TESTI = {
     colori: "Colore",
     scenari: "Viaggio",
     gioca: "Parti!",
+    tasti: "Frecce: scegli · Invio: parti",
     audioAcceso: "Audio acceso",
     audioSpento: "Audio spento",
     // Attribuzione chiesta dalla licenza CC BY 4.0 delle musiche: deve accompagnare il gioco pubblicato.
@@ -35,6 +36,7 @@ export const TESTI = {
     blu: "Blu",
     viola: "Viola",
     rosa: "Rosa",
+    grigio: "Grigio chiaro",
     nero: "Nero",
   } satisfies Record<IdColore, string>,
 

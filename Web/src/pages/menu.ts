@@ -18,6 +18,7 @@ import { unlockHowler } from "../services/AudioUnlocker.ts";
 import { SoundManagerInstance } from "../services/SoundInstance.ts";
 import { TESTI } from "../testi.ts";
 import { ICONE } from "../ui/icone.ts";
+import { apriMenu } from "../ui/tastiMenu.ts";
 import router from "./router.ts";
 
 /** Campione di colore disegnato a pixel, coi toni della stessa rampa che ricolora la locomotiva: una pallina lucida. */
@@ -69,26 +70,27 @@ export function renderMenuPage(container: HTMLElement): void {
     <main class="menu">
       <h1 class="titolo-logo" aria-label="${TESTI.titolo}">${ICONE.titolo}</h1>
       <section class="menu__scelte">
-        <div class="riga" role="group" aria-label="${TESTI.menu.locomotive}">
+        <div class="riga" role="group" data-fila aria-label="${TESTI.menu.locomotive}">
           ${LOCOMOTIVE.map((id) =>
             scelta("locomotiva", id, TESTI.locomotive[id], `<canvas class="pixel figura-locomotiva" data-locomotiva="${id}" width="${larghezza}" height="${altezza}"></canvas>`, id === preferenze.locomotiva),
           ).join("")}
         </div>
-        <div class="riga riga--colori" role="group" aria-label="${TESTI.menu.colori}">
+        <div class="riga riga--colori" role="group" data-fila aria-label="${TESTI.menu.colori}">
           ${(Object.keys(COLORI) as IdColore[]).map((id) =>
             scelta("colore", id, TESTI.colori[id], `<span class="segnaposto-campione" data-colore="${id}"></span>`, id === preferenze.colore),
           ).join("")}
         </div>
-        <div class="riga" role="group" aria-label="${TESTI.menu.scenari}">
+        <div class="riga" role="group" data-fila aria-label="${TESTI.menu.scenari}">
           ${LIVELLI_IN_ORDINE.map((id) =>
             scelta("livello", id, `${TESTI.scenari[id]} · ${TESTI.livelli[id]}`, `<span class="figura-scenario" data-scenario="${id}"></span>`, id === preferenze.livello),
           ).join("")}
         </div>
       </section>
-      <div class="azioni menu__avvio">
-        <button id="btn-gioca" class="tasto-grande" aria-label="${TESTI.menu.gioca}">${ICONE.gioca}</button>
+      <div class="azioni menu__avvio" data-fila>
+        <button id="btn-gioca" data-avanti class="tasto-grande" aria-label="${TESTI.menu.gioca}">${ICONE.gioca}</button>
         <button id="btn-audio" class="tasto-medio" aria-pressed="${preferenze.audio}"></button>
       </div>
+      <p class="aiuto-tasti" aria-hidden="true">${TESTI.menu.tasti}</p>
       <p class="crediti">${TESTI.menu.creditiMusiche}, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
     </main>
   `;
@@ -186,4 +188,7 @@ export function renderMenuPage(container: HTMLElement): void {
       void unlockHowler().then(() => SoundManagerInstance.play(SUONI_LOCOMOTIVA[preferenze.locomotiva].fischi[0]!));
     }
   });
+
+  // Dal ▶: chi vuole solo rigiocare preme Invio, le scelte sono quelle dell'ultima volta.
+  apriMenu(menu, container.querySelector<HTMLElement>("#btn-gioca"));
 }

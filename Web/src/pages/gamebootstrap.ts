@@ -7,6 +7,7 @@ import { SoundManagerInstance } from "../services/SoundInstance.ts";
 import { TESTI } from "../testi.ts";
 import { ICONE } from "../ui/icone.ts";
 import LoadingText from "../ui/LoadingText.ts";
+import { apriMenu, chiudiMenu } from "../ui/tastiMenu.ts";
 import Schermo from "../world/Schermo.ts";
 import router from "./router.ts";
 
@@ -22,7 +23,6 @@ let resizeObserver: ResizeObserver | null = null;
 
 // Pause indipendenti: il ticker gira solo se nessuna è attiva.
 let pausedByOrientation = false;
-let pausedByHiddenPage = false;
 let pausedByPlayer = false;
 
 // WARNING: initGame attende più volte (init, caricamento). Se nel frattempo si esce da /game, destroyGame
@@ -38,7 +38,7 @@ export async function initGame(container: HTMLElement) {
     <div id="game-wrapper">
       <div id="game-container"></div>
       <button id="btn-pausa" class="tasto-pausa" aria-label="${TESTI.partita.pausa}">${ICONE.pausa}</button>
-      <div id="pause-overlay" class="overlay-pausa">
+      <div id="pause-overlay" class="overlay-pausa" data-fila>
         <button id="btn-riprendi" class="tasto-grande" aria-label="${TESTI.partita.riprendi}">${ICONE.gioca}</button>
         <button id="btn-pausa-menu" class="tasto-medio" aria-label="${TESTI.partita.menu}">${ICONE.casa}</button>
       </div>
@@ -60,16 +60,8 @@ export async function initGame(container: HTMLElement) {
   for (const elemento of container.querySelectorAll("#btn-pausa, #pause-overlay")) {
     elemento.addEventListener("pointerdown", (e) => e.stopPropagation());
   }
-  container.querySelector("#btn-pausa")?.addEventListener("click", (e) => {
-    // Il fuoco resta sul bottone: lo spazio dopo la ripresa lo riattiverebbe.
-    (e.currentTarget as HTMLElement).blur();
-    setPausedByPlayer(true);
-  });
-  container.querySelector("#btn-riprendi")?.addEventListener("click", (e) => {
-    // Con il fuoco su Riprendi lo spazio attiverebbe il bottone invece di far saltare.
-    (e.currentTarget as HTMLElement).blur();
-    setPausedByPlayer(false);
-  });
+  container.querySelector("#btn-pausa")?.addEventListener("click", () => setPausedByPlayer(true));
+  container.querySelector("#btn-riprendi")?.addEventListener("click", () => setPausedByPlayer(false));
   container.querySelector("#btn-pausa-menu")?.addEventListener("click", () => router.navigate("/"));
 
   if (GAME.pixelArt) {
@@ -109,6 +101,7 @@ export async function initGame(container: HTMLElement) {
     resizeObserver.observe(gameContainer);
     resize();
     document.addEventListener("visibilitychange", onVisibilityChange);
+    window.addEventListener("blur", onBlur);
     window.addEventListener("keydown", onKeyDown);
 
     // Il font prima di qualunque Text, anche la scritta di caricamento.
@@ -126,6 +119,8 @@ export async function initGame(container: HTMLElement) {
       onSconfitta: () => router.navigate("/gameover", { historyAPIMethod: "replaceState" }),
     });
     app.ticker.add((ticker) => game?.update(ticker));
+    // Chi se n'è andato durante il caricamento non manda nessuno dei due eventi.
+    if (document.hidden || !document.hasFocus()) setPausedByPlayer(true);
   } catch (e) {
     console.error(e);
     alert(TESTI.erroreCaricamento);
@@ -136,6 +131,7 @@ export async function initGame(container: HTMLElement) {
 export function destroyGame() {
   session++;
   document.removeEventListener("visibilitychange", onVisibilityChange);
+  window.removeEventListener("blur", onBlur);
   window.removeEventListener("keydown", onKeyDown);
   resizeObserver?.disconnect();
   resizeObserver = null;
@@ -155,7 +151,6 @@ export function destroyGame() {
   orientationOverlay = null;
   pauseOverlay = null;
   pausedByOrientation = false;
-  pausedByHiddenPage = false;
   pausedByPlayer = false;
 }
 
@@ -178,25 +173,33 @@ function resize() {
   schermo?.adatta();
 }
 
+// Chi lascia la finestra trova la pausa aperta e la chiude da sé: ripartendo da sola, la partita lo coglierebbe con le
+// mani lontane dai tasti. Una finestra messa davanti non nasconde la pagina: per quella c'è blur.
 function onVisibilityChange() {
-  pausedByHiddenPage = document.hidden;
-  applyPause();
+  if (document.hidden) setPausedByPlayer(true);
+}
+
+function onBlur() {
+  setPausedByPlayer(true);
 }
 
 function onKeyDown(e: KeyboardEvent) {
-  if (e.code === "Escape") setPausedByPlayer(!pausedByPlayer);
+  if (e.code === "Escape" && !e.repeat) setPausedByPlayer(!pausedByPlayer);
 }
 
 function setPausedByPlayer(paused: boolean) {
+  if (paused === pausedByPlayer || !pauseOverlay) return;
   pausedByPlayer = paused;
-  pauseOverlay?.classList.toggle("visible", paused);
+  pauseOverlay.classList.toggle("visible", paused);
+  if (paused) apriMenu(pauseOverlay, pauseOverlay.querySelector<HTMLElement>("#btn-riprendi"));
+  else chiudiMenu(pauseOverlay);
   applyPause();
 }
 
 function applyPause() {
   if (!app) return;
   // NOTE: il ticker ripartito non recupera il tempo passato in pausa, quindi nessun salto in avanti.
-  const paused = pausedByOrientation || pausedByHiddenPage || pausedByPlayer;
+  const paused = pausedByOrientation || pausedByPlayer;
   // Un punto solo per tutte le pause: i suoni si fermano e riprendono con il ticker.
   if (paused) SoundManagerInstance.sospendi("partita");
   else SoundManagerInstance.riprendi("partita");

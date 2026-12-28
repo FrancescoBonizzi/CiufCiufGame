@@ -8,6 +8,7 @@ import { wireAudioUnlockOnce } from "./services/AudioUnlocker.ts";
 import { SoundManagerInstance } from "./services/SoundInstance.ts";
 import { TESTI } from "./testi.ts";
 import { seguiScala } from "./ui/scala.ts";
+import { ascoltaTasti } from "./ui/tastiMenu.ts";
 
 // Niente zoom col pinch in Safari (iOS e trackpad del Mac), che ignora user-scalable=no del viewport: touch-action:
 // manipulation, in styles.css, toglie solo il doppio tocco.
@@ -39,6 +40,7 @@ if (errori.length > 0) {
     radice.setProperty(`--img-${nome.replace("interfaccia/", "")}`, `url("${ASSETS_ROOT}images/${nome}.png")`);
   }
   seguiScala();
+  ascoltaTasti();
   const font = new FontFace("Pixelify Sans", `url("${ASSETS_ROOT}fonts/pixelify-sans-latin.woff2")`, { weight: "400 700" });
   document.fonts.add(font);
 

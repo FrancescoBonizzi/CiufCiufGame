@@ -3,6 +3,7 @@ import { COLORI } from "../preferenze.ts";
 import Numbers from "../services/Numbers.ts";
 import { TESTI } from "../testi.ts";
 import { ICONE } from "../ui/icone.ts";
+import { apriMenu, SORDA_DOPO_LA_PARTITA } from "../ui/tastiMenu.ts";
 import router from "./router.ts";
 
 type Esito = "vittoria" | "sconfitta";
@@ -12,9 +13,10 @@ type Esito = "vittoria" | "sconfitta";
  * stesso numero, su desktop la pioggia sembrava rada. */
 const QUANTE: Record<Esito, number> = { vittoria: 36, sconfitta: 8 };
 const LARGHEZZA_TELEFONO = 844;
-/** Coriandoli nei colori della carrozzeria, tranne il nero, che sul paesaggio scurito non si vedrebbe. */
+/** Coriandoli nei colori della carrozzeria, tranne il nero, che sul paesaggio scurito non si vedrebbe, e il grigio,
+ * che non fa festa. */
 const COLORI_CORIANDOLI = Object.entries(COLORI)
-  .filter(([nome]) => nome !== "nero")
+  .filter(([nome]) => nome !== "nero" && nome !== "grigio")
   .map(([, colore]) => colore);
 
 const aCaso = <T,>(elenco: readonly T[]): T => elenco[Math.floor(Math.random() * elenco.length)]!;
@@ -79,9 +81,9 @@ export function renderEsitoPage(container: HTMLElement, esito: Esito): void {
     <main class="page esito esito--${esito}">
       <div class="esito__pioggia" aria-hidden="true"></div>
       <h1 class="titolo">${testi.titolo}</h1>
-      <nav class="azioni">
+      <nav class="azioni" data-fila>
         <button id="btn-ancora" class="tasto-grande" aria-label="${rigioca}">${ICONE.ancora}</button>
-        <button id="btn-menu" class="tasto-medio" aria-label="${testi.menu}">${ICONE.casa}</button>
+        <button id="btn-menu" data-indietro class="tasto-medio" aria-label="${testi.menu}">${ICONE.casa}</button>
       </nav>
     </main>
   `;
@@ -123,4 +125,5 @@ export function renderEsitoPage(container: HTMLElement, esito: Esito): void {
 
   container.querySelector("#btn-ancora")?.addEventListener("click", () => router.navigate("/game"));
   container.querySelector("#btn-menu")?.addEventListener("click", () => router.navigate("/"));
+  apriMenu(pagina, container.querySelector<HTMLElement>("#btn-ancora"), SORDA_DOPO_LA_PARTITA);
 }

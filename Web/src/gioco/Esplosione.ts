@@ -10,7 +10,7 @@ const POSE = 16;
 const QUARTO = POSE / 4;
 /** Quanto accelera un pezzo che si ribalta, in sedicesimi di giro al secondo quadrato. */
 const CADUTA = 60;
-/** Da dove esce l'ultimo fumo: il pezzo più in alto di ogni treno. */
+/** Da dove esce l'ultimo fumo: lo sfiato di ogni treno. */
 const FUMANTI = new Set(["fumaiolo", "cappa", "pantografo"]);
 const ULTIMO_FUMO = { da: 0.5, a: 2, ogni: 0.17 };
 
