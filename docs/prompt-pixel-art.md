@@ -69,7 +69,9 @@ personaggi o luoghi, niente facce sulle locomotive.
 ## Leggibilità: ostacoli contro sfondo
 
 - Il contorno scuro spetta solo a ciò che si tocca, o quasi: treno, ostacoli, stazione.
-- Ogni strato prende un velo del colore dell'aria (`STRATI` in `scenari.py`), di più quanto è lontano.
+- Ogni strato prende un velo del colore dell'aria (`STRATI` in `scenari.py`), di più quanto è lontano. In
+  partita ci si aggiunge la foschia di `src/config/scenari.ts`, che si somma verso il fondo; binario e fiori davanti sono
+  spenti verso l'ombra. Treno e ostacoli restano le cose più accese e contrastate dello schermo.
 - Nello strato vicino al binario niente che somigli a un ostacolo dello stesso livello: niente staccionate o balle di fieno
   in campagna, niente casse o segnali sul marciapiede, nessun container né barile sulla banchina. Lontano è ammesso,
   velato.

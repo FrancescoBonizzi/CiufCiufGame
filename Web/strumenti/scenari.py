@@ -18,13 +18,15 @@ MATTINA, TRAMONTO, SERA = (196, 214, 236), (232, 160, 160), (40, 80, 130)
 # strato: (grezze in fila, fondo delle giunte, larghezza nel gioco, colori, colore dell'aria, quanta).
 # La striscia è più lunga dello schermo di almeno la sua figura più grande, o la stessa casa comparirebbe due volte.
 # Fanno eccezione banchine e binario, che ripetuti lo sono anche nella realtà.
+# Binario e fiori stanno davanti ma non sono da guardare: spenti verso l'ombra, o attirano più del treno.
+BINARIO = (104, 106, 112)
 STRATI = {
     "facile": {
         "colline": (["facile-colline-2"], MAGENTA, 1056, 64, (206, 216, 240), 0.2),
         "fattoria": (["fattoria-1", "fattoria-2b"], MAGENTA, 1536, 110, MATTINA, 0.2),
         "alberi": (["alberi-1", "alberi-2"], MAGENTA, 1152, 40, (176, 206, 214), 0.24),
         "prato": (["prato-3", "prato-4"], MAGENTA, 1152, 40, (150, 190, 170), 0.12),
-        "binario": (["binario-1"], MAGENTA, 480, 96, MATTINA, 0),
+        "binario": (["binario-1"], MAGENTA, 480, 96, BINARIO, 0.38),
     },
     "medio": {
         "colline": (["medio-colline-2"], VERDE, 1056, 40, (240, 160, 170), 0.18),
@@ -32,18 +34,18 @@ STRATI = {
         "alberi": (["medio-alberi-1"], MAGENTA, 768, 48, (226, 150, 170), 0.3),
         "case": (["medio-case-2", "medio-case-due-1"], VERDE, 1536, 90, (236, 176, 176), 0.28),
         "banchina": (["medio-banchina-1"], VERDE, 430, 48, (226, 180, 190), 0.16),
-        "binario": (["binario-1"], MAGENTA, 480, 96, (150, 90, 130), 0.16),
+        "binario": (["binario-1"], MAGENTA, 480, 96, (112, 88, 112), 0.42),
     },
     "difficile": {
         "porto": (["difficile-porto-1", "difficile-porto-2"], MAGENTA, 1536, 90, SERA, 0.2),
         "banchina": (["difficile-banchina-1"], MAGENTA, 480, 40, (40, 60, 110), 0.18),
-        "binario": (["binario-1"], MAGENTA, 480, 96, (30, 40, 90), 0.35),
+        "binario": (["binario-1"], MAGENTA, 480, 96, (38, 46, 84), 0.45),
     },
 }
 # Ai bordi la grezza ha mezzi lampioni, che cuciti darebbero un lampione doppio.
 TAGLI = {"medio-banchina-1": (30, 1395)}
-PRIMO_PIANO = {"facile": (["primopiano-3", "primopiano-4"], MATTINA, 0), "medio": (["medio-primopiano-1"], TRAMONTO, 0),
-               "difficile": (["difficile-primopiano-1"], (20, 40, 90), 0.25)}
+PRIMO_PIANO = {"facile": (["primopiano-3", "primopiano-4"], BINARIO, 0.38), "medio": (["medio-primopiano-1"], (112, 88, 112), 0.42),
+               "difficile": (["difficile-primopiano-1"], (38, 46, 84), 0.42)}
 
 
 ROTAIA = 9  # righe sopra i chiodi delle traversine
