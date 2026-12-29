@@ -78,3 +78,5 @@ Il bilanciamento dei tre livelli sta in [`Web/src/config/livelli.ts`](Web/src/co
 ## Licenza
 
 Codice e pixel art sono rilasciati sotto [licenza MIT](LICENSE), tranne gli animali e il mulino animati con Retro Diffusion, che non si possono usare per addestrare modelli di AI. Musiche, effetti sonori e il font Pixelify Sans restano sotto le loro licenze. L'elenco è in [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
+
+Questo è un progetto personale e non accetto contributi. Il codice è qui perché chiunque possa prenderlo e proseguire per conto suo: fai pure un fork.
