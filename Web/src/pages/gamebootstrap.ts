@@ -73,6 +73,8 @@ export async function initGame(container: HTMLElement) {
     const newApp = new Application();
     // Lancia senza WebGL né WebGPU (accelerazione hardware spenta): finisce nel catch sotto.
     await newApp.init({
+      // PixiJS di suo sceglierebbe WebGL, dove ripiega comunque se il browser non ha WebGPU.
+      preference: "webgpu",
       width: GAME.width,
       height: GAME.height,
       background: GAME.background,
