@@ -71,8 +71,10 @@ export async function initGame(container: HTMLElement) {
 
   try {
     const newApp = new Application();
-    // Lancia senza WebGL né WebGPU (accelerazione hardware spenta): finisce nel catch sotto.
+    // NOTE: senza WebGPU né WebGL non lancia: ripiega su Canvas 2D. Il catch sotto prende gli altri guasti dell'avvio.
     await newApp.init({
+      // PixiJS di suo sceglierebbe WebGL, dove ripiega comunque se il browser non ha WebGPU.
+      preference: "webgpu",
       width: GAME.width,
       height: GAME.height,
       background: GAME.background,
